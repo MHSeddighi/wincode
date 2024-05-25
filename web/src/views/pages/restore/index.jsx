@@ -1,5 +1,8 @@
 'use client'
+
 // MUI Imports
+import { useState } from 'react'
+
 import Grid from '@mui/material/Grid'
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
@@ -15,12 +18,12 @@ import Accordion from '@mui/material/Accordion'
 import AccordionSummary from '@mui/material/AccordionSummary'
 import AccordionDetails from '@mui/material/AccordionDetails'
 
-import FileUploaderSingle from '@/components/FileUploaderSingle'
-import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import Markdown from 'react-markdown'
 import Typography from '@mui/material/Typography'
+
+import FileUploaderSingle from '@/components/FileUploaderSingle'
 
 import client from '@/libs/api'
 
@@ -33,8 +36,10 @@ const RestoreInput = () => {
   const mutation = useMutation({
     mutationFn: async file => {
       const data = new FormData()
+
       data.append('file', file)
       const res = await client.post('/documents/restore', data)
+
       return res.data
     },
     onSuccess: () => {

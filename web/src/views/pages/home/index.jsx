@@ -1,6 +1,7 @@
 'use client'
 
 import Grid from '@mui/material/Grid'
+
 import LastDocument from './LastDocument'
 
 const HomeWidgets = () => {

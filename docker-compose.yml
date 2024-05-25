@@ -12,6 +12,21 @@ services:
       - LISTEN_PORT=80
       - CORE_UPSTREAM=http://core:8000
 
+  web:
+    build:
+      context: ./web
+      target: runner
+    volumes:
+      - web-static:/app/.next/static
+      - web-public:/app/public
+    restart: always
+    depends_on:
+      - core
+    env_file:
+      - .env
+    environment:
+      - BACKEND_URL=http://core:8000
+
   core:
     build:
       context: ./core
@@ -39,3 +54,5 @@ services:
 
 volumes:
   core-static:
+  web-static:
+  web-public:

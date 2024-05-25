@@ -16,18 +16,22 @@ export async function middleware(request) {
 
   try {
     const token = request.cookies.get('access')
+
     axios.defaults.headers.common['Authorization'] = `Bearer ${token?.value}`
     await axios.get(`${BACKEND_URL}/api/auth/profile`)
 
     if (!privateRoute) {
       const redirectUrl = new URL('/home', request.url).toString()
+
       return NextResponse.redirect(redirectUrl)
     }
   } catch (error) {
     if (error.response.status === 401 && privateRoute) {
       const redirectUrl = new URL('/login', request.url).toString()
+
       return NextResponse.redirect(redirectUrl)
     }
+
     NextResponse.next()
   }
 }

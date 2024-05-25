@@ -13,12 +13,13 @@ import Typography from '@mui/material/Typography'
 import classnames from 'classnames'
 
 // Components Imports
-import CustomAvatar from '@core/components/mui/Avatar'
 import { Skeleton } from '@mui/material'
 import { digitsEnToFa } from '@persian-tools/persian-tools'
 
 // Util Imports
 import { useQuery } from '@tanstack/react-query'
+
+import CustomAvatar from '@core/components/mui/Avatar'
 import { getFullName } from '@/utils/name'
 import { getInitials } from '@/utils/getInitials'
 import client from '@/libs/api'
@@ -44,6 +45,7 @@ const LastDocument = ({}) => {
     queryKey: ['lastDocument'],
     queryFn: async () => {
       const res = await client.get('/documents/last')
+
       return res.data
     }
   })

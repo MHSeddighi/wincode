@@ -39,6 +39,10 @@ import { useQuery, keepPreviousData } from '@tanstack/react-query'
 import { digitsEnToFa } from '@persian-tools/persian-tools'
 
 // Component Imports
+import { Skeleton } from '@mui/material'
+
+import { toast } from 'react-toastify'
+
 import TablePaginationComponent from '@/components/TablePaginationComponent'
 
 import OptionMenu from '@core/components/option-menu'
@@ -51,9 +55,7 @@ import { getInitials } from '@/utils/getInitials'
 // Style Imports
 import tableStyles from '@core/styles/table.module.css'
 import client from '@/libs/api'
-import { Skeleton } from '@mui/material'
 import { getFullName } from '@/utils/name'
-import { toast } from 'react-toastify'
 
 // const fuzzyFilter = (row, columnId, value, addMeta) => {
 //   // Rank the item
@@ -102,6 +104,7 @@ const DocumentListTable = ({ documentData }) => {
     pageIndex: 0,
     pageSize: 10
   })
+
   const query = useQuery({
     queryKey: ['documents', pagination],
     queryFn: async () => {
@@ -111,10 +114,12 @@ const DocumentListTable = ({ documentData }) => {
           size: pagination.pageSize
         }
       })
+
       return res.data
     },
     placeholderData: keepPreviousData
   })
+
   const [rowSelection, setRowSelection] = useState({})
 
   useEffect(() => {
@@ -199,6 +204,7 @@ const DocumentListTable = ({ documentData }) => {
           </div>
         )
       }),
+
       // columnHelper.accessor('total', {
       //   header: 'Total',
       //   cell: ({ row }) => <Typography>{`$${row.original.total}`}</Typography>
@@ -207,6 +213,7 @@ const DocumentListTable = ({ documentData }) => {
         header: 'زمان ایجاد',
         cell: ({ row }) => <Typography>{digitsEnToFa(row.original.created_at)}</Typography>
       }),
+
       // columnHelper.accessor('balance', {
       //   header: 'Balance',
       //   cell: ({ row }) => {
@@ -281,6 +288,7 @@ const DocumentListTable = ({ documentData }) => {
     onPaginationChange: setPagination,
     onRowSelectionChange: setRowSelection,
     getCoreRowModel: getCoreRowModel(),
+
     // getSortedRowModel: getSortedRowModel(),
     // getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
@@ -319,6 +327,7 @@ const DocumentListTable = ({ documentData }) => {
             </CustomTextField>
           </div>
           <CustomTextField
+
             // value={globalFilter ?? ''}
             // onChange={value => setGlobalFilter(String(value))}
             placeholder='فیلتر بر اساس شماره'

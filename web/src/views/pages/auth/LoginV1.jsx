@@ -21,6 +21,8 @@ import axios from 'axios'
 
 import { toast } from 'react-toastify'
 
+import { useQueryClient } from '@tanstack/react-query'
+
 import Logo from '@components/layout/shared/Logo'
 import CustomTextField from '@core/components/mui/TextField'
 
@@ -28,7 +30,6 @@ import { storeToken } from '@/libs/auth'
 
 // Styled Component Imports
 import AuthIllustrationWrapper from './AuthIllustrationWrapper'
-import { useQueryClient } from '@tanstack/react-query'
 
 const LoginV1 = () => {
   // States

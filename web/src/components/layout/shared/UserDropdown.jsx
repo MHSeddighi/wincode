@@ -18,9 +18,10 @@ import MenuItem from '@mui/material/MenuItem'
 import Button from '@mui/material/Button'
 
 // Hook Imports
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+
 import { useSettings } from '@core/hooks/useSettings'
 import { removeToken } from '@/libs/auth'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { getInitials } from '@/utils/getInitials'
 import { getFullName } from '@/utils/name'
 import client from '@/libs/api'
@@ -34,6 +35,7 @@ const UserDropdown = () => {
     queryKey: ['profile'],
     queryFn: async () => {
       const res = await client.get('/auth/profile')
+
       return res.data
     }
   })
