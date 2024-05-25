@@ -1,0 +1,27 @@
+name: Deploy Termhub Server
+
+on:
+  push:
+    branches:
+      - master
+
+env:
+  SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+  SERVER_ADDR: ${{ secrets.SERVER_ADDR }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Redeploy server
+      uses: appleboy/ssh-action@v0.1.7
+      with:
+        host: ${{ env.SERVER_ADDR }}
+        username: core
+        key: ${{ env.SSH_PRIVATE_KEY }}
+        port: 22
+        script: /home/core/workspace/core-ci/redeploy_termhub.sh

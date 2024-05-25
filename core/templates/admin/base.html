@@ -1,0 +1,28 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block extrastyle %}{{ block.super }}
+    <style>
+        @font-face {
+            font-family: 'IRANSans-web';
+            src: url("{% static 'font/IRANSans-web.eot' %}");
+            src: url("{% static 'font/IRANSans-web.eot?#iefix' %}") format('eot'),
+            url("{% static 'font/IRANSans-web.woff2' %}") format('woff2'),
+            url("{% static 'font/IRANSans-web.woff' %}") format('woff'),
+            url("{% static 'font/IRANSans-web.ttf' %}") format('ttf');
+            font-weight: normal;
+        }
+
+        * {
+            font-family: IRANSans-web;
+            font-weight: normal;
+        }
+
+        :root {
+            --primary: #3366FF;
+            --secondary: #254EDB;
+            --link-fg: #41D2FF;
+            --link-selected-fg: #018BDB;
+        }
+    </style>
+{% endblock %}

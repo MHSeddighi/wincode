@@ -1,0 +1,63 @@
+from django.db import models
+    
+    
+class Operator(models.Model):
+    name = models.CharField(max_length=255, verbose_name="نام")
+
+    class Meta:
+        verbose_name = "بهره بردار"
+        verbose_name_plural = "بهره برداران"
+
+    def __str__(self):
+        return self.name
+
+
+class MatchStatus(models.TextChoices):
+    NEW_PREFIX = 'new_prefix', "پیش شماره جدید"
+    LENGTH_FIX = 'length_fix', "اصلاح طول ارقام"
+    OPERATOR_CHANGE = 'operator_change', "تغییر بهره بردار"
+    NO_ACTION = 'no_action', "بدون اقدام"
+    
+    
+class MatchCase(models.Model):
+    old_range_min = models.PositiveSmallIntegerField(verbose_name="کمینه طول ارقام فعلی")
+    old_range_max = models.PositiveSmallIntegerField(verbose_name="بیشینه طول ارقام فعلی")
+    
+    new_range_min = models.PositiveSmallIntegerField(verbose_name="کمینه طول ارقام جدید")
+    new_range_max = models.PositiveSmallIntegerField(verbose_name="بیشینه طول ارقام جدید")
+    
+    match_operator = models.BooleanField(default=False, verbose_name="مطابقت با بهره بردار")
+    
+    result_status = models.CharField(max_length=15, choices=MatchStatus.choices, default=MatchStatus.NO_ACTION, verbose_name="وضعیت نهایی")
+    result_range_min = models.PositiveSmallIntegerField(verbose_name="کمینه طول ارقام نهایی")
+    result_range_max = models.PositiveSmallIntegerField(verbose_name="بیشینه طول ارقام نهایی")
+    
+    class Meta:
+        verbose_name = "مورد مطابقت"
+        verbose_name_plural = "موارد مطابقت"
+
+
+class Prefix(models.Model):
+    document = models.ForeignKey('documents.Document', on_delete=models.CASCADE, related_name='prefixes', verbose_name="سند")
+    is_active = models.BooleanField(default=False, verbose_name="فعال")
+    code = models.CharField(max_length=15, verbose_name="کد")
+    region = models.CharField(max_length=15, blank=True, null=True, verbose_name="ناحیه")
+    state = models.CharField(max_length=255, blank=True, null=True, verbose_name="استان")
+    city = models.CharField(max_length=255, blank=True, null=True, verbose_name="شهر")
+    operator = models.CharField(max_length=255, verbose_name="بهره بردار")
+    system_type = models.CharField(max_length=255, blank=True, null=True, verbose_name="نوع سیستم")
+    center_type = models.CharField(max_length=255, blank=True, null=True, verbose_name="نوع مرکز")
+ 
+    matched_status = models.CharField(max_length=15, choices=MatchStatus.choices, default=MatchStatus.NO_ACTION, verbose_name="وضعیت مطابقت")
+    matched_operator = models.ForeignKey(Operator, on_delete=models.SET_NULL, null=True, blank=True, related_name='prefixes', verbose_name="بهره بردار مطابق")
+    matched_parent = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True, related_name='children', verbose_name="پیش شماره مطابق")
+    
+    range_min = models.PositiveSmallIntegerField(verbose_name="کمینه طول ارقام")
+    range_max = models.PositiveSmallIntegerField(verbose_name="بیشینه طول ارقام")
+    
+    description = models.TextField(blank=True, verbose_name="توضیحات")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
+
+    class Meta:
+        verbose_name = "پیش شماره"
+        verbose_name_plural = "پیش شماره ها"

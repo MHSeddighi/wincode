@@ -1,0 +1,29 @@
+from django.urls import path, include, re_path
+from django.contrib import admin
+from django.conf.urls.static import static
+from django.conf import settings
+from config.views import schema_view, handle404
+
+admin.site.site_title = "پنل مدیر کل سامانه جامع پیش شماره های ارتباطی"
+admin.site.site_header = "پنل مدیر کل"
+admin.site.index_title = "مدیریت سامانه"
+
+handler404 = handle404
+
+apipatterns = [
+    path('auth/', include('apps.myauth.urls')),
+    path('documents', include('apps.documents.urls')),
+]
+
+adminpatterns = [
+    re_path(r'^swagger/$', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
+    re_path(r'^redoc/$', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
+    path('', admin.site.urls),
+]
+
+urlpatterns = [
+    path('admin/', include(adminpatterns)),
+    path('api/', include(apipatterns)),
+]
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -1,0 +1,9 @@
+.ui-datepicker-header {
+    background-color: var(--primary) !important;
+}
+
+.ui-state-default {
+    border-radius: 4px !important;
+    background-color: var(--secondary) !important;
+    color: #FFF !important;
+}

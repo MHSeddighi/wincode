@@ -1,0 +1,74 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-03-01 01:03+0330\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+#: models.py:7
+msgid "Draft"
+msgstr "پیش نویس"
+
+#: models.py:8
+msgid "Initiated"
+msgstr "ایجاد شده"
+
+#: models.py:9
+msgid "Pending"
+msgstr "در انتظار"
+
+#: models.py:10
+msgid "Confirmed"
+msgstr "تایید شده"
+
+#: models.py:11
+msgid "Rejected"
+msgstr "رد شده"
+
+#: models.py:13
+msgid "number"
+msgstr "شماره"
+
+#: models.py:14
+msgid "signed at"
+msgstr "تاریخ امضا"
+
+#: models.py:15
+msgid "created at"
+msgstr "تاریخ ایجاد"
+
+#: models.py:16
+msgid "creator"
+msgstr "کاربر ثبت"
+
+#: models.py:17
+msgid "status"
+msgstr "وضعیت"
+
+#: models.py:18
+msgid "data file"
+msgstr "فایل اطلاعات"
+
+#: models.py:19
+msgid "signed file"
+msgstr "فایل امضا شده"
+
+#: models.py:22
+msgid "document"
+msgstr "اسناد"
+
+#: models.py:23
+msgid "documents"
+msgstr "اسناد"
