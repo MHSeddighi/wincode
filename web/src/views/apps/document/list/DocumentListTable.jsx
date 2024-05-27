@@ -99,7 +99,7 @@ const documentStatusObj = {
 // Column Definitions
 const columnHelper = createColumnHelper()
 
-const DocumentListTable = ({ documentData }) => {
+const DocumentListTable = () => {
   const [pagination, setPagination] = useState({
     pageIndex: 0,
     pageSize: 10
