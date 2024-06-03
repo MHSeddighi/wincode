@@ -5,7 +5,6 @@ import { useState, useEffect, useMemo } from 'react'
 
 // Next Imports
 import Link from 'next/link'
-import { useParams } from 'next/navigation'
 
 // MUI Imports
 import Card from '@mui/material/Card'
@@ -13,39 +12,26 @@ import CardContent from '@mui/material/CardContent'
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
 import Checkbox from '@mui/material/Checkbox'
-import Chip from '@mui/material/Chip'
 import IconButton from '@mui/material/IconButton'
 import MenuItem from '@mui/material/MenuItem'
 import Tooltip from '@mui/material/Tooltip'
-import TablePagination from '@mui/material/TablePagination'
+
+import CreateDocument from '../wizard'
+import StepEdit from '../wizard/StepEdit'
 
 // Third-party Imports
 import classnames from 'classnames'
-import {
-  createColumnHelper,
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-  getFilteredRowModel,
-  getFacetedRowModel,
-  getFacetedUniqueValues,
-  getFacetedMinMaxValues,
-  getPaginationRowModel,
-  getSortedRowModel
-} from '@tanstack/react-table'
+import { createColumnHelper, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
-import { useQuery, keepPreviousData } from '@tanstack/react-query'
+import { useQuery, keepPreviousData, useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { digitsEnToFa } from '@persian-tools/persian-tools'
 
 // Component Imports
-import { Skeleton } from '@mui/material'
-
 import { toast } from 'react-toastify'
 
-import TablePaginationComponent from '@/components/TablePaginationComponent'
+import PagedListTable from '@/components/PagedListTable'
 
-import OptionMenu from '@core/components/option-menu'
 import CustomAvatar from '@core/components/mui/Avatar'
 import CustomTextField from '@core/components/mui/TextField'
 
@@ -53,41 +39,8 @@ import CustomTextField from '@core/components/mui/TextField'
 import { getInitials } from '@/utils/getInitials'
 
 // Style Imports
-import tableStyles from '@core/styles/table.module.css'
 import client from '@/libs/api'
 import { getFullName } from '@/utils/name'
-
-// const fuzzyFilter = (row, columnId, value, addMeta) => {
-//   // Rank the item
-//   const itemRank = rankItem(row.getValue(columnId), value)
-
-//   // Store the itemRank info
-//   addMeta({
-//     itemRank
-//   })
-
-//   // Return if the item should be filtered in/out
-//   return itemRank.passed
-// }
-
-// const DebouncedInput = ({ value: initialValue, onChange, debounce = 500, ...props }) => {
-//   // States
-//   const [value, setValue] = useState(initialValue)
-
-//   useEffect(() => {
-//     setValue(initialValue)
-//   }, [initialValue])
-//   useEffect(() => {
-//     const timeout = setTimeout(() => {
-//       onChange(value)
-//     }, debounce)
-
-//     return () => clearTimeout(timeout)
-//     // eslint-disable-next-line react-hooks/exhaustive-deps
-//   }, [value])
-
-//   return <CustomTextField {...props} value={value} onChange={e => setValue(e.target.value)} />
-// }
 
 // Vars
 const documentStatusObj = {
@@ -100,6 +53,10 @@ const documentStatusObj = {
 const columnHelper = createColumnHelper()
 
 const DocumentListTable = () => {
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const [documentId, setDocumentId] = useState("")
+  const queryClient = useQueryClient()
+
   const [pagination, setPagination] = useState({
     pageIndex: 0,
     pageSize: 10
@@ -128,6 +85,16 @@ const DocumentListTable = () => {
       console.log(query.error)
     }
   }, [query.error])
+
+  const handleInitDocument = async () => {
+    try {
+    const res = await client.post('/documents/init');
+    setDocumentId(res.data.uuid);
+    setDialogOpen(true)
+    } catch (e) {
+      toast.error(e.response.data.join('\n'));
+    }
+  }
 
   const columns = useMemo(
     () => [
@@ -204,61 +171,19 @@ const DocumentListTable = () => {
           </div>
         )
       }),
-
-      // columnHelper.accessor('total', {
-      //   header: 'Total',
-      //   cell: ({ row }) => <Typography>{`$${row.original.total}`}</Typography>
-      // }),
       columnHelper.accessor('createdAt', {
         header: 'زمان ایجاد',
         cell: ({ row }) => <Typography>{digitsEnToFa(row.original.created_at)}</Typography>
       }),
-
-      // columnHelper.accessor('balance', {
-      //   header: 'Balance',
-      //   cell: ({ row }) => {
-      //     return row.original.balance === 0 ? (
-      //       <Chip label='Paid' color='success' size='small' variant='tonal' />
-      //     ) : (
-      //       <Typography color='text.primary'>{row.original.balance}</Typography>
-      //     )
-      //   }
-      // }),
       columnHelper.accessor('action', {
         header: 'عملیات',
         cell: ({ row }) => (
           <div className='flex items-center'>
-            {/* <IconButton>
-              <i className='tabler-trash text-[22px] text-textSecondary' />
-            </IconButton> */}
             <IconButton>
               <Link href={`/documents/${row.original.number}`} className='flex'>
                 <i className='tabler-eye text-[22px] text-textSecondary' />
               </Link>
             </IconButton>
-            {/* <OptionMenu
-              iconClassName='text-[22px] text-textSecondary'
-              options={[
-                {
-                  text: 'Download',
-                  icon: 'tabler-download text-[22px]',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
-                },
-                {
-                  text: 'Edit',
-                  icon: 'tabler-pencil text-[22px]',
-                  href: `apps/invoice/edit/${row.original.id}`,
-                  linkProps: {
-                    className: 'flex items-center is-full plb-2 pli-4 gap-2 text-textSecondary'
-                  }
-                },
-                {
-                  text: 'Duplicate',
-                  icon: 'tabler-copy text-[22px]',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
-                }
-              ]}
-            /> */}
           </div>
         ),
         enableSorting: false
@@ -267,6 +192,28 @@ const DocumentListTable = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   )
+
+  const createDocumentMutation = useMutation({
+    mutationFn: async prefixes => {
+      await client.put(`/documents/${documentId}/update`, {
+        status: 'pending',
+        prefixes
+      })
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries('documents')
+    }
+  })
+
+  const handleCreateDocument = state => {
+    toast.promise(async () => {
+      await createDocumentMutation.mutateAsync(state.raw)
+    }, {
+      pending: 'در حال ایجاد سند',
+      success: 'سند با موفقیت ایجاد شد',
+      error: 'مشکلی در ساخت سند به وجود آمد'
+    })
+  }
 
   const table = useReactTable({
     data: query.data?.results ?? [],
@@ -283,16 +230,10 @@ const DocumentListTable = () => {
     },
     manualPagination: true,
     enableSorting: false,
-    enableRowSelection: true, //enable row selection for all rows
-    // enableRowSelection: row => row.original.age > 18, // or enable row selection conditionally per row
+    enableRowSelection: true,
     onPaginationChange: setPagination,
     onRowSelectionChange: setRowSelection,
-    getCoreRowModel: getCoreRowModel(),
-
-    // getSortedRowModel: getSortedRowModel(),
-    // getFacetedRowModel: getFacetedRowModel(),
-    getFacetedUniqueValues: getFacetedUniqueValues(),
-    getFacetedMinMaxValues: getFacetedMinMaxValues()
+    getCoreRowModel: getCoreRowModel()
   })
 
   const getAvatar = params => {
@@ -312,7 +253,7 @@ const DocumentListTable = () => {
   return (
     <Card>
       <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4'>
-        <div className='flex items-center justify-between gap-4'>
+        <div className='flex items-cenhttps://demos.pixinvent.com/vuexy-nextjs-admin-template/documentation/docs/user-interface/components/toasts/ter justify-between gap-4'>
           <div className='flex items-center gap-2'>
             <Typography className='hidden sm:block'>نمایش</Typography>
             <CustomTextField
@@ -327,7 +268,6 @@ const DocumentListTable = () => {
             </CustomTextField>
           </div>
           <CustomTextField
-
             // value={globalFilter ?? ''}
             // onChange={value => setGlobalFilter(String(value))}
             placeholder='فیلتر بر اساس شماره'
@@ -337,91 +277,29 @@ const DocumentListTable = () => {
         <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
           <Button
             variant='contained'
-            component={Link}
             startIcon={<i className='tabler-plus' />}
-            href={'apps/invoice/add'}
+            onClick={async () => {
+              await handleInitDocument()
+            }}
             className='is-full sm:is-auto'
           >
             ایجاد فایل نامبرینگ
           </Button>
         </div>
       </CardContent>
-      <div className='overflow-x-auto'>
-        <table className={tableStyles.table}>
-          <thead>
-            {table.getHeaderGroups().map(headerGroup => (
-              <tr key={headerGroup.id}>
-                {headerGroup.headers.map(header => (
-                  <th key={header.id}>
-                    {header.isPlaceholder ? null : (
-                      <>
-                        <div
-                          className={classnames({
-                            'flex items-center': header.column.getIsSorted(),
-                            'cursor-pointer select-none': header.column.getCanSort()
-                          })}
-                          onClick={header.column.getToggleSortingHandler()}
-                        >
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                          {{
-                            asc: <i className='tabler-chevron-up text-xl' />,
-                            desc: <i className='tabler-chevron-down text-xl' />
-                          }[header.column.getIsSorted()] ?? null}
-                        </div>
-                      </>
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          {query.isPending ? (
-            <tbody>
-              {[...Array(10).keys()].map(i => (
-                <tr key={i}>
-                  {table.getHeaderGroups()[0].headers.map(header => (
-                    <td key={header.id}>
-                      <Skeleton variant='text' />
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          ) : table.getRowModel().rows.length === 0 ? (
-            <tbody>
-              <tr>
-                <td colSpan={table.getVisibleFlatColumns().length} className='text-center'>
-                  <Typography>هیچ سندی یافت نشد</Typography>
-                </td>
-              </tr>
-            </tbody>
-          ) : (
-            <tbody>
-              {table
-                .getRowModel()
-                .rows.slice(0, table.getState().pagination.pageSize)
-                .map(row => {
-                  return (
-                    <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
-                      {row.getVisibleCells().map(cell => (
-                        <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
-                      ))}
-                    </tr>
-                  )
-                })}
-            </tbody>
-          )}
-        </table>
-      </div>
-      <TablePagination
-        component={() => <TablePaginationComponent table={table} query={query} />}
-        count={table.getRowCount()}
-        rowsPerPage={table.getState().pagination.pageSize}
-        page={table.getState().pagination.pageIndex}
-        onPageChange={(_, page) => {
-          table.setPageIndex(page)
-        }}
-        onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
+      <PagedListTable table={table} query={query} />
+      <CreateDocument
+        initial={{documentId}}
+        open={dialogOpen}
+        setOpen={setDialogOpen}
+        steps={[
+          {
+            title: 'ورود اطلاعات',
+            icon: 'tabler-transfer-in',
+            render: ({ state, setState }) => <StepEdit state={state} setState={setState} />
+          }
+        ]}
+        onSubmit={handleCreateDocument}
       />
     </Card>
   )

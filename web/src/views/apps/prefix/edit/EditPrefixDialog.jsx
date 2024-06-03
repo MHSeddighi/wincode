@@ -1,0 +1,204 @@
+'use client'
+
+// React Imports
+import { useEffect, useState } from 'react'
+
+// MUI Imports
+import Grid from '@mui/material/Grid'
+import Dialog from '@mui/material/Dialog'
+import Button from '@mui/material/Button'
+import DialogTitle from '@mui/material/DialogTitle'
+import DialogContent from '@mui/material/DialogContent'
+import DialogActions from '@mui/material/DialogActions'
+import Chip from '@mui/material/Chip'
+import MenuItem from '@mui/material/MenuItem'
+import Typography from '@mui/material/Typography'
+import LinearProgress from '@mui/material/LinearProgress'
+import Switch from '@mui/material/Switch'
+import { FormControlLabel } from '@mui/material'
+
+// Component Imports
+import DialogCloseButton from '@/components/DialogCloseButton'
+import CustomTextField from '@core/components/mui/TextField'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { toast } from 'react-toastify'
+import client from '@/libs/api'
+
+const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
+  // States
+  const [data, setData] = useState()
+  const [params, setParams] = useState()
+
+  const query = useQuery({
+    queryKey: ['editCurrentPrefix', params],
+    queryFn: async () => {
+      const res = await client.get('/prefixes', {
+        params: {
+          page: 1,
+          size: 1,
+          ...params
+        }
+      })
+
+      return res.data
+    },
+    placeholderData: keepPreviousData
+  })
+
+  useEffect(() => {
+    const results = query.data?.results ?? []
+    if (results.length > 0 && data?.code && data?.region) {
+      toast.success('پیش شماره بارگزاری شد')
+      setData(results[0])
+    }
+  }, [query.data?.results])
+
+  useEffect(() => {
+    setData(initial)
+  }, [initial])
+
+  const handleLoad = () => {
+    if (data?.code && data?.region) {
+      setParams({ code: data.code, region: data.region })
+    }
+  }
+
+  const handleClose = () => {
+    onSubmit(data)
+    setOpen(false)
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onClose={handleClose}
+      maxWidth='md'
+      scroll='body'
+      sx={{ '& .MuiDialog-paper': { overflow: 'visible' } }}
+    >
+      <DialogCloseButton onClick={handleClose} disableRipple>
+        <i className='tabler-x' />
+      </DialogCloseButton>
+      <DialogTitle variant='h4' className='flex gap-2 flex-col text-center sm:pbs-16 sm:pbe-6 sm:pli-16'>
+        ویرایش پیش شماره
+        <Typography component='span' className='flex flex-col text-center'>
+          برای ذخیره روی دکمه بستن کلیک کنید
+        </Typography>
+      </DialogTitle>
+      <form onSubmit={e => e.preventDefault()}>
+        <DialogContent className='overflow-visible pbs-0 sm:pli-16'>
+          <Grid container spacing={5}>
+            <Grid item xs={12}>
+              <CustomTextField
+                fullWidth
+                label='بهره بردار'
+                placeholder='شرکت بهره بردار'
+                value={data?.operator}
+                onChange={e => setData({ ...data, operator: e.target.value })}
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <CustomTextField
+                fullWidth
+                label='کد استان'
+                placeholder='کد استان بدون ۰ ابتدا'
+                value={data?.region}
+                onChange={e => setData({ ...data, region: e.target.value })}
+                onBlur={handleLoad}
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <CustomTextField
+                fullWidth
+                label='کد'
+                placeholder='پیش شماره'
+                value={data?.code}
+                onChange={e => setData({ ...data, code: e.target.value })}
+                onBlur={handleLoad}
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <CustomTextField
+                fullWidth
+                label='استان'
+                value={data?.state}
+                onChange={e => setData({ ...data, state: e.target.value })}
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <CustomTextField
+                select
+                fullWidth
+                label='شهرستان'
+                value={data?.city}
+                onChange={e => setData({ ...data, city: e.target.value })}
+              ></CustomTextField>
+            </Grid>
+            <Grid item xs={6} sm={3}>
+              <CustomTextField
+                fullWidth
+                label='کمینه طول ارقام'
+                type='number'
+                placeholder='0'
+                value={data?.range_min}
+                onChange={e => setData({ ...data, range_min: e.target.value })}
+              />
+            </Grid>
+            <Grid item xs={6} sm={3}>
+              <CustomTextField
+                fullWidth
+                label='بیشینه طول ارقام'
+                type='number'
+                placeholder='0'
+                value={data?.range_max}
+                onChange={e => setData({ ...data, range_max: e.target.value })}
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <CustomTextField
+                fullWidth
+                label='SC/PC'
+                value={data?.scpc}
+                onChange={e => setData({ ...data, scpc: e.target.value })}
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <CustomTextField
+                fullWidth
+                label='نام مرکز'
+                value={data?.center_name}
+                onChange={e => setData({ ...data, center_name: e.target.value })}
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <CustomTextField
+                select
+                fullWidth
+                label='نوع مرکز'
+                value={data?.center_type}
+                onChange={e => setData({ ...data, center_type: e.target.value })}
+              >
+                {/* {countries.map((country, index) => (
+                  <MenuItem key={index} value={index === 0 ? '' : country.toLowerCase().replace(/\s+/g, '-')}>
+                    {country}
+                  </MenuItem>
+                ))} */}
+              </CustomTextField>
+            </Grid>
+          </Grid>
+        </DialogContent>
+        {query.isFetching && <LinearProgress />}
+        {/* <DialogActions className='justify-center pbs-0 sm:pbe-16 sm:pli-16'>
+          <Button variant='contained' onClick={handleClose} type='submit'>
+            Submit
+          </Button>
+          <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
+            Cancel
+          </Button>
+        </DialogActions> */}
+      </form>
+    </Dialog>
+  )
+}
+
+export default EditPrefixDialog

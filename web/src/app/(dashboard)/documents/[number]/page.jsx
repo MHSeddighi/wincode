@@ -11,10 +11,10 @@ const PreviewPage = async ({ params }) => {
   return (
     <Grid container spacing={6}>
       <Grid item xs={12} md={9}>
-        <PreviewCard id={params.id} />
+        <PreviewCard number={params.number} />
       </Grid>
       <Grid item xs={12} md={3}>
-        <PreviewActions id={params.id} />
+        <PreviewActions number={params.number} />
       </Grid>
     </Grid>
   )

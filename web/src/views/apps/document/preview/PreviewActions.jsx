@@ -11,10 +11,18 @@ import { useParams } from 'next/navigation'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Button from '@mui/material/Button'
+import { useQuery } from '@tanstack/react-query'
 
-const PreviewActions = ({ id }) => {
+const PreviewActions = ({ number }) => {
   // Hooks
-  const { lang: locale } = useParams()
+  const { data } = useQuery({
+    queryKey: ['documents', number],
+    queryFn: async () => {
+      const res = await client.get(`/documents/${number}`)
+
+      return res.data
+    }
+  })
 
   return (
     <>
@@ -27,11 +35,11 @@ const PreviewActions = ({ id }) => {
             startIcon={<i className='tabler-send' />}
             onClick={() => {}}
           >
-            Send Invoice
+            بارگیری فایل سند
           </Button>
-          <Button fullWidth color='secondary' variant='tonal' className='capitalize'>
-            Download
-          </Button>
+          {data?.data_file && (<Button component={Link} href={data?.data_file} fullWidth color='secondary' variant='tonal' className='capitalize'>
+            فایل اکسل
+          </Button>)}
           <div className='flex items-center gap-4'>
             <Button
               fullWidth
@@ -40,9 +48,9 @@ const PreviewActions = ({ id }) => {
               color='secondary'
               variant='tonal'
               className='capitalize'
-              href={`/apps/invoice/print/${id}`}
+              href={`/apps/invoice/print/${number}`}
             >
-              Print
+              فایل افزودن
             </Button>
             <Button
               fullWidth
@@ -50,9 +58,9 @@ const PreviewActions = ({ id }) => {
               color='secondary'
               variant='tonal'
               className='capitalize'
-              href={`apps/invoice/edit/${id}`}
+              href={`apps/invoice/edit/${number}`}
             >
-              Edit
+              فایل حذف
             </Button>
           </div>
           <Button
@@ -61,10 +69,21 @@ const PreviewActions = ({ id }) => {
             variant='contained'
             className='capitalize'
             onClick={() => {}}
-            startIcon={<i className='tabler-currency-dollar' />}
+            startIcon={<i className='tabler-checks' />}
           >
-            Add Payment
+            تایید سند
           </Button>
+
+          {data?.can_delete && <Button
+            fullWidth
+            color='error'
+            variant='contained'
+            className='capitalize'
+            onClick={() => {}}
+            startIcon={<i className='tabler-trash' />}
+          >
+            حذف سند
+          </Button>}
         </CardContent>
       </Card>
     </>

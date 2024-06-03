@@ -1,11 +1,40 @@
 'use client'
 
 // MUI Imports
+import { useState, useEffect, useMemo } from 'react'
+
+import Link from 'next/link'
+
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Typography from '@mui/material/Typography'
 import Grid from '@mui/material/Grid'
 import Divider from '@mui/material/Divider'
+
+// Next Imports
+
+// MUI Imports
+import Checkbox from '@mui/material/Checkbox'
+import IconButton from '@mui/material/IconButton'
+import Chip from '@mui/material/Chip'
+
+import { createColumnHelper, getCoreRowModel, useReactTable } from '@tanstack/react-table'
+
+import { useQuery, keepPreviousData } from '@tanstack/react-query'
+
+// Third-party Imports
+
+import { digitsEnToFa } from '@persian-tools/persian-tools'
+
+// Component Imports
+import { toast } from 'react-toastify'
+
+import PagedListTable from '@/components/PagedListTable'
+
+// Util Imports
+
+// Style Imports
+import client from '@/libs/api'
 
 // Component Imports
 import Logo from '@components/layout/shared/Logo'
@@ -13,8 +42,157 @@ import Logo from '@components/layout/shared/Logo'
 // Style Imports
 import tableStyles from '@core/styles/table.module.css'
 
-const PreviewCard = ({ id }) => {
-  
+const columnHelper = createColumnHelper()
+
+const PreviewCard = ({ number }) => {
+  const [pagination, setPagination] = useState({
+    pageIndex: 0,
+    pageSize: 20
+  })
+
+  const [sorting, setSorting] = useState([])
+
+  const { data } = useQuery({
+    queryKey: ['documents', number],
+    queryFn: async () => {
+      const res = await client.get(`/documents/${number}`)
+
+      return res.data
+    }
+  })
+
+  const query = useQuery({
+    queryKey: ['prefixes', pagination, sorting, number],
+    queryFn: async () => {
+      const res = await client.get('/prefixes', {
+        params: {
+          page: pagination.pageIndex + 1,
+          size: pagination.pageSize,
+          ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
+          document__number: number
+        }
+      })
+
+      return res.data
+    },
+    placeholderData: keepPreviousData
+  })
+
+  const [rowSelection, setRowSelection] = useState({})
+
+  useEffect(() => {
+    if (query.error) {
+      toast.error('خطا در دریافت اطلاعات')
+      console.log(query.error)
+    }
+  }, [query.error])
+
+  const columns = useMemo(
+    () => [
+      {
+        id: 'select',
+        header: ({ table }) => (
+          <Checkbox
+            {...{
+              checked: table.getIsAllRowsSelected(),
+              indeterminate: table.getIsSomeRowsSelected(),
+              onChange: table.getToggleAllRowsSelectedHandler()
+            }}
+          />
+        ),
+        cell: ({ row }) => (
+          <Checkbox
+            {...{
+              checked: row.getIsSelected(),
+              disabled: !row.getCanSelect(),
+              indeterminate: row.getIsSomeSelected(),
+              onChange: row.getToggleSelectedHandler()
+            }}
+          />
+        )
+      },
+      columnHelper.accessor('operator', {
+        header: 'بهره بردار',
+        cell: ({ row }) => <Typography>{row.original.operator}</Typography>
+      }),
+      columnHelper.accessor('range', {
+        header: 'ارقام مشترک',
+        enableSorting: false,
+        cell: ({ row }) => (
+          <Typography>
+            <Chip
+              label={`${row.original.range_max} - ${row.original.range_min}`}
+              color='primary'
+              size='small'
+              variant='tonal'
+            />
+          </Typography>
+        )
+      }),
+      columnHelper.accessor('center_name', {
+        header: 'مرکز',
+        cell: ({ row }) => <Typography>{row.original.center_name}</Typography>
+      }),
+      columnHelper.accessor('region', {
+        header: 'کد استان',
+        cell: ({ row }) => <Typography>{digitsEnToFa(row.original.region || '-')}</Typography>
+      }),
+      columnHelper.accessor('code', {
+        header: 'کد',
+        cell: ({ row }) => <Typography>{digitsEnToFa(row.original.code || '-')}</Typography>
+      }),
+      columnHelper.accessor('scpc', {
+        header: 'SC/PC',
+        cell: ({ row }) => <Typography>{row.original.scpc}</Typography>
+      }),
+      columnHelper.accessor('state', {
+        header: 'استان',
+        cell: ({ row }) => <Typography>{row.original.state}</Typography>
+      }),
+      columnHelper.accessor('city', {
+        header: 'شهرستان',
+        cell: ({ row }) => <Typography>{row.original.city}</Typography>
+      }),
+      columnHelper.accessor('action', {
+        header: 'عملیات',
+        cell: ({ row }) => (
+          <div className='flex items-center'>
+            <IconButton>
+              <Link href={`/prefixes/${row.original.id}`} className='flex'>
+                <i className='tabler-eye text-[22px] text-textSecondary' />
+              </Link>
+            </IconButton>
+          </div>
+        ),
+        enableSorting: false
+      })
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  )
+
+  const table = useReactTable({
+    data: query.data?.results ?? [],
+    rowCount: query.data?.count,
+    columns,
+    state: {
+      rowSelection,
+      pagination,
+      sorting
+    },
+    initialState: {
+      pagination: {
+        pageSize: 20
+      }
+    },
+    manualPagination: true,
+    manualSorting: true,
+    enableRowSelection: true,
+    onPaginationChange: setPagination,
+    onSortingChange: setSorting,
+    onRowSelectionChange: setRowSelection,
+    getCoreRowModel: getCoreRowModel()
+  })
 
   return (
     <Card>
@@ -34,10 +212,10 @@ const PreviewCard = ({ id }) => {
                   </div>
                 </div>
                 <div className='flex flex-col gap-6'>
-                  <Typography variant='h5'>{`Invoice #${id}`}</Typography>
+                  <Typography variant='h5'>{`سند شماره #${data?.number}`}</Typography>
                   <div className='flex flex-col gap-1'>
-                    <Typography color='text.primary'>{`Date Issued: ${invoiceData.issuedDate}`}</Typography>
-                    <Typography color='text.primary'>{`Date Due: ${invoiceData.dueDate}`}</Typography>
+                    {/* <Typography color='text.primary'>{`Date Issued: ${invoiceData.issuedDate}`}</Typography> */}
+                    {/* <Typography color='text.primary'>{`Date Due: ${invoiceData.dueDate}`}</Typography> */}
                   </div>
                 </div>
               </div>
@@ -51,11 +229,11 @@ const PreviewCard = ({ id }) => {
                     Invoice To:
                   </Typography>
                   <div>
-                    <Typography>{invoiceData.name}</Typography>
-                    <Typography>{invoiceData.company}</Typography>
-                    <Typography>{invoiceData.address}</Typography>
-                    <Typography>{invoiceData.contact}</Typography>
-                    <Typography>{invoiceData.companyEmail}</Typography>
+                    {/* <Typography>{invoiceData.name}</Typography> */}
+                    {/* <Typography>{invoiceData.company}</Typography> */}
+                    {/* <Typography>{invoiceData.address}</Typography> */}
+                    {/* <Typography>{invoiceData.contact}</Typography> */}
+                    {/* <Typography>{invoiceData.companyEmail}</Typography> */}
                   </div>
                 </div>
               </Grid>
@@ -91,40 +269,7 @@ const PreviewCard = ({ id }) => {
             </Grid>
           </Grid>
           <Grid item xs={12}>
-            <div className='overflow-x-auto border rounded'>
-              <table className={tableStyles.table}>
-                <thead className='border-bs-0'>
-                  <tr>
-                    <th className='!bg-transparent'>Item</th>
-                    <th className='!bg-transparent'>Description</th>
-                    <th className='!bg-transparent'>Hours</th>
-                    <th className='!bg-transparent'>Qty</th>
-                    <th className='!bg-transparent'>Total</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.map((item, index) => (
-                    <tr key={index}>
-                      <td>
-                        <Typography color='text.primary'>{item.Item}</Typography>
-                      </td>
-                      <td>
-                        <Typography color='text.primary'>{item.Description}</Typography>
-                      </td>
-                      <td>
-                        <Typography color='text.primary'>{item.Hours}</Typography>
-                      </td>
-                      <td>
-                        <Typography color='text.primary'>{item.Qty}</Typography>
-                      </td>
-                      <td>
-                        <Typography color='text.primary'>{item.Total}</Typography>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <PagedListTable query={query} table={table} />
           </Grid>
           <Grid item xs={12}>
             <div className='flex justify-between flex-col gap-y-4 sm:flex-row'>
