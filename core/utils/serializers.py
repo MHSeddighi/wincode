@@ -35,6 +35,18 @@ class JalaliDateTimeField(serializers.DateTimeField):
             raise serializers.ValidationError("Invalid Jalali datetime format. Use YYYY-MM-DD HH:MM:SS.")
 
 
+class LimitedLengthCharField(serializers.CharField):
+    def __init__(self, *args, max_output_length=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.max_output_length = max_output_length
+
+    def to_representation(self, value):
+        value = super().to_representation(value)
+        if self.max_output_length is not None and len(value) > self.max_output_length:
+            return value[:self.max_output_length]
+        return value
+
+
 
 class DynamicRelatedField(RelatedField):
     def __init__(self, serializer_path=None, **kwargs):

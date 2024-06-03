@@ -13,6 +13,7 @@ handler404 = handle404
 apipatterns = [
     path('auth/', include('apps.myauth.urls')),
     path('documents', include('apps.documents.urls')),
+    path('prefixes', include('apps.prefixes.urls')),
 ]
 
 adminpatterns = [

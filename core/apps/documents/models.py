@@ -2,7 +2,20 @@ from django.db import models
 from uuid import uuid4
 
 
+class DocumentManager(models.Manager):
+    def next_number(self):
+        return (self.aggregate(models.Max('number'))['number__max'] or 0) + 1
+    
+    def max_number(self):
+        return  self.aggregate(models.Max('number'))['number__max'] or 0
+    
+    def all_active(self):
+        return self.filter(status__in=[Document.Status.PENDING, Document.Status.CONFIRMED])
+
+
 class Document(models.Model):
+    objects = DocumentManager()
+    
     class Status(models.TextChoices):
         DRAFT = 'draft', 'پیش نویس'
         INITIATED = 'initiated', 'آغاز شده'

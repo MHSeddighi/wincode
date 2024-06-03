@@ -17,7 +17,7 @@ class MatchStatus(models.TextChoices):
     LENGTH_FIX = 'length_fix', "اصلاح طول ارقام"
     OPERATOR_CHANGE = 'operator_change', "تغییر بهره بردار"
     NO_ACTION = 'no_action', "بدون اقدام"
-    
+
     
 class MatchCase(models.Model):
     old_range_min = models.PositiveSmallIntegerField(verbose_name="کمینه طول ارقام فعلی")
@@ -47,6 +47,8 @@ class Prefix(models.Model):
     operator = models.CharField(max_length=255, verbose_name="بهره بردار")
     system_type = models.CharField(max_length=255, blank=True, null=True, verbose_name="نوع سیستم")
     center_type = models.CharField(max_length=255, blank=True, null=True, verbose_name="نوع مرکز")
+    center_name = models.CharField(max_length=255, blank=True, null=True, verbose_name="نام مرکز")
+    scpc = models.CharField(max_length=255, blank=True, null=True, verbose_name="SCPC")
  
     matched_status = models.CharField(max_length=15, choices=MatchStatus.choices, default=MatchStatus.NO_ACTION, verbose_name="وضعیت مطابقت")
     matched_operator = models.ForeignKey(Operator, on_delete=models.SET_NULL, null=True, blank=True, related_name='prefixes', verbose_name="بهره بردار مطابق")

@@ -5,8 +5,8 @@ from django.db import transaction, models
 import pandas as pd
 import jdatetime
 
-from .models import Document
-from ..prefixes.models import Prefix
+from .models import *
+from ..prefixes.models import Prefix, MatchCase, MatchStatus
 from .serializers import *
 
 class ParseDocument(views.APIView):
@@ -19,19 +19,22 @@ class ParseDocument(views.APIView):
                 'state': row[2],
                 'city': row[3],
                 'operator': row[4],
-                'number': str(row[5]),
+                'code': str(row[5])[:min(4, len(str(row[5])))],
                 'scpc': row[6],
-                'center': row[7],
-                'stateNumber': str(row[8]),
-                'range': {
-                    'min': int(row[9].split('-')[0].strip()),
-                    'max': int(row[9].split('-')[1].strip()),
-                },
+                'center_name': row[7],
+                'region': str(row[8]),
+                'center_type': 'LX',
+                'range_min': max(int(row[9].split('-')[0].strip()) - 4, 0),
+                'range_max': max(int(row[9].split('-')[1].strip()) - 4, 0),
             })
         
         return prefixes
     
     def post(self, request):
+        existing_document = Document.objects.filter(status__in=[Document.Status.PENDING]).first()
+        if existing_document:
+            raise serializers.ValidationError('ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است.')
+        
         document = Document(
             creator=request.user,
             status=Document.Status.INITIATED,
@@ -40,9 +43,11 @@ class ParseDocument(views.APIView):
         
         parse_result = self.parse_excel_file(document.data_file)
         
-        document.save()     
+        document.save()
+        
+        doc = DocumentCreateSerializer()
 
-        return JsonResponse({'prefixes': parse_result}, status=200)
+        return JsonResponse({'prefixes': parse_result, 'document': doc.to_representation(instance=document)}, status=200)    
 
 
 class ImportISMN(views.APIView):
@@ -115,17 +120,88 @@ class ImportISMN(views.APIView):
 
 class DocumentList(generics.GenericAPIView, mixins.ListModelMixin):
     serializer_class = DocumentListSerializer
-    queryset = Document.objects.all().select_related('creator').order_by(models.F('number').desc(nulls_last=True))
+    queryset = Document.objects.all_active().select_related('creator').order_by(models.F('number').desc(nulls_last=False))
 
     def get(self, request, *args, **kwargs):
         return self.list(request, *args, **kwargs)
 
 
+class DocumentDetail(generics.RetrieveAPIView):
+    serializer_class = DocumentDetailSerializer
+    queryset = Document.objects.all_active()
+    lookup_field = 'number'
+
+
 class LastDocument(generics.RetrieveAPIView):
     serializer_class = LastDocumentSerializer
-    queryset = Document.objects.all().select_related('creator').order_by(models.F('number').desc(nulls_last=True)).first()
+    queryset = Document.objects.all_active().select_related('creator').order_by(models.F('number').desc(nulls_last=True)).first()
     
     def get(self, request):
         instance = self.get_queryset()
         serializer = self.get_serializer(instance)
         return JsonResponse(serializer.data)
+
+
+class CreateDocument(generics.CreateAPIView):
+    serializer_class = DocumentCreateSerializer
+    queryset = Document.objects.all()
+    
+    def perform_create(self, serializer):
+        existing_document = Document.objects.filter(status__in=[Document.Status.PENDING]).first()
+        if existing_document:
+            raise serializers.ValidationError('ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است.')
+
+        serializer.save(creator=self.request.user, status=Document.Status.INITIATED)
+
+
+class UpdateDocument(generics.UpdateAPIView):
+    serializer_class = DocumentUpdateSerializer
+    queryset = Document.objects.all()
+    lookup_field = 'uuid'
+
+    def perform_update(self, serializer):
+        instance = self.get_object()
+        if instance.status != Document.Status.INITIATED:
+            raise serializers.ValidationError('امکان ویرایش سند فقط در وضعیت ابتدایی وجود دارد.')
+        existing_document = Document.objects.filter(status__in=[Document.Status.PENDING]).first()
+        if existing_document:
+            raise serializers.ValidationError('ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است.')
+        
+        serializer.save(instance=instance)
+        
+
+class ComparePrefixes(views.APIView):
+    def match_name(self, name1, name2):
+        return name1 == name2
+    
+    def compare_prefix(self, prefix):
+        try:
+            print(prefix['code'], prefix['region'])
+            parent = Prefix.objects.get(code=prefix['code'], region=prefix['region'])
+            parent_serializer = PrefixParentSerializer()
+            
+            for match in MatchCase.objects.all():
+                if (parent.range_min == match.old_range_min and parent.range_max == match.old_range_max and
+                    prefix['range_min'] == match.new_range_min and prefix['range_max'] == match.new_range_max and
+                    match.match_operator == self.match_name(prefix['operator'], parent.operator)):
+                    return {
+                        'range_min': match.result_range_min,
+                        'range_max': match.result_range_max,
+                        'matched_status': match.result_status,
+                        'matched_parent': parent_serializer.to_representation(instance=parent),
+                    }
+            return {
+                'matched_status': MatchStatus.NO_ACTION,
+                'matched_parent': parent_serializer.to_representation(instance=parent),
+            }
+        except Prefix.DoesNotExist:
+            return {
+                'matched_status': MatchStatus.NEW_PREFIX,
+                'matched_parent': None,
+            }
+    
+    def post(self, request):
+        prefixes = []
+        for prefix in request.data['prefixes']:
+            prefixes.append({**prefix, **self.compare_prefix(prefix)})
+        return JsonResponse({'prefixes': prefixes})

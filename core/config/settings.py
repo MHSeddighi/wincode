@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     'drf_yasg',
     'django_extensions',
     'extra_settings',
+    'django_filters',
     'rest_framework',
     'rest_framework_simplejwt',
     'apps.myauth',

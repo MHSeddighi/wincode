@@ -1,8 +1,5 @@
 FROM python:3.10-alpine AS builder
 
-RUN apk update
-RUN apk add gettext
-
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE 1
