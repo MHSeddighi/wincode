@@ -10,26 +10,27 @@ import Typography from '@mui/material/Typography'
 import Chip from '@mui/material/Chip'
 import Divider from '@mui/material/Divider'
 import Button from '@mui/material/Button'
-import { createColumnHelper, useReactTable, getCoreRowModel } from '@tanstack/react-table'
-import { flexRender } from '@tanstack/react-table'
+import { createColumnHelper, useReactTable, getCoreRowModel, flexRender } from '@tanstack/react-table'
 
 import IconButton from '@mui/material/IconButton'
 
-import EditPrefixDialog from '../../prefix/edit/EditPrefixDialog'
 import { digitsEnToFa } from '@persian-tools/persian-tools'
 
-import tableStyles from '@core/styles/table.module.css'
 import { useQuery } from '@tanstack/react-query'
+
+import EditPrefixDialog from '../../prefix/edit/EditPrefixDialog'
+
+import tableStyles from '@core/styles/table.module.css'
+
 import client from '@/libs/api'
 
 const columnHelper = createColumnHelper()
 
 const StepSubmit = ({ state, setState }) => {
-
   const query = useQuery({
     queryKey: ['compare', state?.raw],
     queryFn: async () => {
-      const res = await client.post('/documents/compare', {prefixes: state?.raw})
+      const res = await client.post('/documents/compare', { prefixes: state?.raw })
 
       return res.data
     }
@@ -84,7 +85,8 @@ const StepSubmit = ({ state, setState }) => {
       columnHelper.accessor('city', {
         header: 'شهرستان',
         cell: ({ row }) => <Typography>{row.original.city}</Typography>
-      }),
+      })
+
       // columnHelper.accessor('action', {
       //   header: 'عملیات',
       //   cell: ({ row }) => (
@@ -112,165 +114,185 @@ const StepSubmit = ({ state, setState }) => {
 
   return (
     <Grid>
-      {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'new_prefix').length && (<>
-      <Divider className='my-4'>پیش شماره های جدید</Divider>
-      <div className='overflow-x-auto'>
-        <table className={tableStyles.table}>
-          <thead>
-            {table.getHeaderGroups().map(headerGroup => (
-              <tr key={headerGroup.id}>
-                {headerGroup.headers.map(header => (
-                  <th key={header.id}>
-                    {header.isPlaceholder ? null : (
-                      <>
-                        <div className='flex items-center'>
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                          {{
-                            asc: <i className='tabler-chevron-up text-xl' />,
-                            desc: <i className='tabler-chevron-down text-xl' />
-                          }[header.column.getIsSorted()] ?? null}
-                        </div>
-                      </>
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-            <tbody>
-              {table.getRowModel().rows.filter(row => row.original?.matched_status === 'new_prefix').map(row => {
-                return (
-                  <tr key={row.id}>
-                    {row.getVisibleCells().map(cell => (
-                      <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+      {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'new_prefix').length && (
+        <>
+          <Divider className='my-4'>پیش شماره های جدید</Divider>
+          <div className='overflow-x-auto'>
+            <table className={tableStyles.table}>
+              <thead>
+                {table.getHeaderGroups().map(headerGroup => (
+                  <tr key={headerGroup.id}>
+                    {headerGroup.headers.map(header => (
+                      <th key={header.id}>
+                        {header.isPlaceholder ? null : (
+                          <>
+                            <div className='flex items-center'>
+                              {flexRender(header.column.columnDef.header, header.getContext())}
+                              {{
+                                asc: <i className='tabler-chevron-up text-xl' />,
+                                desc: <i className='tabler-chevron-down text-xl' />
+                              }[header.column.getIsSorted()] ?? null}
+                            </div>
+                          </>
+                        )}
+                      </th>
                     ))}
                   </tr>
-                )
-              })}
-            </tbody>
-        </table>
-      </div>
-      </>)}
+                ))}
+              </thead>
+              <tbody>
+                {table
+                  .getRowModel()
+                  .rows.filter(row => row.original?.matched_status === 'new_prefix')
+                  .map(row => {
+                    return (
+                      <tr key={row.id}>
+                        {row.getVisibleCells().map(cell => (
+                          <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+                        ))}
+                      </tr>
+                    )
+                  })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
 
-      {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'length_fix').length && (<>
-      <Divider className='my-4'>اصلاح طول ارقام مشترکین</Divider>
-      <div className='overflow-x-auto'>
-        <table className={tableStyles.table}>
-          <thead>
-            {table.getHeaderGroups().map(headerGroup => (
-              <tr key={headerGroup.id}>
-                {headerGroup.headers.map(header => (
-                  <th key={header.id}>
-                    {header.isPlaceholder ? null : (
-                      <>
-                        <div className='flex items-center'>
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                          {{
-                            asc: <i className='tabler-chevron-up text-xl' />,
-                            desc: <i className='tabler-chevron-down text-xl' />
-                          }[header.column.getIsSorted()] ?? null}
-                        </div>
-                      </>
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-            <tbody>
-              {table.getRowModel().rows.filter(row => row.original?.matched_status === 'length_fix').map(row => {
-                return (
-                  <tr key={row.id}>
-                    {row.getVisibleCells().map(cell => (
-                      <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+      {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'length_fix').length && (
+        <>
+          <Divider className='my-4'>اصلاح طول ارقام مشترکین</Divider>
+          <div className='overflow-x-auto'>
+            <table className={tableStyles.table}>
+              <thead>
+                {table.getHeaderGroups().map(headerGroup => (
+                  <tr key={headerGroup.id}>
+                    {headerGroup.headers.map(header => (
+                      <th key={header.id}>
+                        {header.isPlaceholder ? null : (
+                          <>
+                            <div className='flex items-center'>
+                              {flexRender(header.column.columnDef.header, header.getContext())}
+                              {{
+                                asc: <i className='tabler-chevron-up text-xl' />,
+                                desc: <i className='tabler-chevron-down text-xl' />
+                              }[header.column.getIsSorted()] ?? null}
+                            </div>
+                          </>
+                        )}
+                      </th>
                     ))}
                   </tr>
-                )
-              })}
-            </tbody>
-        </table>
-      </div>
-      </>)}
+                ))}
+              </thead>
+              <tbody>
+                {table
+                  .getRowModel()
+                  .rows.filter(row => row.original?.matched_status === 'length_fix')
+                  .map(row => {
+                    return (
+                      <tr key={row.id}>
+                        {row.getVisibleCells().map(cell => (
+                          <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+                        ))}
+                      </tr>
+                    )
+                  })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
 
-      {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'operator_change').length && (<>
-      <Divider className='my-4'>تغییر بهره بردار</Divider>
-      <div className='overflow-x-auto'>
-        <table className={tableStyles.table}>
-          <thead>
-            {table.getHeaderGroups().map(headerGroup => (
-              <tr key={headerGroup.id}>
-                {headerGroup.headers.map(header => (
-                  <th key={header.id}>
-                    {header.isPlaceholder ? null : (
-                      <>
-                        <div className='flex items-center'>
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                          {{
-                            asc: <i className='tabler-chevron-up text-xl' />,
-                            desc: <i className='tabler-chevron-down text-xl' />
-                          }[header.column.getIsSorted()] ?? null}
-                        </div>
-                      </>
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-            <tbody>
-              {table.getRowModel().rows.filter(row => row.original?.matched_status === 'operator_change').map(row => {
-                return (
-                  <tr key={row.id}>
-                    {row.getVisibleCells().map(cell => (
-                      <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+      {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'operator_change').length && (
+        <>
+          <Divider className='my-4'>تغییر بهره بردار</Divider>
+          <div className='overflow-x-auto'>
+            <table className={tableStyles.table}>
+              <thead>
+                {table.getHeaderGroups().map(headerGroup => (
+                  <tr key={headerGroup.id}>
+                    {headerGroup.headers.map(header => (
+                      <th key={header.id}>
+                        {header.isPlaceholder ? null : (
+                          <>
+                            <div className='flex items-center'>
+                              {flexRender(header.column.columnDef.header, header.getContext())}
+                              {{
+                                asc: <i className='tabler-chevron-up text-xl' />,
+                                desc: <i className='tabler-chevron-down text-xl' />
+                              }[header.column.getIsSorted()] ?? null}
+                            </div>
+                          </>
+                        )}
+                      </th>
                     ))}
                   </tr>
-                )
-              })}
-            </tbody>
-        </table>
-      </div>
-      </>)}
+                ))}
+              </thead>
+              <tbody>
+                {table
+                  .getRowModel()
+                  .rows.filter(row => row.original?.matched_status === 'operator_change')
+                  .map(row => {
+                    return (
+                      <tr key={row.id}>
+                        {row.getVisibleCells().map(cell => (
+                          <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+                        ))}
+                      </tr>
+                    )
+                  })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
 
-      {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'no_action').length && (<>
-      <Divider className='my-4'>بدون اقدام</Divider>
-      <div className='overflow-x-auto'>
-        <table className={tableStyles.table}>
-          <thead>
-            {table.getHeaderGroups().map(headerGroup => (
-              <tr key={headerGroup.id}>
-                {headerGroup.headers.map(header => (
-                  <th key={header.id}>
-                    {header.isPlaceholder ? null : (
-                      <>
-                        <div className='flex items-center'>
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                          {{
-                            asc: <i className='tabler-chevron-up text-xl' />,
-                            desc: <i className='tabler-chevron-down text-xl' />
-                          }[header.column.getIsSorted()] ?? null}
-                        </div>
-                      </>
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-            <tbody>
-              {table.getRowModel().rows.filter(row => row.original?.matched_status === 'no_action').map(row => {
-                return (
-                  <tr key={row.id}>
-                    {row.getVisibleCells().map(cell => (
-                      <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+      {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'no_action').length && (
+        <>
+          <Divider className='my-4'>بدون اقدام</Divider>
+          <div className='overflow-x-auto'>
+            <table className={tableStyles.table}>
+              <thead>
+                {table.getHeaderGroups().map(headerGroup => (
+                  <tr key={headerGroup.id}>
+                    {headerGroup.headers.map(header => (
+                      <th key={header.id}>
+                        {header.isPlaceholder ? null : (
+                          <>
+                            <div className='flex items-center'>
+                              {flexRender(header.column.columnDef.header, header.getContext())}
+                              {{
+                                asc: <i className='tabler-chevron-up text-xl' />,
+                                desc: <i className='tabler-chevron-down text-xl' />
+                              }[header.column.getIsSorted()] ?? null}
+                            </div>
+                          </>
+                        )}
+                      </th>
                     ))}
                   </tr>
-                )
-              })}
-            </tbody>
-        </table>
-      </div>
-      </>)}
+                ))}
+              </thead>
+              <tbody>
+                {table
+                  .getRowModel()
+                  .rows.filter(row => row.original?.matched_status === 'no_action')
+                  .map(row => {
+                    return (
+                      <tr key={row.id}>
+                        {row.getVisibleCells().map(cell => (
+                          <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+                        ))}
+                      </tr>
+                    )
+                  })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
     </Grid>
   )
 }

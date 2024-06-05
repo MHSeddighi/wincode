@@ -12,15 +12,19 @@ import Typography from '@mui/material/Typography'
 import Divider from '@mui/material/Divider'
 import MuiStepper from '@mui/material/Stepper'
 import styled from '@mui/material/styles/styled'
-import CustomAvatar from '@core/components/mui/Avatar'
+
 import classnames from 'classnames'
+
 import Button from '@mui/material/Button'
+
+import { Grid } from '@mui/material'
+
+import CustomAvatar from '@core/components/mui/Avatar'
 
 import DirectionalIcon from '@components/DirectionalIcon'
 
 // Styled Component Imports
 import StepperWrapper from '@core/styles/stepper'
-import { Grid } from '@mui/material'
 
 // Styled Components
 const Stepper = styled(MuiStepper)(({ theme }) => ({
@@ -77,17 +81,22 @@ const Wizard = ({ steps, initial, onSubmit, handleClose }) => {
       if (onSubmit) {
         onSubmit(state)
       }
+
       handleClose()
+
       return
     }
+
     setActiveStep(activeStep + 1)
   }
 
   const handleBack = () => {
     if (activeStep === 0) {
       handleClose()
+
       return
     }
+
     setActiveStep(activeStep - 1)
   }
 

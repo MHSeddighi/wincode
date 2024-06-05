@@ -10,7 +10,10 @@ import PrefixListTable from './PrefixListTable'
 import PrefixCard from './PrefixCard'
 
 const PrefixList = () => {
-  const [filters, setFilters] = useState({})
+  const [filters, setFilters] = useState({
+    is_active: true,
+    document__status: 'confirmed'
+  })
 
   return (
     <Grid container spacing={6}>

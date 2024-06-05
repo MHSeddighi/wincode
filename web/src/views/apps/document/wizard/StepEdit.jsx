@@ -13,6 +13,7 @@ import { createColumnHelper, flexRender, getCoreRowModel, useReactTable } from '
 import IconButton from '@mui/material/IconButton'
 
 import { digitsEnToFa } from '@persian-tools/persian-tools'
+
 import EditPrefixDialog from '../../prefix/edit/EditPrefixDialog'
 
 import tableStyles from '@core/styles/table.module.css'
@@ -22,7 +23,7 @@ const columnHelper = createColumnHelper()
 const StepEdit = ({ state, setState }) => {
   const [currentRow, setCurrentRow] = useState(null)
   const [open, setOpen] = useState(false)
-  const [data, setData] = useState(state?.raw?.map(r => ({ ...r, id: `${r.region}${r.code}` })) ?? []);
+  const [data, setData] = useState(state?.raw?.map(r => ({ ...r, id: `${r.region}${r.code}` })) ?? [])
 
   const handleEditRow = row => {
     setCurrentRow(row)
@@ -84,16 +85,16 @@ const StepEdit = ({ state, setState }) => {
             <IconButton onClick={() => handleEditRow(row)}>
               <i className='tabler-edit text-[22px] text-textSecondary' />
             </IconButton>
-            {/* <IconButton onClick={() => handleDeleteRow(row)}>
+            <IconButton onClick={() => handleDeleteRow(row)}>
               <i className='tabler-trash text-[22px] text-error' />
-            </IconButton> */}
+            </IconButton>
           </div>
         ),
         enableSorting: false
       })
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [data]
   )
 
   const handleAddRow = () => {
@@ -102,26 +103,24 @@ const StepEdit = ({ state, setState }) => {
   }
 
   const handleDeleteRow = row => {
-    // console.log('handleDeleteRow', data);
-    const newData = data.filter(r => {
-      // console.log('original', row.original.id)
-      // console.log({ r })
-      return r.id !== row.original.id
-    })
+    const newData = data.filter(r => r.id !== row.original.id)
+
     setData(newData)
   }
 
   const handleUpdateRow = original => {
     const index = data.findIndex(r => r.id === currentRow.original.id)
+
     if (index !== -1) {
       const newData = [...data]
+
       newData[index] = original
       setData(newData)
     }
   }
 
   const table = useReactTable({
-    data: data,
+    data,
     columns,
     getCoreRowModel: getCoreRowModel()
   })

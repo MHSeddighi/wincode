@@ -54,6 +54,12 @@ function transformObject(input) {
   return output
 }
 
+function createParams(obj) {
+  return Object.entries(obj)
+    .map(([key, val]) => `${key}=${val}`)
+    .join('&')
+}
+
 const PrefixListTable = ({ filters }) => {
   const [pagination, setPagination] = useState({
     pageIndex: 0,
@@ -70,8 +76,6 @@ const PrefixListTable = ({ filters }) => {
           page: pagination.pageIndex + 1,
           size: pagination.pageSize,
           ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
-
-          // if filter is array then 'field__in=' query else 'field='
           ...transformObject(filters)
         }
       })
@@ -239,8 +243,12 @@ const PrefixListTable = ({ filters }) => {
           <Button
             variant='contained'
             component={Link}
+            target='_blank'
             startIcon={<i className='tabler-printer' />}
-            href={'apps/invoice/add'}
+            href={`/api/prefixes/export?${createParams({
+              ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
+              ...transformObject(filters)
+            })}`}
             className='is-full sm:is-auto'
           >
             دریافت خروجی

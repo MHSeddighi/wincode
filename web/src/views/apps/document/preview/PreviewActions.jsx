@@ -13,7 +13,13 @@ import CardContent from '@mui/material/CardContent'
 import Button from '@mui/material/Button'
 import { useQuery } from '@tanstack/react-query'
 
+import ConfirmDocumentDialog from './ConfirmDocumentDialog'
+import DeleteDocumentDialog from './DeleteDocumentDialog'
+
 const PreviewActions = ({ number }) => {
+  const [confirmation, setConfirmation] = useState(false)
+  const [deletion, setDeletion] = useState(false)
+
   // Hooks
   const { data } = useQuery({
     queryKey: ['documents', number],
@@ -33,13 +39,24 @@ const PreviewActions = ({ number }) => {
             variant='contained'
             className='capitalize'
             startIcon={<i className='tabler-send' />}
-            onClick={() => {}}
+            component={Link}
+            target='_blank'
+            href={`/api/documents/${data?.uuid}/export`}
           >
             بارگیری فایل سند
           </Button>
-          {data?.data_file && (<Button component={Link} href={data?.data_file} fullWidth color='secondary' variant='tonal' className='capitalize'>
-            فایل اکسل
-          </Button>)}
+          {data?.data_file && (
+            <Button
+              component={Link}
+              href={data?.data_file}
+              fullWidth
+              color='secondary'
+              variant='tonal'
+              className='capitalize'
+            >
+              فایل اکسل
+            </Button>
+          )}
           <div className='flex items-center gap-4'>
             <Button
               fullWidth
@@ -48,43 +65,65 @@ const PreviewActions = ({ number }) => {
               color='secondary'
               variant='tonal'
               className='capitalize'
-              href={`/apps/invoice/print/${number}`}
+              href={`/api/documents/${data?.uuid}/run`}
             >
-              فایل افزودن
+              فایل اجرا
             </Button>
             <Button
               fullWidth
               component={Link}
               color='secondary'
               variant='tonal'
+              target='_blank'
               className='capitalize'
-              href={`apps/invoice/edit/${number}`}
+              href={`/api/documents/${data?.uuid}/remove`}
             >
               فایل حذف
             </Button>
           </div>
-          <Button
-            fullWidth
-            color='success'
-            variant='contained'
-            className='capitalize'
-            onClick={() => {}}
-            startIcon={<i className='tabler-checks' />}
-          >
-            تایید سند
-          </Button>
+          {data?.status == 'pending' && (
+            <Button
+              fullWidth
+              color='success'
+              variant='contained'
+              className='capitalize'
+              onClick={() => setConfirmation(true)}
+              startIcon={<i className='tabler-checks' />}
+            >
+              تایید سند
+            </Button>
+          )}
 
-          {data?.can_delete && <Button
-            fullWidth
-            color='error'
-            variant='contained'
-            className='capitalize'
-            onClick={() => {}}
-            startIcon={<i className='tabler-trash' />}
-          >
-            حذف سند
-          </Button>}
+          {data?.signed_file && (
+            <Button
+              component={Link}
+              href={data?.signed_file}
+              fullWidth
+              color='secondary'
+              variant='tonal'
+              className='capitalize'
+            >
+              فایل تایید
+            </Button>
+          )}
+
+          {data?.can_delete && (
+            <Button
+              fullWidth
+              color='error'
+              variant='contained'
+              className='capitalize'
+              onClick={() => {
+                setDeletion(true)
+              }}
+              startIcon={<i className='tabler-trash' />}
+            >
+              حذف سند
+            </Button>
+          )}
         </CardContent>
+        <ConfirmDocumentDialog open={confirmation} setOpen={setConfirmation} id={data?.uuid} />
+        <DeleteDocumentDialog open={deletion} setOpen={setDeletion} id={data?.uuid} />
       </Card>
     </>
   )

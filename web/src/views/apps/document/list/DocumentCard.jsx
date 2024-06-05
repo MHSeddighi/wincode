@@ -1,23 +1,26 @@
 'use client'
 
+import { useState } from 'react'
+
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import CardHeader from '@mui/material/CardHeader'
 
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+
+import { toast } from 'react-toastify'
+
 import CreateDocument from '../wizard'
 
-
 import FileUploaderSingle from '@/components/FileUploaderSingle'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
-import { toast } from 'react-toastify'
+
 import client from '@/libs/api'
 import StepEdit from '../wizard/StepEdit'
 import StepSubmit from '../wizard/StepSubmit'
 
 const DocumentCard = () => {
   const [dialogOpen, setDialogOpen] = useState(false)
-  const [documentId, setDocumentId] = useState("")
+  const [documentId, setDocumentId] = useState('')
   const [rawData, setRawData] = useState([])
   const queryClient = useQueryClient()
 
@@ -34,35 +37,41 @@ const DocumentCard = () => {
   })
 
   const handleCreateDocument = state => {
-    toast.promise(async () => {
-      await createDocumentMutation.mutateAsync(state.result)
-    }, {
-      pending: 'در حال ایجاد سند',
-      success: 'سند با موفقیت ایجاد شد',
-      error: 'مشکلی در ساخت سند به وجود آمد'
-    })
+    toast.promise(
+      async () => {
+        await createDocumentMutation.mutateAsync(state.result)
+      },
+      {
+        pending: 'در حال ایجاد سند',
+        success: 'سند با موفقیت ایجاد شد',
+        error: 'مشکلی در ساخت سند به وجود آمد'
+      }
+    )
   }
 
   const handleUpload = async file => {
-    toast.promise(async () => {
-      const data = new FormData()
+    toast.promise(
+      async () => {
+        const data = new FormData()
 
-      data.append('file', file[0])
-      
-      const res = await client.post('/documents/parse', data)
-  
-      setDocumentId(res.data.document.uuid)
-      setRawData(res.data.prefixes)
-      setDialogOpen(true)
-    }, {
-      pending: 'در حال بارگزاری سند',
-      success: 'سند با موفقیت بارگزاری شد',
-      error: {
-        render({data}) {
-          return data.response.data.join('\n')
+        data.append('file', file[0])
+
+        const res = await client.post('/documents/parse', data)
+
+        setDocumentId(res.data.document.uuid)
+        setRawData(res.data.prefixes)
+        setDialogOpen(true)
+      },
+      {
+        pending: 'در حال بارگزاری سند',
+        success: 'سند با موفقیت بارگزاری شد',
+        error: {
+          render({ data }) {
+            return data.response.data.join('\n')
+          }
         }
       }
-    })
+    )
   }
 
   return (
@@ -79,7 +88,7 @@ const DocumentCard = () => {
         />
       </CardContent>
       <CreateDocument
-        initial={{documentId, raw: rawData}}
+        initial={{ documentId, raw: rawData }}
         open={dialogOpen}
         setOpen={setDialogOpen}
         steps={[

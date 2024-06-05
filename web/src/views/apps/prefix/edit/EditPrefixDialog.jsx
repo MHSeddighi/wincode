@@ -18,11 +18,16 @@ import Switch from '@mui/material/Switch'
 import { FormControlLabel } from '@mui/material'
 
 // Component Imports
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+
+import { toast } from 'react-toastify'
+
 import DialogCloseButton from '@/components/DialogCloseButton'
 import CustomTextField from '@core/components/mui/TextField'
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { toast } from 'react-toastify'
+
 import client from '@/libs/api'
+
+import cities from '@/utils/cities.json'
 
 const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   // States
@@ -47,11 +52,18 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
 
   useEffect(() => {
     const results = query.data?.results ?? []
+
     if (results.length > 0 && data?.code && data?.region) {
       toast.success('پیش شماره بارگزاری شد')
       setData(results[0])
     }
   }, [query.data?.results])
+
+  useEffect(() => {
+    if (data?.state && !data?.region) {
+      setData({ ...data, region: cities.filter(city => city.state === data.state)[0].region })
+    }
+  }, [data?.state])
 
   useEffect(() => {
     setData(initial)
@@ -119,11 +131,20 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
             </Grid>
             <Grid item xs={12} sm={6}>
               <CustomTextField
+                select
                 fullWidth
                 label='استان'
                 value={data?.state}
                 onChange={e => setData({ ...data, state: e.target.value })}
-              />
+              >
+                {cities
+                  .map(city => city.state)
+                  .map((city, index) => (
+                    <MenuItem key={index} value={city}>
+                      {city}
+                    </MenuItem>
+                  ))}
+              </CustomTextField>
             </Grid>
             <Grid item xs={12} sm={6}>
               <CustomTextField
@@ -132,7 +153,13 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 label='شهرستان'
                 value={data?.city}
                 onChange={e => setData({ ...data, city: e.target.value })}
-              ></CustomTextField>
+              >
+                {(cities.filter(city => city.state === data?.state)[0] || { cities: [] }).cities.map((city, index) => (
+                  <MenuItem key={index} value={city}>
+                    {city}
+                  </MenuItem>
+                ))}
+              </CustomTextField>
             </Grid>
             <Grid item xs={6} sm={3}>
               <CustomTextField
@@ -178,11 +205,11 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 value={data?.center_type}
                 onChange={e => setData({ ...data, center_type: e.target.value })}
               >
-                {/* {countries.map((country, index) => (
-                  <MenuItem key={index} value={index === 0 ? '' : country.toLowerCase().replace(/\s+/g, '-')}>
-                    {country}
+                {['LX', 'MOBILE', 'IN', 'CALL CENTER', 'FCP', 'SERVCO', 'MVNO'].map((type, index) => (
+                  <MenuItem key={index} value={type}>
+                    {type}
                   </MenuItem>
-                ))} */}
+                ))}
               </CustomTextField>
             </Grid>
           </Grid>

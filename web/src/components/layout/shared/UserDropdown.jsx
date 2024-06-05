@@ -111,7 +111,7 @@ const UserDropdown = () => {
                       <Typography className='font-medium' color='text.primary'>
                         {!!profileQuery.data && getFullName(profileQuery.data)}
                       </Typography>
-                      <Typography variant='caption'>مدیر سیستم</Typography>
+                      {/* <Typography variant='caption'>مدیر سیستم</Typography> */}
                     </div>
                   </div>
                   <Divider className='mlb-1' />

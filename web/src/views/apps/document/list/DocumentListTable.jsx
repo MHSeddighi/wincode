@@ -16,9 +16,6 @@ import IconButton from '@mui/material/IconButton'
 import MenuItem from '@mui/material/MenuItem'
 import Tooltip from '@mui/material/Tooltip'
 
-import CreateDocument from '../wizard'
-import StepEdit from '../wizard/StepEdit'
-
 // Third-party Imports
 import classnames from 'classnames'
 import { createColumnHelper, getCoreRowModel, useReactTable } from '@tanstack/react-table'
@@ -29,6 +26,9 @@ import { digitsEnToFa } from '@persian-tools/persian-tools'
 
 // Component Imports
 import { toast } from 'react-toastify'
+
+import StepEdit from '../wizard/StepEdit'
+import CreateDocument from '../wizard'
 
 import PagedListTable from '@/components/PagedListTable'
 
@@ -54,7 +54,7 @@ const columnHelper = createColumnHelper()
 
 const DocumentListTable = () => {
   const [dialogOpen, setDialogOpen] = useState(false)
-  const [documentId, setDocumentId] = useState("")
+  const [documentId, setDocumentId] = useState('')
   const queryClient = useQueryClient()
 
   const [pagination, setPagination] = useState({
@@ -88,11 +88,12 @@ const DocumentListTable = () => {
 
   const handleInitDocument = async () => {
     try {
-    const res = await client.post('/documents/init');
-    setDocumentId(res.data.uuid);
-    setDialogOpen(true)
+      const res = await client.post('/documents/init')
+
+      setDocumentId(res.data.uuid)
+      setDialogOpen(true)
     } catch (e) {
-      toast.error(e.response.data.join('\n'));
+      toast.error(e.response.data.join('\n'))
     }
   }
 
@@ -206,13 +207,16 @@ const DocumentListTable = () => {
   })
 
   const handleCreateDocument = state => {
-    toast.promise(async () => {
-      await createDocumentMutation.mutateAsync(state.raw)
-    }, {
-      pending: 'در حال ایجاد سند',
-      success: 'سند با موفقیت ایجاد شد',
-      error: 'مشکلی در ساخت سند به وجود آمد'
-    })
+    toast.promise(
+      async () => {
+        await createDocumentMutation.mutateAsync(state.raw)
+      },
+      {
+        pending: 'در حال ایجاد سند',
+        success: 'سند با موفقیت ایجاد شد',
+        error: 'مشکلی در ساخت سند به وجود آمد'
+      }
+    )
   }
 
   const table = useReactTable({
@@ -268,6 +272,7 @@ const DocumentListTable = () => {
             </CustomTextField>
           </div>
           <CustomTextField
+
             // value={globalFilter ?? ''}
             // onChange={value => setGlobalFilter(String(value))}
             placeholder='فیلتر بر اساس شماره'
@@ -289,7 +294,7 @@ const DocumentListTable = () => {
       </CardContent>
       <PagedListTable table={table} query={query} />
       <CreateDocument
-        initial={{documentId}}
+        initial={{ documentId }}
         open={dialogOpen}
         setOpen={setDialogOpen}
         steps={[
