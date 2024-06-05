@@ -140,10 +140,9 @@ class DocumentDetail(generics.RetrieveAPIView):
 
 class LastDocument(generics.RetrieveAPIView):
     serializer_class = LastDocumentSerializer
-    queryset = Document.objects.all_active().select_related('creator').order_by(models.F('number').desc(nulls_last=True)).first()
     
     def get(self, request):
-        instance = self.get_queryset()
+        instance = Document.objects.all_active().select_related('creator').order_by(models.F('number').desc(nulls_last=True)).first()
         serializer = self.get_serializer(instance)
         return JsonResponse(serializer.data)
 
