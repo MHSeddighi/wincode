@@ -1,0 +1,20 @@
+remove add button for excel document
+change next to confirm in wizard
+fix wizard headers
+disable center_type in excel document for wizard
+Change text of add and remove buttons
+Only get pdf as confirmation file
+فایل اکسل نامبرینگ
+remove مهران عمویی
+alternating color for tables
+fix column sizes in step 2 of wizard
+change color of no-action table
+remove title of dropzone
+change operator filter type to like
+autocomplete for filters
+Check state and city in edit prefix
+auto select city in wizard
+fix document operator name
+role management
+
+add export in settings

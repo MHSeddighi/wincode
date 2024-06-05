@@ -39,7 +39,7 @@ services:
     env_file:
       - .env
     environment:
-      - DATABASE_URL=postgresql://postgres:5432/wincode
+      - DATABASE_URI=postgresql://postgres:5432/wincode
       - STATIC_ROOT=/var/www/static
 
   postgres:
