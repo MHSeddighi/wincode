@@ -33,6 +33,32 @@ class JalaliDateTimeField(serializers.DateTimeField):
             return gregorian_date_time
         except (ValueError, TypeError):
             raise serializers.ValidationError("Invalid Jalali datetime format. Use YYYY-MM-DD HH:MM:SS.")
+        
+        
+class JalaliDateField(serializers.DateTimeField):
+    def to_representation(self, value):
+        """
+        Convert a datetime.datetime object to a Jalali datetime string.
+        """
+        if not isinstance(value, datetime.datetime):
+            raise ValueError("Expected a datetime.datetime object")
+        
+        local_date = timezone.make_naive(value)
+
+        jalali_date = jdatetime.date.fromgregorian(date=local_date)
+        return jalali_date.strftime('%Y/%m/%d')
+
+    def to_internal_value(self, data):
+        """
+        Parse a Jalali datetime string and convert it to a datetime.datetime object.
+        """
+        try:
+            j_year, j_month, j_day = map(int, data.split('/'))
+            jalali_date = jdatetime.date(j_year, j_month, j_day)
+            gregorian_date = jalali_date.togregorian()
+            return gregorian_date
+        except (ValueError, TypeError):
+            raise serializers.ValidationError("Invalid Jalali datetime format. Use YYYY-MM-DD HH:MM:SS.")
 
 
 class LimitedLengthCharField(serializers.CharField):
@@ -42,6 +68,8 @@ class LimitedLengthCharField(serializers.CharField):
 
     def to_representation(self, value):
         value = super().to_representation(value)
+        if str(value).startswith('096'):
+            return value
         if self.max_output_length is not None and len(value) > self.max_output_length:
             return value[:self.max_output_length]
         return value

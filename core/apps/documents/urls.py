@@ -10,5 +10,10 @@ urlpatterns = [
     path('', DocumentList.as_view(), name='document-list'),
     path('/init', CreateDocument.as_view(), name='document-init'),
     path('/<str:uuid>/update', UpdateDocument.as_view(), name='document-update'),
+    path('/<str:uuid>/export', DocumentFileView.as_view(), name='document-export'),
+    path('/<str:uuid>/confirm', ConfirmDocumentView.as_view(), name='document-confirm'),
+    path('/<str:uuid>/remove', DocumentRemoveDoc.as_view(), name='document-remove'),
+    path('/<str:uuid>/run', DocumentRunDoc.as_view(), name='document-run'),
+    path('/<str:uuid>/delete', DeleteDocument.as_view(), name='document-delete'),
     path('/<int:number>', DocumentDetail.as_view(), name='document-detail'),
 ]

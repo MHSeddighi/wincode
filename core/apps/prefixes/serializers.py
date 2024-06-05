@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from utils.serializers import JalaliDateTimeField, LimitedLengthCharField
+from utils.serializers import JalaliDateTimeField, LimitedLengthCharField, JalaliDateField
 
 
 class UserSerializer(serializers.Serializer):
@@ -19,6 +19,7 @@ class DocumentSerializer(serializers.Serializer):
 
 
 class PrefixSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
     document = DocumentSerializer()
     code = serializers.CharField()
     region = serializers.CharField()
@@ -35,3 +36,37 @@ class PrefixSerializer(serializers.Serializer):
     
     description = serializers.CharField()
     created_at = JalaliDateTimeField()
+    
+
+class ISMNSerializer(serializers.Serializer):
+    region = serializers.CharField()
+    code = serializers.CharField()
+    range = serializers.SerializerMethodField()
+    operator = serializers.CharField()
+    city = serializers.CharField()
+    state_code = serializers.SerializerMethodField()
+    state = serializers.CharField()
+    document_date = serializers.SerializerMethodField()
+    document_number = serializers.SerializerMethodField()
+    system_type = serializers.CharField()
+    center_type = serializers.CharField()
+    national_code = serializers.SerializerMethodField()
+    full_code = serializers.SerializerMethodField()
+        
+    def get_range(self, obj):
+        return f'{obj.range_min}-{obj.range_max}'
+    
+    def get_document_date(self, obj):
+        return JalaliDateField().to_representation(obj.document.signed_at)
+
+    def get_document_number(self, obj):
+        return obj.document.number
+
+    def get_national_code(self, obj):
+        return '-'
+    
+    def get_full_code(self, obj):
+        return obj.region + obj.code
+    
+    def get_state_code(self, obj):
+        return obj.region

@@ -1,9 +1,15 @@
 from rest_framework import generics, views, mixins
 from django.http import JsonResponse
 from django.db import transaction, models
+from django.http import JsonResponse, HttpResponse
 
+from utils.office import generate_document_file
+
+from openpyxl import load_workbook
+from openpyxl.worksheet.worksheet import Worksheet
 import pandas as pd
 import jdatetime
+import io
 
 from .models import *
 from ..prefixes.models import Prefix, MatchCase, MatchStatus
@@ -205,3 +211,120 @@ class ComparePrefixes(views.APIView):
         for prefix in request.data['prefixes']:
             prefixes.append({**prefix, **self.compare_prefix(prefix)})
         return JsonResponse({'prefixes': prefixes})
+
+
+class ConfirmDocumentView(generics.UpdateAPIView):
+    serializer_class = DocumentConfirmSerializer
+    queryset = Document.objects.all()
+    lookup_field = 'uuid'
+
+    def perform_update(self, serializer):
+        instance = self.get_object()
+        if instance.status != Document.Status.PENDING:
+            raise serializers.ValidationError('امکان تایید سند فقط در وضعیت انتظار وجود دارد.')
+        serializer.save(instance=instance)
+        
+
+class DeleteDocument(generics.DestroyAPIView):
+    serializer_class = DocumentDetailSerializer
+    queryset = Document.objects.all()
+    lookup_field = 'uuid'
+
+    def perform_destroy(self, instance):
+        if instance.number != Document.objects.max_number():
+            raise serializers.ValidationError('امکان حذف سند فقط برای آخرین سند وجود دارد.')
+        
+        for prefix in instance.prefixes.all():
+            if prefix.matched_parent:
+                prefix.matched_parent.is_active = True
+                prefix.matched_parent.save()
+            prefix.delete()
+
+        instance.delete()
+
+
+class DocumentFileView(generics.GenericAPIView):
+    serializer_class = DocumentSerializer
+    queryset = Document.objects.all()
+    lookup_field = 'uuid'
+    
+    def retrieve(self, request, *args, **kwargs):
+        instance = self.get_object()
+        serializer = self.get_serializer(instance)
+        return serializer.data
+    
+    def get(self, request, *args, **kwargs):
+        data = self.retrieve(request, *args, **kwargs)
+        
+        buffer = generate_document_file(data)
+
+        response = HttpResponse(buffer, content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+        response['Content-Disposition'] = 'attachment; filename="document.docx"'
+        return response
+    
+
+class DocumentRemoveDoc(generics.GenericAPIView):
+    serializer_class = PrefixRemoveDocSerializer
+    queryset = Document.objects.all()
+    lookup_field = 'uuid'
+    
+    def retrieve(self, request, *args, **kwargs):
+        instance = self.get_object()
+        prefixes = [prefix.matched_parent for prefix in instance.prefixes.all() if prefix.matched_status in [MatchStatus.LENGTH_FIX] if prefix.matched_parent]
+        serializer = self.get_serializer(prefixes, many=True)
+        return serializer.data
+    
+    def get(self, request, *args, **kwargs):
+        data = self.retrieve(request, *args, **kwargs)
+
+        df = pd.DataFrame(data)
+        custom_headers = {
+            'action': 'ACT',
+            'code': 'CODE',
+            'prefix': 'PREFIX',
+            'range': 'MIN-MAX',
+            'dest': 'DEST',
+        }
+        df.rename(columns=custom_headers, inplace=True)
+        
+        output = io.BytesIO()
+        df.to_excel(output, index=False, engine='openpyxl')
+        output.seek(0)
+
+        response = HttpResponse(output, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+        response['Content-Disposition'] = 'attachment; filename="output.xlsx"'
+        return response
+
+
+class DocumentRunDoc(generics.GenericAPIView):
+    serializer_class = PrefixRunDocSerializer
+    queryset = Document.objects.all()
+    lookup_field = 'uuid'
+    
+    def retrieve(self, request, *args, **kwargs):
+        instance = self.get_object()
+        prefixes = [prefix for prefix in instance.prefixes.all() if prefix.matched_status in [MatchStatus.LENGTH_FIX, MatchStatus.NEW_PREFIX]]
+        serializer = self.get_serializer(prefixes, many=True)
+        return serializer.data
+    
+    def get(self, request, *args, **kwargs):
+        data = self.retrieve(request, *args, **kwargs)
+
+        df = pd.DataFrame(data)
+        custom_headers = {
+            'locality': 'LOCALITY',
+            'action': 'ACT',
+            'code': 'CODE',
+            'prefix': 'PREFIX',
+            'range': 'MIN-MAX',
+            'dest': 'DEST',
+        }
+        df.rename(columns=custom_headers, inplace=True)
+        
+        output = io.BytesIO()
+        df.to_excel(output, index=False, engine='openpyxl')
+        output.seek(0)
+
+        response = HttpResponse(output, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+        response['Content-Disposition'] = 'attachment; filename="output.xlsx"'
+        return response
