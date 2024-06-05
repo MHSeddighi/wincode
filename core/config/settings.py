@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 DEBUG = config('DEBUG', cast=bool, default=True)
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', config('SERVER', default='localhost')]
+ALLOWED_HOSTS = ['localhost', 'core',  '127.0.0.1', config('SERVER', default='localhost')]
 CSRF_TRUSTED_ORIGINS = [
     'https://**.%s' % config('SERVER', default='localhost'),
     'http://**.%s' % config('SERVER', default='localhost'),
