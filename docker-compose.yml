@@ -4,7 +4,7 @@ services:
     image: nginx
     volumes:
       - core-static:/var/www/core/static
-      - core-media:/var/media
+      - ./.mount/var/app/core/media:/var/media
       - ./templates/nginx:/etc/nginx/templates
     ports:
       - "8088:80"
@@ -58,6 +58,5 @@ services:
 
 volumes:
   core-static:
-  core-media:
   web-static:
   web-public:
