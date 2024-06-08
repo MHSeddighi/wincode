@@ -76,6 +76,10 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   }
 
   const handleClose = () => {
+    setOpen(false)
+  }
+
+  const handleSubmit = () => {
     onSubmit(data)
     setOpen(false)
   }
@@ -219,14 +223,14 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           </Grid>
         </DialogContent>
         {query.isFetching && <LinearProgress />}
-        {/* <DialogActions className='justify-center pbs-0 sm:pbe-16 sm:pli-16'>
-          <Button variant='contained' onClick={handleClose} type='submit'>
-            Submit
+        <DialogActions className='justify-center pbs-0 sm:pbe-16 sm:pli-16'>
+        <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
+            انصراف
           </Button>
-          <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
-            Cancel
+          <Button variant='contained' onClick={handleSubmit} type='submit'>
+            تایید
           </Button>
-        </DialogActions> */}
+        </DialogActions>
       </form>
     </Dialog>
   )

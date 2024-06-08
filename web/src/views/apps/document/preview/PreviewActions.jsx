@@ -43,7 +43,7 @@ const PreviewActions = ({ number }) => {
             target='_blank'
             href={`/api/documents/${data?.uuid}/export`}
           >
-            بارگیری فایل سند
+            نمایش فایل سند
           </Button>
           {data?.data_file && (
             <Button
@@ -54,7 +54,7 @@ const PreviewActions = ({ number }) => {
               variant='tonal'
               className='capitalize'
             >
-              فایل اکسل
+              فایل اکسل نامبرینگ
             </Button>
           )}
           <div className='flex items-center gap-4'>
@@ -67,7 +67,7 @@ const PreviewActions = ({ number }) => {
               className='capitalize'
               href={`/api/documents/${data?.uuid}/run`}
             >
-              فایل اجرا
+              فایل اجرا-افزودن
             </Button>
             <Button
               fullWidth
@@ -78,7 +78,7 @@ const PreviewActions = ({ number }) => {
               className='capitalize'
               href={`/api/documents/${data?.uuid}/remove`}
             >
-              فایل حذف
+              فایل اجرا-حذف
             </Button>
           </div>
           {data?.status == 'pending' && (

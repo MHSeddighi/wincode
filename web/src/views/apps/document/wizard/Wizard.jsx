@@ -105,9 +105,15 @@ const Wizard = ({ steps, initial, onSubmit, handleClose }) => {
           <Button variant='tonal' color='secondary' onClick={handleBack}>
             بازگشت
           </Button>
-          <Button variant='contained' onClick={handleNext}>
-            ادامه
-          </Button>
+          {activeStep === steps.length - 1 ? (
+            <Button variant='contained' color='success' onClick={handleNext}>
+              تایید
+            </Button>
+          ) : (
+            <Button variant='contained' onClick={handleNext}>
+              ادامه
+            </Button>
+          )}
         </Grid>
         <StepperWrapper>
           <Stepper

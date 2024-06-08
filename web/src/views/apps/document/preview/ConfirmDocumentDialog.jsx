@@ -119,7 +119,9 @@ const ConfirmDocumentDialog = ({ open, setOpen, id }) => {
           <Grid container spacing={5}>
             <Grid item xs={12}>
               <FileUploaderSingle
-                accept={{}}
+                accept={{
+                  'application/pdf': ['.pdf']
+                }}
                 title='فایل تایید را اینجا رها کنید'
                 multiple={false}
                 onSelect={onSelectFiles}

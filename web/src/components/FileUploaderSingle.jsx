@@ -36,13 +36,13 @@ const FileUploaderSingle = ({ title, accept, onSelect, multiple = false }) => {
         <Typography variant='h4' className='mbe-2.5'>
           {title}
         </Typography>
-        <Typography>
+        {/* <Typography>
           فایل ها را اینجا رها کنید یا آن ها را{' '}
           <a href='/' onClick={e => e.preventDefault()} className='text-textPrimary no-underline'>
             انتخاب
           </a>{' '}
           کنید.
-        </Typography>
+        </Typography> */}
       </div>
     </Box>
   )
