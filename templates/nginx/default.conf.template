@@ -31,4 +31,8 @@ server {
     location /static {
         alias /var/www/core/static;
     }
+
+    location /media {
+        alias /var/media;
+    }
 }
