@@ -58,5 +58,6 @@ services:
 
 volumes:
   core-static:
+  core-media:
   web-static:
   web-public:
