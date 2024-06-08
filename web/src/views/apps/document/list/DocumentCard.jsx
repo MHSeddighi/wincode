@@ -40,11 +40,16 @@ const DocumentCard = () => {
     toast.promise(
       async () => {
         await createDocumentMutation.mutateAsync(state.result)
+        setDialogOpen(false)
       },
       {
         pending: 'در حال ایجاد سند',
         success: 'سند با موفقیت ایجاد شد',
-        error: 'مشکلی در ساخت سند به وجود آمد'
+        error: {
+          render({ data }) {
+            return data.response.data.join('\n')
+          }
+        }
       }
     )
   }

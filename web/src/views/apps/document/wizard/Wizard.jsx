@@ -82,8 +82,6 @@ const Wizard = ({ steps, initial, onSubmit, handleClose }) => {
         onSubmit(state)
       }
 
-      handleClose()
-
       return
     }
 

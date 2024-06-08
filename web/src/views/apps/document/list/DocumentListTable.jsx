@@ -167,7 +167,9 @@ const DocumentListTable = () => {
               <Typography className='font-medium' color='text.primary'>
                 {getFullName(row.original.creator)}
               </Typography>
-              <Typography variant='body2'>{row.original.creator.phone && digitsEnToFa(row.original.creator.phone)}</Typography>
+              <Typography variant='body2'>
+                {row.original.creator.phone && digitsEnToFa(row.original.creator.phone)}
+              </Typography>
             </div>
           </div>
         )
@@ -210,11 +212,16 @@ const DocumentListTable = () => {
     toast.promise(
       async () => {
         await createDocumentMutation.mutateAsync(state.raw)
+        setDialogOpen(false)
       },
       {
         pending: 'در حال ایجاد سند',
         success: 'سند با موفقیت ایجاد شد',
-        error: 'مشکلی در ساخت سند به وجود آمد'
+        error: {
+          render({ data }) {
+            return data.response.data.join('\n')
+          }
+        }
       }
     )
   }
