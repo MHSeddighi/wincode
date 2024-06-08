@@ -114,6 +114,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 fullWidth
                 label='کد استان'
                 placeholder='کد استان بدون ۰ ابتدا'
+                type='number'
                 value={data?.region}
                 onChange={e => setData({ ...data, region: e.target.value })}
                 onBlur={handleLoad}
@@ -124,6 +125,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 fullWidth
                 label='کد'
                 placeholder='پیش شماره'
+                type='number'
                 value={data?.code}
                 onChange={e => setData({ ...data, code: e.target.value })}
                 onBlur={handleLoad}
@@ -169,6 +171,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 placeholder='0'
                 value={data?.range_min}
                 onChange={e => setData({ ...data, range_min: e.target.value })}
+                InputProps={{ inputProps: { min: 0, max: 8 } }}
               />
             </Grid>
             <Grid item xs={6} sm={3}>
@@ -179,6 +182,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 placeholder='0'
                 value={data?.range_max}
                 onChange={e => setData({ ...data, range_max: e.target.value })}
+                InputProps={{ inputProps: { min: 0, max: 8 } }}
               />
             </Grid>
             <Grid item xs={12} sm={6}>

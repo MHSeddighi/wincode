@@ -167,7 +167,7 @@ const DocumentListTable = () => {
               <Typography className='font-medium' color='text.primary'>
                 {getFullName(row.original.creator)}
               </Typography>
-              <Typography variant='body2'>{digitsEnToFa(row.original.creator.phone)}</Typography>
+              <Typography variant='body2'>{row.original.creator.phone && digitsEnToFa(row.original.creator.phone)}</Typography>
             </div>
           </div>
         )

@@ -6,13 +6,26 @@ import CardContent from '@mui/material/CardContent'
 import CardHeader from '@mui/material/CardHeader'
 import MenuItem from '@mui/material/MenuItem'
 
-import { Autocomplete } from '@mui/material'
+import { Autocomplete, Collapse, IconButton } from '@mui/material'
 
 import CustomTextField from '@core/components/mui/TextField'
+import classNames from 'classnames'
+import { useState } from 'react'
 
 const DocumentCard = ({ filters, onFiltersChange }) => {
+  const [collapse, setCollapse] = useState(false)
+
   return (
     <Card>
+      <CardHeader
+        title='فیلتر ها'
+        action={
+          <IconButton size='small' aria-label='collapse' onClick={() => setCollapse(!collapse)}>
+            <i className={classNames(collapse ? 'tabler-chevron-down' : 'tabler-chevron-up', 'text-xl')} />
+          </IconButton>
+        }
+      />
+      <Collapse in={collapse}>
       <CardContent>
         <Grid container spacing={6}>
           <Grid item xs={12} sm={6}>
@@ -128,6 +141,7 @@ const DocumentCard = ({ filters, onFiltersChange }) => {
           </Grid>
         </Grid>
       </CardContent>
+      </Collapse>
     </Card>
   )
 }

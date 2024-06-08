@@ -69,7 +69,7 @@ class ImportISMN(views.APIView):
         else:
             return 'بازیابی سطر های زیر با مشکل مواجه شد:' + '\n' + '\n'.join(['- ' + r for r in failed_rows])
     
-    @transaction.atomic
+    # @transaction.atomic
     def post(self, request):
         Prefix.objects.all().delete()
         Document.objects.all().delete()
@@ -291,7 +291,7 @@ class DocumentRemoveDoc(generics.GenericAPIView):
         output.seek(0)
 
         response = HttpResponse(output, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-        response['Content-Disposition'] = 'attachment; filename="output.xlsx"'
+        response['Content-Disposition'] = 'attachment; filename="remove.xlsx"'
         return response
 
 
@@ -325,5 +325,5 @@ class DocumentRunDoc(generics.GenericAPIView):
         output.seek(0)
 
         response = HttpResponse(output, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-        response['Content-Disposition'] = 'attachment; filename="output.xlsx"'
+        response['Content-Disposition'] = 'attachment; filename="exec.xlsx"'
         return response

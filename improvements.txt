@@ -1,3 +1,4 @@
+validation for min max
 remove add button for excel document
 change next to confirm in wizard
 fix wizard headers
