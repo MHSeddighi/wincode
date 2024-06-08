@@ -47,7 +47,7 @@ const DocumentCard = () => {
         success: 'سند با موفقیت ایجاد شد',
         error: {
           render({ data }) {
-            return data.response.data.join('\n')
+            return JSON.stringify(data.response.data)
           }
         }
       }
