@@ -76,6 +76,10 @@
     tr {
       border-block-start: 1px solid var(--border-color);
     }
+
+    tr:nth-child(even) {
+      background-color: var(--mui-palette-primary-lighterOpacity);
+    }
   }
 }
 

@@ -14,6 +14,7 @@ import io
 
 from .models import *
 from .serializers import *
+from .filters import *
 
 
 class PrefixList(generics.ListAPIView):
@@ -22,22 +23,8 @@ class PrefixList(generics.ListAPIView):
     filter_backends = [filters.OrderingFilter, DjangoFilterBackend]
     ordering_fields = ['document__number', 'operator', 'region', 'code', 'state', 'city', 'scpc', 'center_type', 'center_name']
     ordering = ['-document__number', 'region', 'code']
-    filterset_fields = {
-        'document__number': ['exact', 'in'],
-        'document__status': ['exact', 'in'],
-        'operator': ['exact', 'in'],
-        'range_min': ['exact'],
-        'range_max': ['exact'],
-        'is_active': ['exact'],
-        'region': ['exact', 'in'],
-        'code': ['exact', 'in'],
-        'state': ['exact', 'in'],
-        'city': ['exact', 'in'],
-        'scpc': ['exact', 'in'],
-        'center_name': ['exact', 'in'],
-        'center_type': ['exact', 'in'],
-    }
-    
+    filterset_class = PrefixFilter
+
     
 class ExportPrefixes(generics.GenericAPIView):
     queryset = Prefix.objects.all().select_related('document')
@@ -59,6 +46,7 @@ class ExportPrefixes(generics.GenericAPIView):
         'scpc': ['exact', 'in'],
         'center_name': ['exact', 'in'],
         'center_type': ['exact', 'in'],
+        'matched_status': ['in']
     }
     
     def list(self, request, *args, **kwargs):

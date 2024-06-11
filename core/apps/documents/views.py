@@ -20,21 +20,31 @@ class ParseDocument(views.APIView):
         df = pd.read_excel(file)
         
         prefixes = []
+        failed_rows = []
         for row in df.itertuples():
-            prefixes.append({
-                'state': row[2],
-                'city': row[3],
-                'operator': row[4],
-                'code': str(row[5])[:min(4, len(str(row[5])))],
-                'scpc': row[6],
-                'center_name': row[7],
-                'region': str(row[8]),
-                'center_type': 'LX',
-                'range_min': max(int(row[9].split('-')[0].strip()) - 4, 0),
-                'range_max': max(int(row[9].split('-')[1].strip()) - 4, 0),
-            })
+            try:
+                prefixes.append({
+                    'state': row[2],
+                    'city': row[3],
+                    'operator': row[4],
+                    'code': str(row[5])[:min(4, len(str(row[5])))],
+                    'scpc': row[6],
+                    'center_name': row[7],
+                    'region': str(row[8]),
+                    'center_type': 'LX',
+                    'range_min': max(int(row[9].split('-')[0].strip()) - 4, 0),
+                    'range_max': max(int(row[9].split('-')[1].strip()) - 4, 0),
+                })
+            except:
+                failed_rows.append(f'{row[0] + 2}')
         
-        return prefixes
+        return prefixes, failed_rows
+    
+    def generate_report(self, failed_rows):
+        if not failed_rows:
+            return '.تمام سطر ها با موفقیت خوانده شدند'
+        else:
+            return 'خواندن سطر های زیر با مشکل مواجه شد:' + '\n' + '\n'.join(['- ' + r for r in failed_rows])
     
     def post(self, request):
         existing_document = Document.objects.filter(status__in=[Document.Status.PENDING]).first()
@@ -47,13 +57,13 @@ class ParseDocument(views.APIView):
             data_file=request.FILES['file']
         )
         
-        parse_result = self.parse_excel_file(document.data_file)
+        parse_result, failed_rows = self.parse_excel_file(document.data_file)
         
         document.save()
         
         doc = DocumentCreateSerializer()
 
-        return JsonResponse({'prefixes': parse_result, 'document': doc.to_representation(instance=document)}, status=200)    
+        return JsonResponse({'prefixes': parse_result, 'document': doc.to_representation(instance=document), 'report': self.generate_report(failed_rows)}, status=200)    
 
 
 class ImportISMN(views.APIView):

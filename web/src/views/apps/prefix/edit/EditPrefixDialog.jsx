@@ -15,7 +15,7 @@ import MenuItem from '@mui/material/MenuItem'
 import Typography from '@mui/material/Typography'
 import LinearProgress from '@mui/material/LinearProgress'
 import Switch from '@mui/material/Switch'
-import { FormControlLabel } from '@mui/material'
+import { DialogContentText, FormControlLabel } from '@mui/material'
 
 // Component Imports
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
@@ -29,10 +29,13 @@ import client from '@/libs/api'
 
 import cities from '@/utils/cities.json'
 
+const getCities = state => (cities.filter(city => city.state === state)[0] || { cities: [] }).cities
+
 const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   // States
   const [data, setData] = useState()
   const [params, setParams] = useState()
+  const [alertOpen, setAlertOpen] = useState(false)
 
   const query = useQuery({
     queryKey: ['editCurrentPrefix', params],
@@ -54,15 +57,24 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     const results = query.data?.results ?? []
 
     if (results.length > 0 && data?.code && data?.region) {
-      toast.success('پیش شماره بارگزاری شد')
+      setAlertOpen(true);
       setData(results[0])
     }
   }, [query.data?.results])
 
   useEffect(() => {
-    if (data?.state && !data?.region) {
-      setData({ ...data, region: cities.filter(city => city.state === data.state)[0].region })
+    let newData = data
+    if (data?.state) {
+      if (!data?.region) {
+        newData = { ...newData, region: cities.filter(city => city.state === data.state)[0].region }
+      }
+      const myCities = getCities(data.state)[0]
+      if (!data?.city || myCities.indexOf(data.city) === -1) {
+        const city = getCities(data.state)[0]
+        newData = { ...newData, city }
+      }
     }
+    setData(newData)
   }, [data?.state])
 
   useEffect(() => {
@@ -75,11 +87,17 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     }
   }
 
+  console.log(data);
+
   const handleClose = () => {
     setOpen(false)
   }
 
   const handleSubmit = () => {
+    let newData = { ...data }
+    if (query.data?.results.length > 0) {
+      newData = { ...newData, matched_parent: {id: query.data.results[0].id}, matched_status: 'new_prefix' }
+    }
     onSubmit(data)
     setOpen(false)
   }
@@ -98,7 +116,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
       <DialogTitle variant='h4' className='flex gap-2 flex-col text-center sm:pbs-16 sm:pbe-6 sm:pli-16'>
         ویرایش پیش شماره
         <Typography component='span' className='flex flex-col text-center'>
-          برای ذخیره روی دکمه بستن کلیک کنید
+          برای ذخیره روی دکمه تایید کلیک کنید
         </Typography>
       </DialogTitle>
       <form onSubmit={e => e.preventDefault()}>
@@ -121,7 +139,6 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 type='number'
                 value={data?.region}
                 onChange={e => setData({ ...data, region: e.target.value })}
-                onBlur={handleLoad}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
@@ -132,10 +149,9 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 type='number'
                 value={data?.code}
                 onChange={e => setData({ ...data, code: e.target.value })}
-                onBlur={handleLoad}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={data?.state && data?.city ? 6 : 12}>
               <CustomTextField
                 select
                 fullWidth
@@ -152,21 +168,23 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                   ))}
               </CustomTextField>
             </Grid>
-            <Grid item xs={12} sm={6}>
-              <CustomTextField
-                select
-                fullWidth
-                label='شهرستان'
-                value={data?.city}
-                onChange={e => setData({ ...data, city: e.target.value })}
-              >
-                {(cities.filter(city => city.state === data?.state)[0] || { cities: [] }).cities.map((city, index) => (
-                  <MenuItem key={index} value={city}>
-                    {city}
-                  </MenuItem>
-                ))}
-              </CustomTextField>
-            </Grid>
+            {data?.state && data?.city && (
+              <Grid item xs={12} sm={6}>
+                <CustomTextField
+                  select
+                  fullWidth
+                  label='شهرستان'
+                  value={data?.city}
+                  onChange={e => setData({ ...data, city: e.target.value })}
+                >
+                  {getCities(data?.state).map((city, index) => (
+                    <MenuItem key={index} value={city}>
+                      {city}
+                    </MenuItem>
+                  ))}
+                </CustomTextField>
+              </Grid>
+            )}
             <Grid item xs={6} sm={3}>
               <CustomTextField
                 fullWidth
@@ -224,14 +242,40 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
         </DialogContent>
         {query.isFetching && <LinearProgress />}
         <DialogActions className='justify-center pbs-0 sm:pbe-16 sm:pli-16'>
-        <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
+          <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
             انصراف
           </Button>
-          <Button variant='contained' onClick={handleSubmit} type='submit'>
+          <Button variant='tonal' color='primary' type='reset' disabled={!data?.region || !data?.code} onClick={handleLoad}>
+            جستجو
+          </Button>
+          <Button variant='tonal' color='success' onClick={handleSubmit} type='submit'>
             تایید
           </Button>
         </DialogActions>
       </form>
+      <Dialog
+          open={alertOpen}
+          disableEscapeKeyDown
+          aria-labelledby='alert-dialog-title'
+          aria-describedby='alert-dialog-description'
+          onClose={(event, reason) => {
+            if (reason !== 'backdropClick') {
+              setAlertOpen(false)
+            }
+          }}
+        >
+          <DialogTitle id='alert-dialog-title'>رونویسی پیش شماره؟</DialogTitle>
+          <DialogContent>
+            <DialogContentText id='alert-dialog-description'>
+              اطلاعات پیش شماره پیدا شد: <strong>{data?.operator}</strong> - <strong>{data?.range_max || 0}-{data?.range_min || 0}</strong> - <strong>{data?.center_name}</strong> - <strong>{data?.scpc}</strong> - <strong>{data?.state}</strong> - <strong>{data?.city}</strong>
+            </DialogContentText>
+          </DialogContent>
+          <DialogActions className='dialog-actions-dense'>
+              <Button onClick={() => setAlertOpen(false)} >
+                متوجه شدم
+              </Button>
+          </DialogActions>
+        </Dialog>
     </Dialog>
   )
 }

@@ -10,6 +10,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { toast } from 'react-toastify'
 
+import Markdown from 'react-markdown'
+
 import CreateDocument from '../wizard'
 
 import FileUploaderSingle from '@/components/FileUploaderSingle'
@@ -61,15 +63,21 @@ const DocumentCard = () => {
 
         data.append('file', file[0])
 
-        const res = await client.post('/documents/parse', data)
+        const response = await client.post('/documents/parse', data)
 
-        setDocumentId(res.data.document.uuid)
-        setRawData(res.data.prefixes)
+        setDocumentId(response.data.document.uuid)
+        setRawData(response.data.prefixes)
         setDialogOpen(true)
+
+        return { response }
       },
       {
         pending: 'در حال بارگزاری سند',
-        success: 'سند با موفقیت بارگزاری شد',
+        success: {
+          render({ data }) {
+            return <Markdown>{data.response.data.report}</Markdown>
+          }
+        },
         error: {
           render({ data }) {
             return data.response.data.join('\n')

@@ -66,7 +66,7 @@ class ISMNSerializer(serializers.Serializer):
         return '-'
     
     def get_full_code(self, obj):
-        return obj.region + obj.code
+        return (obj.region or '') + (obj.code or '')
     
     def get_state_code(self, obj):
         return obj.region
