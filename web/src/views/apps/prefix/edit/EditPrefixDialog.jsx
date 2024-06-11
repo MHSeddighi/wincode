@@ -64,16 +64,21 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
 
   useEffect(() => {
     let newData = data
+
     if (data?.state) {
       if (!data?.region) {
         newData = { ...newData, region: cities.filter(city => city.state === data.state)[0].region }
       }
+
       const myCities = getCities(data.state)[0]
+
       if (!data?.city || myCities.indexOf(data.city) === -1) {
         const city = getCities(data.state)[0]
+
         newData = { ...newData, city }
       }
     }
+
     setData(newData)
   }, [data?.state])
 
@@ -95,9 +100,11 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
 
   const handleSubmit = () => {
     let newData = { ...data }
+
     if (query.data?.results.length > 0) {
       newData = { ...newData, matched_parent: {id: query.data.results[0].id}, matched_status: 'new_prefix' }
     }
+
     onSubmit(data)
     setOpen(false)
   }

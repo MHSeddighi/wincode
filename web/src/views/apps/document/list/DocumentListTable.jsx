@@ -279,6 +279,7 @@ const DocumentListTable = () => {
             </CustomTextField>
           </div>
           <CustomTextField
+
             // value={globalFilter ?? ''}
             // onChange={value => setGlobalFilter(String(value))}
             placeholder='فیلتر بر اساس شماره'
