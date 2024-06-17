@@ -71,14 +71,16 @@ const VerticalMenu = ({ scrollMenu }) => {
         <MenuItem href='/documents' icon={<i className='tabler-license' />}>
           اسناد
         </MenuItem>
-        {can('change', 'setting') && <SubMenu label='تنظیمات' icon={<i className='tabler-settings' />}>
-          {/* <MenuItem href='/users' icon={<i className='tabler-users' />}>
+        {can('change', 'setting') && (
+          <SubMenu label='تنظیمات' icon={<i className='tabler-settings' />}>
+            {/* <MenuItem href='/users' icon={<i className='tabler-users' />}>
             مدیریت کاربران
           </MenuItem> */}
-          <MenuItem href='/restore' icon={<i className='tabler-restore' />}>
-            بازنشانی اطلاعات
-          </MenuItem>
-        </SubMenu>}
+            <MenuItem href='/restore' icon={<i className='tabler-restore' />}>
+              بازنشانی اطلاعات
+            </MenuItem>
+          </SubMenu>
+        )}
       </Menu>
       {/* <Menu
           popoutMenuOffset={{ mainAxis: 23 }}

@@ -1,5 +1,6 @@
-import { useQuery } from '@tanstack/react-query'
 import { useCallback } from 'react'
+
+import { useQuery } from '@tanstack/react-query'
 
 import client from '@/libs/api'
 
@@ -16,7 +17,9 @@ export function useProfile() {
   const can = useCallback(
     (action, object) => {
       const permissions = profileQuery.data?.permissions ?? []
-      return permissions.includes(`${action}_${object}`)
+
+      
+return permissions.includes(`${action}_${object}`)
     },
     [profileQuery.data?.permissions]
   )
