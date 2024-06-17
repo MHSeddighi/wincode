@@ -15,10 +15,12 @@ import { useQuery } from '@tanstack/react-query'
 
 import ConfirmDocumentDialog from './ConfirmDocumentDialog'
 import DeleteDocumentDialog from './DeleteDocumentDialog'
+import { useProfile } from '@/hooks/auth'
 
 const PreviewActions = ({ number }) => {
   const [confirmation, setConfirmation] = useState(false)
   const [deletion, setDeletion] = useState(false)
+  const { can } = useProfile()
 
   // Hooks
   const { data } = useQuery({
@@ -81,7 +83,7 @@ const PreviewActions = ({ number }) => {
               فایل اجرا-حذف
             </Button>
           </div>
-          {data?.status == 'pending' && (
+          {can('change', 'document') && data?.status == 'pending' && (
             <Button
               fullWidth
               color='success'
@@ -107,7 +109,7 @@ const PreviewActions = ({ number }) => {
             </Button>
           )}
 
-          {data?.can_delete && (
+          {can('delete', 'document') && data?.can_delete && (
             <Button
               fullWidth
               color='error'

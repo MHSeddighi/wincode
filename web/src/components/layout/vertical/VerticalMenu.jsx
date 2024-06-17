@@ -19,6 +19,7 @@ import StyledVerticalNavExpandIcon from '@menu/styles/vertical/StyledVerticalNav
 // Style Imports
 import menuItemStyles from '@core/styles/vertical/menuItemStyles'
 import menuSectionStyles from '@core/styles/vertical/menuSectionStyles'
+import { useProfile } from '@/hooks/auth'
 
 const RenderExpandIcon = ({ open, transitionDuration }) => (
   <StyledVerticalNavExpandIcon open={open} transitionDuration={transitionDuration}>
@@ -32,6 +33,7 @@ const VerticalMenu = ({ scrollMenu }) => {
   const verticalNavOptions = useVerticalNav()
   const { settings } = useSettings()
   const { isBreakpointReached } = useVerticalNav()
+  const { can } = useProfile()
 
   // Vars
   const { transitionDuration } = verticalNavOptions
@@ -69,14 +71,14 @@ const VerticalMenu = ({ scrollMenu }) => {
         <MenuItem href='/documents' icon={<i className='tabler-license' />}>
           اسناد
         </MenuItem>
-        <SubMenu label='تنظیمات' icon={<i className='tabler-settings' />}>
+        {can('change', 'setting') && <SubMenu label='تنظیمات' icon={<i className='tabler-settings' />}>
           {/* <MenuItem href='/users' icon={<i className='tabler-users' />}>
             مدیریت کاربران
           </MenuItem> */}
           <MenuItem href='/restore' icon={<i className='tabler-restore' />}>
             بازنشانی اطلاعات
           </MenuItem>
-        </SubMenu>
+        </SubMenu>}
       </Menu>
       {/* <Menu
           popoutMenuOffset={{ mainAxis: 23 }}

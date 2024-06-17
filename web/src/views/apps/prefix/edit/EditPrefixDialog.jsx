@@ -57,7 +57,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     const results = query.data?.results ?? []
 
     if (results.length > 0 && data?.code && data?.region) {
-      setAlertOpen(true);
+      setAlertOpen(true)
       setData(results[0])
     }
   }, [query.data?.results])
@@ -92,7 +92,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     }
   }
 
-  console.log(data);
+  console.log(data)
 
   const handleClose = () => {
     setOpen(false)
@@ -102,7 +102,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     let newData = { ...data }
 
     if (query.data?.results.length > 0) {
-      newData = { ...newData, matched_parent: {id: query.data.results[0].id}, matched_status: 'new_prefix' }
+      newData = { ...newData, matched_parent: { id: query.data.results[0].id }, matched_status: 'new_prefix' }
     }
 
     onSubmit(data)
@@ -252,7 +252,13 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
             انصراف
           </Button>
-          <Button variant='tonal' color='primary' type='reset' disabled={!data?.region || !data?.code} onClick={handleLoad}>
+          <Button
+            variant='tonal'
+            color='primary'
+            type='reset'
+            disabled={!data?.region || !data?.code}
+            onClick={handleLoad}
+          >
             جستجو
           </Button>
           <Button variant='tonal' color='success' onClick={handleSubmit} type='submit'>
@@ -261,28 +267,31 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
         </DialogActions>
       </form>
       <Dialog
-          open={alertOpen}
-          disableEscapeKeyDown
-          aria-labelledby='alert-dialog-title'
-          aria-describedby='alert-dialog-description'
-          onClose={(event, reason) => {
-            if (reason !== 'backdropClick') {
-              setAlertOpen(false)
-            }
-          }}
-        >
-          <DialogTitle id='alert-dialog-title'>رونویسی پیش شماره؟</DialogTitle>
-          <DialogContent>
-            <DialogContentText id='alert-dialog-description'>
-              اطلاعات پیش شماره پیدا شد: <strong>{data?.operator}</strong> - <strong>{data?.range_max || 0}-{data?.range_min || 0}</strong> - <strong>{data?.center_name}</strong> - <strong>{data?.scpc}</strong> - <strong>{data?.state}</strong> - <strong>{data?.city}</strong>
-            </DialogContentText>
-          </DialogContent>
-          <DialogActions className='dialog-actions-dense'>
-              <Button onClick={() => setAlertOpen(false)} >
-                متوجه شدم
-              </Button>
-          </DialogActions>
-        </Dialog>
+        open={alertOpen}
+        disableEscapeKeyDown
+        aria-labelledby='alert-dialog-title'
+        aria-describedby='alert-dialog-description'
+        onClose={(event, reason) => {
+          if (reason !== 'backdropClick') {
+            setAlertOpen(false)
+          }
+        }}
+      >
+        <DialogTitle id='alert-dialog-title'>رونویسی پیش شماره؟</DialogTitle>
+        <DialogContent>
+          <DialogContentText id='alert-dialog-description'>
+            اطلاعات پیش شماره پیدا شد: <strong>{data?.operator}</strong> -{' '}
+            <strong>
+              {data?.range_max || 0}-{data?.range_min || 0}
+            </strong>{' '}
+            - <strong>{data?.center_name}</strong> - <strong>{data?.scpc}</strong> - <strong>{data?.state}</strong> -{' '}
+            <strong>{data?.city}</strong>
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions className='dialog-actions-dense'>
+          <Button onClick={() => setAlertOpen(false)}>متوجه شدم</Button>
+        </DialogActions>
+      </Dialog>
     </Dialog>
   )
 }

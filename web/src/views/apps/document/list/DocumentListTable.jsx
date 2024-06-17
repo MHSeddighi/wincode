@@ -41,6 +41,7 @@ import { getInitials } from '@/utils/getInitials'
 // Style Imports
 import client from '@/libs/api'
 import { getFullName } from '@/utils/name'
+import { useProfile } from '@/hooks/auth'
 
 // Vars
 const documentStatusObj = {
@@ -56,6 +57,7 @@ const DocumentListTable = () => {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [documentId, setDocumentId] = useState('')
   const queryClient = useQueryClient()
+  const { can } = useProfile()
 
   const [pagination, setPagination] = useState({
     pageIndex: 0,
@@ -279,7 +281,6 @@ const DocumentListTable = () => {
             </CustomTextField>
           </div>
           <CustomTextField
-
             // value={globalFilter ?? ''}
             // onChange={value => setGlobalFilter(String(value))}
             placeholder='فیلتر بر اساس شماره'
@@ -287,7 +288,7 @@ const DocumentListTable = () => {
           />
         </div>
         <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
-          <Button
+          {can('add', 'document') && <Button
             variant='contained'
             startIcon={<i className='tabler-plus' />}
             onClick={async () => {
@@ -296,7 +297,7 @@ const DocumentListTable = () => {
             className='is-full sm:is-auto'
           >
             ایجاد فایل نامبرینگ
-          </Button>
+          </Button>}
         </div>
       </CardContent>
       <PagedListTable table={table} query={query} />

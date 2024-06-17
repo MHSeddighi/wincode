@@ -6,12 +6,15 @@ import Grid from '@mui/material/Grid'
 // Component Imports
 import DocumentListTable from './DocumentListTable'
 import DocumentCard from './DocumentCard'
+import { useProfile } from '@/hooks/auth'
 
 const DocumentList = () => {
+  const { can } = useProfile()
+
   return (
     <Grid container spacing={6}>
       <Grid item xs={12}>
-        <DocumentCard />
+        {can('add', 'document') && <DocumentCard />}
       </Grid>
       <Grid item xs={12}>
         <DocumentListTable />

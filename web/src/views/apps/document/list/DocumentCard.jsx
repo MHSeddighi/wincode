@@ -19,12 +19,14 @@ import FileUploaderSingle from '@/components/FileUploaderSingle'
 import client from '@/libs/api'
 import StepEdit from '../wizard/StepEdit'
 import StepSubmit from '../wizard/StepSubmit'
+import { useProfile } from '@/hooks/auth'
 
 const DocumentCard = () => {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [documentId, setDocumentId] = useState('')
   const [rawData, setRawData] = useState([])
   const queryClient = useQueryClient()
+  const { can } = useProfile()
 
   const createDocumentMutation = useMutation({
     mutationFn: async prefixes => {

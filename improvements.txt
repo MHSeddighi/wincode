@@ -7,7 +7,7 @@ disable center_type in excel document for wizard
 - Only get pdf as confirmation file
 - فایل اکسل نامبرینگ
 - remove مهران عمویی
-alternating color for tables
+- alternating color for tables
 fix column sizes in step 2 of wizard
 change color of no-action table
 - remove title of dropzone

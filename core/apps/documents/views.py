@@ -67,6 +67,7 @@ class ParseDocument(views.APIView):
 
 
 class ImportISMN(views.APIView):
+    can = 'change_setting'
     def parse_date(self, date_str):
         try:
             return jdatetime.datetime.strptime(date_str , "%Y/%m/%d").date().togregorian()
@@ -158,6 +159,7 @@ class LastDocument(generics.RetrieveAPIView):
 
 
 class CreateDocument(generics.CreateAPIView):
+    can = 'add_document'
     serializer_class = DocumentCreateSerializer
     queryset = Document.objects.all()
     
@@ -170,6 +172,7 @@ class CreateDocument(generics.CreateAPIView):
 
 
 class UpdateDocument(generics.UpdateAPIView):
+    can = 'add_document'
     serializer_class = DocumentUpdateSerializer
     queryset = Document.objects.all()
     lookup_field = 'uuid'
@@ -223,6 +226,7 @@ class ComparePrefixes(views.APIView):
 
 
 class ConfirmDocumentView(generics.UpdateAPIView):
+    can = 'change_document'
     serializer_class = DocumentConfirmSerializer
     queryset = Document.objects.all()
     lookup_field = 'uuid'
@@ -235,6 +239,7 @@ class ConfirmDocumentView(generics.UpdateAPIView):
         
 
 class DeleteDocument(generics.DestroyAPIView):
+    can = 'delete_document'
     serializer_class = DocumentDetailSerializer
     queryset = Document.objects.all()
     lookup_field = 'uuid'

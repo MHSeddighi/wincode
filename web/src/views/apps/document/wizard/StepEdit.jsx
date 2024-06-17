@@ -183,7 +183,9 @@ const StepEdit = ({ state, setState }) => {
           )}
         </table>
       </div>
-      {currentRow?.original && (<EditPrefixDialog open={open} setOpen={setOpen} initial={currentRow?.original} onSubmit={handleUpdateRow} />)}
+      {currentRow?.original && (
+        <EditPrefixDialog open={open} setOpen={setOpen} initial={currentRow?.original} onSubmit={handleUpdateRow} />
+      )}
     </Grid>
   )
 }
