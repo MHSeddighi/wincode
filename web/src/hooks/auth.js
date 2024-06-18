@@ -18,8 +18,7 @@ export function useProfile() {
     (action, object) => {
       const permissions = profileQuery.data?.permissions ?? []
 
-      
-return permissions.includes(`${action}_${object}`)
+      return permissions.includes(`${action}_${object}`)
     },
     [profileQuery.data?.permissions]
   )

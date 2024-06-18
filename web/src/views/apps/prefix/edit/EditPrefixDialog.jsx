@@ -138,7 +138,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 onChange={e => setData({ ...data, operator: e.target.value })}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={5}>
               <CustomTextField
                 fullWidth
                 label='کد استان'
@@ -148,7 +148,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 onChange={e => setData({ ...data, region: e.target.value })}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={5}>
               <CustomTextField
                 fullWidth
                 label='کد'
@@ -158,6 +158,19 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 onChange={e => setData({ ...data, code: e.target.value })}
               />
             </Grid>
+
+            <Grid item xs={12} sm={2} className='justify-center items-end flex'>
+              <Button
+                variant='tonal'
+                color='primary'
+                type='reset'
+                disabled={!data?.region || !data?.code}
+                onClick={handleLoad}
+              >
+                جستجو
+              </Button>
+            </Grid>
+
             <Grid item xs={12} sm={data?.state && data?.city ? 6 : 12}>
               <CustomTextField
                 select
@@ -251,15 +264,6 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
         <DialogActions className='justify-center pbs-0 sm:pbe-16 sm:pli-16'>
           <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
             انصراف
-          </Button>
-          <Button
-            variant='tonal'
-            color='primary'
-            type='reset'
-            disabled={!data?.region || !data?.code}
-            onClick={handleLoad}
-          >
-            جستجو
           </Button>
           <Button variant='tonal' color='success' onClick={handleSubmit} type='submit'>
             تایید

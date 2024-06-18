@@ -43,6 +43,8 @@ import client from '@/libs/api'
 import { getFullName } from '@/utils/name'
 import { useProfile } from '@/hooks/auth'
 
+import { transformObject } from '@/utils/request'
+
 // Vars
 const documentStatusObj = {
   pending: { color: 'secondary', icon: 'tabler-send', text: 'در انتظار تایید' },
@@ -56,6 +58,7 @@ const columnHelper = createColumnHelper()
 const DocumentListTable = () => {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [documentId, setDocumentId] = useState('')
+  const [filters, setFilters] = useState({})
   const queryClient = useQueryClient()
   const { can } = useProfile()
 
@@ -65,12 +68,13 @@ const DocumentListTable = () => {
   })
 
   const query = useQuery({
-    queryKey: ['documents', pagination],
+    queryKey: ['documents', pagination, filters],
     queryFn: async () => {
       const res = await client.get('/documents', {
         params: {
           page: pagination.pageIndex + 1,
-          size: pagination.pageSize
+          size: pagination.pageSize,
+          ...transformObject(filters)
         }
       })
 
@@ -281,9 +285,8 @@ const DocumentListTable = () => {
             </CustomTextField>
           </div>
           <CustomTextField
-
-            // value={globalFilter ?? ''}
-            // onChange={value => setGlobalFilter(String(value))}
+            value={filters.number__startswith || ''}
+            onChange={e => setFilters({ ...filters, number__startswith: e.target.value })}
             placeholder='فیلتر بر اساس شماره'
             className='is-[250px]'
           />

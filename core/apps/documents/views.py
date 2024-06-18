@@ -2,6 +2,7 @@ from rest_framework import generics, views, mixins
 from django.http import JsonResponse
 from django.db import transaction, models
 from django.http import JsonResponse, HttpResponse
+from django_filters.rest_framework import DjangoFilterBackend
 
 from utils.office import generate_document_file
 
@@ -138,6 +139,10 @@ class ImportISMN(views.APIView):
 class DocumentList(generics.GenericAPIView, mixins.ListModelMixin):
     serializer_class = DocumentListSerializer
     queryset = Document.objects.all_active().select_related('creator').order_by(models.F('number').desc(nulls_last=False))
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = {
+        'number': ['exact', 'in', 'startswith'],
+    }
 
     def get(self, request, *args, **kwargs):
         return self.list(request, *args, **kwargs)
