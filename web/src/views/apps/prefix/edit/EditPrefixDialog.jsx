@@ -161,12 +161,12 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           range_min: parent.range_min,
           range_max: parent.range_max
         },
-        matched_status: 'edit_prefix'
+        matched_status: newData.matched_status || 'edit_prefix'
       }
     } else {
       newData = {
         ...newData,
-        matched_status: 'edit_prefix'
+        matched_status: newData.matched_status || 'edit_prefix'
       }
     }
 
