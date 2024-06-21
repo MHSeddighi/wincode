@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from utils.serializers import JalaliDateTimeField, LimitedLengthCharField, JalaliDateField
+from utils.serializers import JalaliDateTimeField, JalaliDateField
 
 
 class UserSerializer(serializers.Serializer):
@@ -21,7 +21,7 @@ class DocumentSerializer(serializers.Serializer):
 class PrefixSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     document = DocumentSerializer()
-    code = serializers.CharField()
+    code = serializers.SerializerMethodField()
     region = serializers.CharField()
     state = serializers.CharField()
     city = serializers.CharField()
@@ -38,6 +38,9 @@ class PrefixSerializer(serializers.Serializer):
     
     description = serializers.CharField()
     created_at = JalaliDateTimeField()
+    
+    def get_code(self, obj):
+        return obj.code[0:4] if obj.region else obj.code
     
 
 class ISMNSerializer(serializers.Serializer):

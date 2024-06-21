@@ -106,7 +106,6 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     if (results.length > 0 && data?.code && data?.region) {
       setAlertOpen(true)
       setData(results[0])
-      console.log(results[0])
     }
   }, [query.data?.results])
 
@@ -137,7 +136,9 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   }, [initial])
 
   const handleLoad = () => {
-    if (data?.code && data?.region) {
+    console.log({ data })
+
+    if (data?.code) {
       setParams({ code: data.code, region: data.region })
     }
   }
@@ -146,29 +147,43 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     setOpen(false)
   }
 
-  const handleSubmit = () => {
-    if (checked) {
-      let newData = { ...data }
+  const close = () => {
+    let newData = { ...data }
 
-      if (query.data?.results.length > 0) {
-        const parent = query.data.results[0]
+    if (query.data?.results.length > 0) {
+      const parent = query.data.results[0]
 
-        newData = {
-          ...newData,
-          matched_parent: {
-            id: parent.id,
-            operator: parent.operator,
-            range_min: parent.range_min,
-            range_max: parent.range_max
-          },
-          matched_status: 'edit_prefix'
-        }
+      newData = {
+        ...newData,
+        matched_parent: {
+          id: parent.id,
+          operator: parent.operator,
+          range_min: parent.range_min,
+          range_max: parent.range_max
+        },
+        matched_status: 'edit_prefix'
       }
+    } else {
+      newData = {
+        ...newData,
+        matched_status: 'edit_prefix'
+      }
+    }
 
-      onSubmit(newData)
-      setOpen(false)
+    onSubmit(newData)
+    setOpen(false)
+  }
+
+  const handleSubmit = async () => {
+    if (checked) {
+      close()
     } else {
       handleLoad()
+      await query.refetch()
+
+      if (query.data?.results.length === 0) {
+        close()
+      }
     }
   }
 
@@ -233,7 +248,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 variant='tonal'
                 color='primary'
                 type='reset'
-                disabled={checked || !data?.region || !data?.code}
+                disabled={checked || !data?.code}
                 onClick={handleLoad}
               >
                 جستجو

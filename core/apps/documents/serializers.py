@@ -87,8 +87,32 @@ class PrefixParentSerializer(serializers.Serializer):
 
 class PrefixSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
-    code = LimitedLengthCharField(max_output_length=4)
-    region = serializers.CharField()
+    code = serializers.SerializerMethodField()
+    region = serializers.CharField(allow_blank=True, allow_null=True, required=False)
+    state = NormalizedCharField(allow_blank=True, allow_null=True, required=False)
+    city = NormalizedCharField(required=False, allow_null=True, allow_blank=True)
+    operator = NormalizedCharField()
+    system_type = serializers.CharField(required=False, allow_null=True, allow_blank=True)
+    center_name = serializers.CharField(required=False, allow_blank=True, allow_null=True)
+    center_type = serializers.CharField()
+    scpc = serializers.CharField(required=False, allow_blank=True, allow_null=True)
+    
+    range_min = serializers.IntegerField()
+    range_max = serializers.IntegerField()
+    
+    matched_status = serializers.CharField(required=False, allow_null=True)
+    matched_parent = PrefixParentSerializer(required=False, allow_null=True)
+    
+    description = serializers.CharField(required=False, allow_blank=True)
+    
+    def get_code(self, obj):
+        return obj.code[0:4] if obj.region else obj.code
+    
+    
+class PrefixUpdateSerializer(serializers.Serializer):
+    id = serializers.IntegerField(read_only=True)
+    code = serializers.CharField()
+    region = serializers.CharField(allow_blank=True, allow_null=True, required=False)
     state = NormalizedCharField(allow_blank=True, allow_null=True, required=False)
     city = NormalizedCharField(required=False, allow_null=True, allow_blank=True)
     operator = NormalizedCharField()
@@ -108,7 +132,7 @@ class PrefixSerializer(serializers.Serializer):
     
 class PrefixDocSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
-    code = LimitedLengthCharField(max_output_length=4)
+    code = serializers.SerializerMethodField()
     region = serializers.CharField()
     state = serializers.CharField()
     city = serializers.CharField()
@@ -122,6 +146,9 @@ class PrefixDocSerializer(serializers.Serializer):
     
     matched_status = serializers.CharField()
     matched_parent = PrefixParentSerializer(required=False, allow_null=True)
+    
+    def get_code(self, obj):
+        return obj.code[0:4] if obj.region else obj.code
     
     def get_range(self, obj):
         return f'{obj.range_min}-{obj.range_max}'
@@ -194,7 +221,7 @@ class DocumentRemoveDocSerializer(serializers.Serializer):
 
 class DocumentUpdateSerializer(serializers.Serializer):
     status = serializers.CharField()
-    prefixes = PrefixSerializer(many=True)
+    prefixes = PrefixUpdateSerializer(many=True)
     number = serializers.HiddenField(default=Document.objects.next_number)
     
     def update(self, instance, validated_data):

@@ -128,7 +128,8 @@ class ImportISMN(views.APIView):
                         operator=persian_normalize(row[4]),
                         system_type=row[10],
                         center_type=row[11],
-                        range_min=int((row[3] or '0-0').split('-')[0].strip()),
+                        matched_status=MatchStatus.NEW_PREFIX,
+                        range_min=int((row[3] or '0-0').split('-')[0].strip()), 
                         range_max=int((row[3] or '0-0').split('-')[1].strip()),
                     )
                 except:
