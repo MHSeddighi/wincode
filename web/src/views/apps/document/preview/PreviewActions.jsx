@@ -36,17 +36,19 @@ const PreviewActions = ({ number }) => {
     <>
       <Card>
         <CardContent className='flex flex-col gap-4'>
-          <Button
-            fullWidth
-            variant='contained'
-            className='capitalize'
-            startIcon={<i className='tabler-send' />}
-            component={Link}
-            target='_blank'
-            href={`/api/documents/${data?.uuid}/export`}
-          >
-            نمایش فایل سند
-          </Button>
+          {can('change', 'document') && (
+            <Button
+              fullWidth
+              variant='contained'
+              className='capitalize'
+              startIcon={<i className='tabler-send' />}
+              component={Link}
+              target='_blank'
+              href={`/api/documents/${data?.uuid}/export`}
+            >
+              نمایش فایل سند
+            </Button>
+          )}
           {data?.data_file && (
             <Button
               component={Link}
@@ -60,28 +62,32 @@ const PreviewActions = ({ number }) => {
             </Button>
           )}
           <div className='flex items-center gap-4'>
-            <Button
-              fullWidth
-              target='_blank'
-              component={Link}
-              color='secondary'
-              variant='tonal'
-              className='capitalize'
-              href={`/api/documents/${data?.uuid}/run`}
-            >
-              فایل اجرا-افزودن
-            </Button>
-            <Button
-              fullWidth
-              component={Link}
-              color='secondary'
-              variant='tonal'
-              target='_blank'
-              className='capitalize'
-              href={`/api/documents/${data?.uuid}/remove`}
-            >
-              فایل اجرا-حذف
-            </Button>
+            {can('change', 'document') && (
+              <Button
+                fullWidth
+                target='_blank'
+                component={Link}
+                color='secondary'
+                variant='tonal'
+                className='capitalize'
+                href={`/api/documents/${data?.uuid}/run`}
+              >
+                فایل اجرا-افزودن
+              </Button>
+            )}
+            {can('change', 'document') && (
+              <Button
+                fullWidth
+                component={Link}
+                color='secondary'
+                variant='tonal'
+                target='_blank'
+                className='capitalize'
+                href={`/api/documents/${data?.uuid}/remove`}
+              >
+                فایل اجرا-حذف
+              </Button>
+            )}
           </div>
           {can('change', 'document') && data?.status == 'pending' && (
             <Button
