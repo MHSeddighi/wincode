@@ -5,6 +5,7 @@ from django.http import JsonResponse, HttpResponse
 from django_filters.rest_framework import DjangoFilterBackend
 
 from utils.office import generate_document_file
+from utils.normalizers import persian_normalize
 
 from openpyxl import load_workbook
 from openpyxl.worksheet.worksheet import Worksheet
@@ -18,7 +19,7 @@ from .serializers import *
 
 class ParseDocument(views.APIView):
     def parse_excel_file(self, file):
-        df = pd.read_excel(file)
+        df = pd.read_excel(file, dtype=str)
         
         prefixes = []
         failed_rows = []
@@ -31,7 +32,7 @@ class ParseDocument(views.APIView):
                     'code': str(row[5])[:min(4, len(str(row[5])))],
                     'scpc': row[6],
                     'center_name': row[7],
-                    'region': str(row[8]),
+                    'region': str(row[8]).lstrip('0'),
                     'center_type': 'LX',
                     'range_min': max(int(row[9].split('-')[0].strip()) - 4, 0),
                     'range_max': max(int(row[9].split('-')[1].strip()) - 4, 0),
@@ -122,9 +123,9 @@ class ImportISMN(views.APIView):
                         is_active=True,
                         code=code,
                         region=region,
-                        city=row[5],
-                        state=row[7],
-                        operator=row[4],
+                        city=persian_normalize(row[5]),
+                        state=persian_normalize(row[7]),
+                        operator=persian_normalize(row[4]),
                         system_type=row[10],
                         center_type=row[11],
                         range_min=int((row[3] or '0-0').split('-')[0].strip()),

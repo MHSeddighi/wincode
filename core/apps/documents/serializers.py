@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from utils.serializers import JalaliDateTimeField, LimitedLengthCharField, JalaliDateField
+from utils.serializers import JalaliDateTimeField, LimitedLengthCharField, JalaliDateField, NormalizedCharField
 from .models import *
 from ..prefixes.models import Prefix
 from django.db import models
@@ -89,9 +89,9 @@ class PrefixSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
     code = LimitedLengthCharField(max_output_length=4)
     region = serializers.CharField()
-    state = serializers.CharField(allow_blank=True, allow_null=True, required=False)
-    city = serializers.CharField(required=False, allow_null=True, allow_blank=True)
-    operator = serializers.CharField()
+    state = NormalizedCharField(allow_blank=True, allow_null=True, required=False)
+    city = NormalizedCharField(required=False, allow_null=True, allow_blank=True)
+    operator = NormalizedCharField()
     system_type = serializers.CharField(required=False, allow_null=True, allow_blank=True)
     center_name = serializers.CharField(required=False, allow_blank=True, allow_null=True)
     center_type = serializers.CharField()

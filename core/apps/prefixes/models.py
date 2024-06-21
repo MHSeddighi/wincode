@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.postgres.indexes import GinIndex
     
     
 class Operator(models.Model):
@@ -63,3 +64,7 @@ class Prefix(models.Model):
     class Meta:
         verbose_name = "پیش شماره"
         verbose_name_plural = "پیش شماره ها"
+        
+        indexes = [
+            GinIndex(fields=['code', 'region', 'state', 'city', 'operator'])
+        ]

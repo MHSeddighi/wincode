@@ -23,6 +23,7 @@ import EditPrefixDialog from '../../prefix/edit/EditPrefixDialog'
 import tableStyles from '@core/styles/table.module.css'
 
 import client from '@/libs/api'
+import { Tooltip } from '@mui/material'
 
 const columnHelper = createColumnHelper()
 
@@ -46,7 +47,16 @@ const StepSubmit = ({ state, setState }) => {
     () => [
       columnHelper.accessor('operator', {
         header: 'بهره بردار',
-        cell: ({ row }) => <Typography>{row.original.operator}</Typography>
+        cell: ({ row }) =>
+          row.original.matched_status !== 'operator_change' ? (
+            <Typography>{row.original.operator}</Typography>
+          ) : (
+            <>
+              <Typography sx={{ textDecoration: 'line-through' }}>{row.original.matched_parent.operator}</Typography>
+              <br></br>
+              <Typography>{row.original.operator}</Typography>
+            </>
+          )
       }),
       columnHelper.accessor('range', {
         header: 'ارقام مشترک',
@@ -85,29 +95,35 @@ const StepSubmit = ({ state, setState }) => {
       columnHelper.accessor('city', {
         header: 'شهرستان',
         cell: ({ row }) => <Typography>{row.original.city}</Typography>
+      }),
+      columnHelper.accessor('action', {
+        header: 'عملیات',
+        cell: ({ row }) => (
+          <div className='flex items-center'>
+            {row.original.matched_status === 'operator_change' && (
+              <Tooltip title='عدم تغییر بهره بردار'>
+                <IconButton onClick={() => handleExchange(row.original)}>
+                  <i className='tabler-replace text-[22px] text-textSecondary' />
+                </IconButton>
+              </Tooltip>
+            )}
+          </div>
+        ),
+        enableSorting: false
       })
-
-      // columnHelper.accessor('action', {
-      //   header: 'عملیات',
-      //   cell: ({ row }) => (
-      //     <div className='flex items-center'>
-      //       <IconButton onClick={() => handleEditRow(row)}>
-      //         <i className='tabler-edit text-[22px] text-textSecondary' />
-      //       </IconButton>
-      //       {/* <IconButton onClick={() => handleDeleteRow(row)}>
-      //         <i className='tabler-trash text-[22px] text-error' />
-      //       </IconButton> */}
-      //     </div>
-      //   ),
-      //   enableSorting: false
-      // })
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [state]
   )
 
+  const handleExchange = row => {
+    const newResult = state.result
+    newResult.find(r => r.id === row.id).matched_status = 'no_action'
+    setState({ ...state, result: newResult })
+  }
+
   const table = useReactTable({
-    data: query.data?.prefixes ?? [],
+    data: state.result ?? [],
     columns,
     getCoreRowModel: getCoreRowModel()
   })

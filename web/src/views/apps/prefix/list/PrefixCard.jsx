@@ -12,6 +12,8 @@ import { Autocomplete, Collapse, IconButton } from '@mui/material'
 
 import classNames from 'classnames'
 
+import AsyncAutocomplete from '@/components/AsyncAutocomplete'
+
 import CustomTextField from '@core/components/mui/TextField'
 
 const DocumentCard = ({ filters, onFiltersChange }) => {
@@ -43,69 +45,70 @@ const DocumentCard = ({ filters, onFiltersChange }) => {
 
             <Grid item xs={6} sm={3}>
               <CustomTextField
+                value={filters.range_min || ''}
+                type='number'
+                fullWidth
                 label='کمینه طول ارقام'
                 onChange={e => onFiltersChange({ ...filters, range_min: e.target.value })}
               />
             </Grid>
             <Grid item xs={6} sm={3}>
               <CustomTextField
+                value={filters.range_max || ''}
+                type='number'
+                fullWidth
                 label='بیشینه طول ارقام'
                 onChange={e => onFiltersChange({ ...filters, range_max: e.target.value })}
               />
             </Grid>
 
             <Grid item xs={12} sm={12}>
-              <Autocomplete
-                multiple
-                limitTags={3}
-                options={[]}
-                freeSolo
+              <AsyncAutocomplete
+                entity='prefixes'
+                field='operator'
+                value={filters.operator}
                 onChange={(e, value) => onFiltersChange({ ...filters, operator: value })}
-                renderInput={params => <CustomTextField {...params} label='بهره بردار' placeholder='نام بهره بردار' />}
+                InputProps={{ label: 'بهره بردار', placeholder: 'نام بهره بردار' }}
               />
             </Grid>
 
             <Grid item xs={12} sm={6}>
-              <Autocomplete
-                multiple
-                limitTags={2}
-                options={[]}
-                freeSolo
+              <AsyncAutocomplete
+                entity='prefixes'
+                field='region'
+                value={filters.region}
                 onChange={(e, value) => onFiltersChange({ ...filters, region: value })}
-                renderInput={params => <CustomTextField {...params} label='کد استان' placeholder='کد' />}
+                InputProps={{ label: 'کد استان', placeholder: 'کد' }}
               />
             </Grid>
 
             <Grid item xs={12} sm={6}>
-              <Autocomplete
-                multiple
-                limitTags={2}
-                options={[]}
-                freeSolo
+              <AsyncAutocomplete
+                entity='prefixes'
+                field='code'
+                value={filters.code}
                 onChange={(e, value) => onFiltersChange({ ...filters, code: value })}
-                renderInput={params => <CustomTextField {...params} label='کد' placeholder='پیش شماره' />}
+                InputProps={{ label: 'کد', placeholder: 'پیش شماره' }}
               />
             </Grid>
 
             <Grid item xs={12} sm={6}>
-              <Autocomplete
-                multiple
-                limitTags={2}
-                options={[]}
-                freeSolo
+              <AsyncAutocomplete
+                entity='prefixes'
+                field='state'
+                value={filters.state}
                 onChange={(e, value) => onFiltersChange({ ...filters, state: value })}
-                renderInput={params => <CustomTextField {...params} label='استان' placeholder='نام استان' />}
+                InputProps={{ label: 'استان', placeholder: 'نام استان' }}
               />
             </Grid>
 
             <Grid item xs={12} sm={6}>
-              <Autocomplete
-                multiple
-                limitTags={2}
-                options={[]}
-                freeSolo
+              <AsyncAutocomplete
+                entity='prefixes'
+                field='city'
+                value={filters.city}
                 onChange={(e, value) => onFiltersChange({ ...filters, city: value })}
-                renderInput={params => <CustomTextField {...params} label='شهرستان' placeholder='نام شهرستان' />}
+                InputProps={{ label: 'شهرستان', placeholder: 'نام شهرستان' }}
               />
             </Grid>
 
@@ -121,13 +124,12 @@ const DocumentCard = ({ filters, onFiltersChange }) => {
             </Grid>
 
             <Grid item xs={12} sm={6}>
-              <Autocomplete
-                multiple
-                limitTags={2}
-                options={[]}
-                freeSolo
+              <AsyncAutocomplete
+                entity='prefixes'
+                field='center_name'
+                value={filters.center_name}
                 onChange={(e, value) => onFiltersChange({ ...filters, center_name: value })}
-                renderInput={params => <CustomTextField {...params} label='مرکز' placeholder='نام مرکز' />}
+                InputProps={{ label: 'مرکز', placeholder: 'نام مرکز' }}
               />
             </Grid>
 
@@ -135,12 +137,22 @@ const DocumentCard = ({ filters, onFiltersChange }) => {
               <Autocomplete
                 multiple
                 limitTags={4}
-                options={[]}
+                options={['LX', 'MOBILE', 'IN', 'CALL CENTER', 'FCP', 'SERVCO', 'MVNO']}
                 freeSolo
                 onChange={(e, value) => onFiltersChange({ ...filters, center_type: value })}
                 renderInput={params => <CustomTextField {...params} label='نوع مرکز' placeholder='نوع مرکز' />}
               />
             </Grid>
+
+            {/* <Grid item xs={12} sm={12}>
+              <CustomTextField
+                value={filters.description || ''}
+                multiline
+                fullWidth
+                label='توضیحات'
+                onChange={e => onFiltersChange({ ...filters, description: e.target.value })}
+              />
+            </Grid> */}
           </Grid>
         </CardContent>
       </Collapse>

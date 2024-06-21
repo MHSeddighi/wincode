@@ -34,6 +34,8 @@ class PrefixSerializer(serializers.Serializer):
     range_min = serializers.IntegerField()
     range_max = serializers.IntegerField()
     
+    matched_status = serializers.CharField()
+    
     description = serializers.CharField()
     created_at = JalaliDateTimeField()
     
@@ -70,3 +72,10 @@ class ISMNSerializer(serializers.Serializer):
     
     def get_state_code(self, obj):
         return obj.region
+    
+    
+class ValueSerializer(serializers.Serializer):
+    value = serializers.SerializerMethodField()
+    
+    def get_value(self, obj):
+        return obj['field']

@@ -36,6 +36,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   const [data, setData] = useState()
   const [params, setParams] = useState()
   const [alertOpen, setAlertOpen] = useState(false)
+  const [checked, setChecked] = useState(false)
 
   const query = useQuery({
     queryKey: ['editCurrentPrefix', params],
@@ -56,6 +57,8 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   useEffect(() => {
     const results = query.data?.results ?? []
 
+    setChecked(true)
+
     if (results.length > 0 && data?.code && data?.region) {
       setAlertOpen(true)
       setData(results[0])
@@ -72,10 +75,12 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
 
       const myCities = getCities(data.state)[0]
 
-      if (!data?.city || myCities.indexOf(data.city) === -1) {
-        const city = getCities(data.state)[0]
+      if (myCities) {
+        if (!data?.city || myCities.indexOf(data.city) === -1) {
+          const city = getCities(data.state)[0]
 
-        newData = { ...newData, city }
+          newData = { ...newData, city }
+        }
       }
     }
 
@@ -92,21 +97,23 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     }
   }
 
-  console.log(data)
-
   const handleClose = () => {
     setOpen(false)
   }
 
   const handleSubmit = () => {
-    let newData = { ...data }
+    if (checked) {
+      let newData = { ...data }
 
-    if (query.data?.results.length > 0) {
-      newData = { ...newData, matched_parent: { id: query.data.results[0].id }, matched_status: 'new_prefix' }
+      if (query.data?.results.length > 0) {
+        newData = { ...newData, matched_parent: { id: query.data.results[0].id }, matched_status: 'new_prefix' }
+      }
+
+      onSubmit(data)
+      setOpen(false)
+    } else {
+      handleLoad()
     }
-
-    onSubmit(data)
-    setOpen(false)
   }
 
   return (
@@ -145,7 +152,10 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 placeholder='کد استان بدون ۰ ابتدا'
                 type='number'
                 value={data?.region}
-                onChange={e => setData({ ...data, region: e.target.value })}
+                onChange={e => {
+                  setData({ ...data, region: e.target.value })
+                  setChecked(false)
+                }}
               />
             </Grid>
             <Grid item xs={12} sm={5}>
@@ -155,7 +165,10 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 placeholder='پیش شماره'
                 type='number'
                 value={data?.code}
-                onChange={e => setData({ ...data, code: e.target.value })}
+                onChange={e => {
+                  setData({ ...data, code: e.target.value })
+                  setChecked(false)
+                }}
               />
             </Grid>
 
@@ -164,7 +177,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 variant='tonal'
                 color='primary'
                 type='reset'
-                disabled={!data?.region || !data?.code}
+                disabled={checked || !data?.region || !data?.code}
                 onClick={handleLoad}
               >
                 جستجو
@@ -290,6 +303,8 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
             </strong>{' '}
             - <strong>{data?.center_name}</strong> - <strong>{data?.scpc}</strong> - <strong>{data?.state}</strong> -{' '}
             <strong>{data?.city}</strong>
+            <br />
+            برای رونویسی اطلاعات، روی دکمه تایید کلیک کنید.
           </DialogContentText>
         </DialogContent>
         <DialogActions className='dialog-actions-dense'>

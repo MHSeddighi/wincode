@@ -6,6 +6,8 @@ from rest_framework import serializers
 import jdatetime
 import datetime
 
+from .normalizers import persian_normalize
+
 
 class JalaliDateTimeField(serializers.DateTimeField):
     def to_representation(self, value):
@@ -73,7 +75,12 @@ class LimitedLengthCharField(serializers.CharField):
         if self.max_output_length is not None and len(value) > self.max_output_length:
             return value[:self.max_output_length]
         return value
-
+    
+    
+class NormalizedCharField(serializers.CharField):
+    def to_internal_value(self, data):
+        value = super().to_internal_value(data)
+        return persian_normalize(value)
 
 
 class DynamicRelatedField(RelatedField):
