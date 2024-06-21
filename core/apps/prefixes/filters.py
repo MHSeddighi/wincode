@@ -22,4 +22,5 @@ class PrefixFilter(django_filters.FilterSet):
             'scpc': ['exact', 'in'],
             'center_name': ['exact', 'in'],
             'center_type': ['exact', 'in'],
+            'matched_status': ['exact', 'in'],
         }

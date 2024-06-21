@@ -46,6 +46,7 @@ import tableStyles from '@core/styles/table.module.css'
 import { getFullName } from '@/utils/name'
 import { getInitials } from '@/utils/getInitials'
 import CustomAvatar from '@/@core/components/mui/Avatar'
+import { transformObject } from '@/utils/request'
 
 const documentStatusObj = {
   pending: { color: 'secondary', icon: 'tabler-send', text: 'در انتظار تایید' },
@@ -80,7 +81,10 @@ const PreviewCard = ({ number }) => {
           page: pagination.pageIndex + 1,
           size: pagination.pageSize,
           ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
-          document__number: number
+          ...transformObject({
+            document__number: number,
+            matched_status: ['new_prefix', 'operator_change', 'length_fix', 'edit_prefix']
+          })
         }
       })
 

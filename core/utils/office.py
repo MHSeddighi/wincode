@@ -20,7 +20,7 @@ def generate_record(data):
     return {
         'target': target_mapping.get(data['center_name'], data['center_name']),
         'scpc2': data['city'] if data['scpc'] == 'SC1,2' else data['scpc'],
-        'full_code': f"{data['region']}{data['code']}",
+        'full_code': f"{data['region'] or ''}{data['code'] or ''}",
         **data
     }
 

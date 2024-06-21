@@ -16,6 +16,7 @@ class Operator(models.Model):
 class MatchStatus(models.TextChoices):
     NEW_PREFIX = 'new_prefix', "پیش شماره جدید"
     LENGTH_FIX = 'length_fix', "اصلاح طول ارقام"
+    EDIT_PREFIX = 'edit_prefix', 'ویرایش پیش شماره'
     OPERATOR_CHANGE = 'operator_change', "تغییر بهره بردار"
     NO_ACTION = 'no_action', "بدون اقدام"
 

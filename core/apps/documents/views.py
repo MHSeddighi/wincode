@@ -290,7 +290,7 @@ class DocumentRemoveDoc(generics.GenericAPIView):
     
     def retrieve(self, request, *args, **kwargs):
         instance = self.get_object()
-        prefixes = [prefix.matched_parent for prefix in instance.prefixes.all() if prefix.matched_status in [MatchStatus.LENGTH_FIX] if prefix.matched_parent]
+        prefixes = [prefix.matched_parent for prefix in instance.prefixes.all() if prefix.matched_status in [MatchStatus.LENGTH_FIX, MatchStatus.EDIT_PREFIX] if prefix.matched_parent]
         serializer = self.get_serializer(prefixes, many=True)
         return serializer.data
     
@@ -323,7 +323,7 @@ class DocumentRunDoc(generics.GenericAPIView):
     
     def retrieve(self, request, *args, **kwargs):
         instance = self.get_object()
-        prefixes = [prefix for prefix in instance.prefixes.all() if prefix.matched_status in [MatchStatus.LENGTH_FIX, MatchStatus.NEW_PREFIX]]
+        prefixes = [prefix for prefix in instance.prefixes.all() if prefix.matched_status in [MatchStatus.LENGTH_FIX, MatchStatus.NEW_PREFIX, MatchStatus.EDIT_PREFIX]]
         serializer = self.get_serializer(prefixes, many=True)
         return serializer.data
     

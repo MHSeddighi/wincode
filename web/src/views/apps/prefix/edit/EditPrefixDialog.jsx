@@ -31,12 +31,56 @@ import cities from '@/utils/cities.json'
 
 const getCities = state => (cities.filter(city => city.state === state)[0] || { cities: [] }).cities
 
+function isEmpty(obj) {
+  for (var prop in obj) {
+    if (Object.prototype.hasOwnProperty.call(obj, prop)) {
+      return false
+    }
+  }
+
+  return true
+}
+
 const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   // States
   const [data, setData] = useState()
   const [params, setParams] = useState()
   const [alertOpen, setAlertOpen] = useState(false)
   const [checked, setChecked] = useState(false)
+  const [errors, setErrors] = useState({})
+
+  useEffect(() => {
+    const newErrors = {}
+
+    if (data?.range_min) {
+      if (data.range_min > 8 || data.range_min < 0) {
+        newErrors.range_min = {
+          error: true,
+          helperText: 'کمینه باید بین ۰ تا ۸ باشد'
+        }
+      }
+    }
+
+    if (data?.range_max) {
+      if (data.range_max > 8 || data.range_max < 0) {
+        newErrors.range_max = {
+          error: true,
+          helperText: 'بیشینه باید بین ۰ تا ۸ باشد'
+        }
+      }
+    }
+
+    if (data?.range_min && data?.range_max) {
+      if (data.range_min > data.range_max) {
+        newErrors.range_max = {
+          error: true,
+          helperText: 'بیشینه نمیتواند کوچکتر از کمینه باشد'
+        }
+      }
+    }
+
+    setErrors(newErrors)
+  }, [data])
 
   const query = useQuery({
     queryKey: ['editCurrentPrefix', params],
@@ -62,6 +106,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     if (results.length > 0 && data?.code && data?.region) {
       setAlertOpen(true)
       setData(results[0])
+      console.log(results[0])
     }
   }, [query.data?.results])
 
@@ -106,10 +151,20 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
       let newData = { ...data }
 
       if (query.data?.results.length > 0) {
-        newData = { ...newData, matched_parent: { id: query.data.results[0].id }, matched_status: 'new_prefix' }
+        const parent = query.data.results[0]
+        newData = {
+          ...newData,
+          matched_parent: {
+            id: parent.id,
+            operator: parent.operator,
+            range_min: parent.range_min,
+            range_max: parent.range_max
+          },
+          matched_status: 'edit_prefix'
+        }
       }
 
-      onSubmit(data)
+      onSubmit(newData)
       setOpen(false)
     } else {
       handleLoad()
@@ -227,6 +282,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 value={data?.range_min}
                 onChange={e => setData({ ...data, range_min: e.target.value })}
                 InputProps={{ inputProps: { min: 0, max: 8 } }}
+                {...errors.range_min}
               />
             </Grid>
             <Grid item xs={6} sm={3}>
@@ -238,6 +294,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 value={data?.range_max}
                 onChange={e => setData({ ...data, range_max: e.target.value })}
                 InputProps={{ inputProps: { min: 0, max: 8 } }}
+                {...errors.range_max}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
@@ -278,7 +335,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
             انصراف
           </Button>
-          <Button variant='tonal' color='success' onClick={handleSubmit} type='submit'>
+          <Button variant='tonal' color='success' disabled={!isEmpty(errors)} onClick={handleSubmit} type='submit'>
             تایید
           </Button>
         </DialogActions>
