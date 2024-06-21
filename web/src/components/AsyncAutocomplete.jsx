@@ -32,7 +32,7 @@ export default function AsyncAutocomplete({ entity, field, value, onChange, Inpu
       multiple
       limitTags={2}
       freeSolo
-      getOptionLabel={option => (typeof option === 'string' ? option : option.value)}
+      getOptionLabel={option => option}
       filterOptions={x => x}
       options={query.data ?? []}
       autoComplete

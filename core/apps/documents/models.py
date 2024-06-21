@@ -22,6 +22,11 @@ class Document(models.Model):
         PENDING = 'pending', 'در انتظار'
         CONFIRMED = 'confirmed', 'تایید شده'
         REJECTED = 'rejected', 'رد شده'
+        
+    class Source(models.TextChoices):
+        MANUAL = 'manual', 'دستی'
+        IMPORT = 'import', 'فایل'
+        INITIAL = 'initial', 'ابتدایی'
 
     number = models.PositiveBigIntegerField(unique=True, null=True, blank=True, verbose_name='شماره سند')
     uuid = models.UUIDField(unique=True, editable=False, default=uuid4, verbose_name='شناسه سند')
@@ -31,6 +36,7 @@ class Document(models.Model):
     status = models.CharField(max_length=15, choices=Status.choices, default=Status.INITIATED, verbose_name='وضعیت')
     data_file = models.FileField(upload_to='documents/data', null=True, blank=True, verbose_name='فایل داده')
     signed_file = models.FileField(upload_to='documents/signed', null=True, blank=True, verbose_name='فایل امضا')
+    source = models.CharField(max_length=15, choices=Source.choices, default=Source.INITIAL, verbose_name='منبع')
 
     class Meta:
         verbose_name = "سند"

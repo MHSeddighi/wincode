@@ -77,7 +77,9 @@ class ValueList(generics.ListAPIView):
                 sim=TrigramSimilarity(field, query)
             ).order_by('-sim')
             
-        return base.values(field=models.F(field)).distinct()
+        return base.values(field=models.F(field)).filter(**{
+            f'{field}__isnull': False    
+        }).distinct()
 
     
 class ExportPrefixes(generics.GenericAPIView):
