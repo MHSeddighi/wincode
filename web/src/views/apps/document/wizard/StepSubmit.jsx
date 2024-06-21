@@ -18,12 +18,13 @@ import { digitsEnToFa } from '@persian-tools/persian-tools'
 
 import { useQuery } from '@tanstack/react-query'
 
+import { Tooltip } from '@mui/material'
+
 import EditPrefixDialog from '../../prefix/edit/EditPrefixDialog'
 
 import tableStyles from '@core/styles/table.module.css'
 
 import client from '@/libs/api'
-import { Tooltip } from '@mui/material'
 
 const columnHelper = createColumnHelper()
 
@@ -118,6 +119,7 @@ const StepSubmit = ({ state, setState }) => {
 
   const handleExchange = row => {
     const newResult = state.result
+
     newResult.find(r => r.id === row.id).matched_status = 'no_action'
     setState({ ...state, result: newResult })
   }

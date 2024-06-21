@@ -152,6 +152,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
 
       if (query.data?.results.length > 0) {
         const parent = query.data.results[0]
+
         newData = {
           ...newData,
           matched_parent: {
