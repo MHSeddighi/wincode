@@ -28,7 +28,7 @@ def generate_record(data):
 def generate_document_file(document_data):
     context = { 'document' : document_data }
     
-    context['call_center'] = [generate_record(prefix) for prefix in document_data['prefixes'] if not prefix['region'] or prefix['center_type'] == 'CALL CENTER']
+    context['call_center'] = [generate_record(prefix) for prefix in document_data['prefixes'] if prefix['center_type'] == 'CALL CENTER']
     context['new_prefixes'] = [generate_record(prefix) for prefix in document_data['prefixes'] if prefix['matched_status'] == 'new_prefix']
     context['length_fixes'] = [generate_record(prefix) for prefix in document_data['prefixes'] if prefix['matched_status'] == 'length_fix']
     context['operator_changes'] = [generate_record(prefix) for prefix in document_data['prefixes'] if prefix['matched_status'] == 'operator_change']
