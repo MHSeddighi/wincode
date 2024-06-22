@@ -54,6 +54,9 @@ def persian_normalize(in_str):
     """
     # NFD normalization
     # in_str = strip_accents(in_str)
+    
+    if in_str is None:
+        return None
 
     # replace arabic characters
     for arabic, persian in ARABIC2PERSIAN.items():

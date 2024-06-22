@@ -132,7 +132,8 @@ class ImportISMN(views.APIView):
                         range_min=int((row[3] or '0-0').split('-')[0].strip()), 
                         range_max=int((row[3] or '0-0').split('-')[1].strip()),
                     )
-                except:
+                except Exception as e:
+                    print(row, e)
                     failed_rows.append(f'{row[0] + 2}')
         
         return JsonResponse({'report': self.generate_report(failed_rows)}, status=200)

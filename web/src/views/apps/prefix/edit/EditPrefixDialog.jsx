@@ -136,8 +136,6 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   }, [initial])
 
   const handleLoad = () => {
-    console.log({ data })
-
     if (data?.code) {
       setParams({ code: data.code, region: data.region })
     }
