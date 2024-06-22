@@ -2,7 +2,7 @@ import unicodedata
 
 ARABIC2PERSIAN = {
     'ء': 'ء',
-    'آ': 'ا',
+    # 'آ': 'ا',
     'ئ': 'ی',
     'أ': 'ا',
     'إ': 'ا',
@@ -53,7 +53,7 @@ def persian_normalize(in_str):
     :return: normalized string
     """
     # NFD normalization
-    in_str = strip_accents(in_str)
+    # in_str = strip_accents(in_str)
 
     # replace arabic characters
     for arabic, persian in ARABIC2PERSIAN.items():
