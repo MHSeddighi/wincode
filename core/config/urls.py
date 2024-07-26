@@ -25,6 +25,7 @@ adminpatterns = [
 urlpatterns = [
     path('admin/', include(adminpatterns)),
     path('api/', include(apipatterns)),
+    path('mgnt/', include('apps.management.urls')),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

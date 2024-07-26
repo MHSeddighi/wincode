@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'apps.myauth',
     'apps.documents',
     'apps.prefixes',
+    'apps.management',
 ]
 
 MIDDLEWARE = [
