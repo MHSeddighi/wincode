@@ -1,0 +1,14 @@
+name: Redeploy server
+on: [push]
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+    - name: dispatch deploy script
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.HOST }}
+        key: ${{ secrets.KEY }}
+        port: 22
+        script: /root/build.sh
