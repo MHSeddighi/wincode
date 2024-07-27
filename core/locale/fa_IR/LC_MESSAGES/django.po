@@ -57,3 +57,6 @@ msgstr "تنظیمات"
 #: extra_settings/models.py
 msgid "Settings"
 msgstr "تنظیمات"
+
+msgid "staff status"
+msgstr "دسترسی پنل ادمین"
