@@ -6,7 +6,6 @@ from django.db import models
 from django.http import HttpResponse, JsonResponse
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, mixins, views
-
 from utils.normalizers import persian_normalize
 from utils.office import generate_document_file
 
