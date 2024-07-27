@@ -179,6 +179,9 @@ class DocumentSerializer(serializers.Serializer):
     data_file = serializers.FileField()
     signed_file = serializers.FileField()
     prefixes = PrefixDocSerializer(many=True)
+    
+    class Meta:
+        ref_name = "DocumentDocumentSerializer"
 
 
 class PrefixRemoveDocSerializer(serializers.Serializer):

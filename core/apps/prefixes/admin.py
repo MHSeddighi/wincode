@@ -5,7 +5,21 @@ from .models import Prefix
 
 
 class PrefixAdmin(ModelAdminJalaliMixin, admin.ModelAdmin):
-    pass
+    list_display = (
+        "region",
+        "state",
+        "city",
+        "operator",
+        "system_type",
+        "center_type",
+        "center_name",
+        "scpc",
+        "range_min",
+        "range_max",
+        "matched_status",
+        "description",
+        "created_at",
+    )
 
 
 admin.site.register(Prefix, PrefixAdmin)
