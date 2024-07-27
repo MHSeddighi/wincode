@@ -4,30 +4,37 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('prefixes', '0003_alter_prefix_region_delete_region'),
+        ("prefixes", "0003_alter_prefix_region_delete_region"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='prefix',
-            name='city',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='city'),
+            model_name="prefix",
+            name="city",
+            field=models.CharField(
+                blank=True, max_length=255, null=True, verbose_name="city"
+            ),
         ),
         migrations.AlterField(
-            model_name='prefix',
-            name='region',
-            field=models.CharField(blank=True, max_length=15, null=True, verbose_name='region'),
+            model_name="prefix",
+            name="region",
+            field=models.CharField(
+                blank=True, max_length=15, null=True, verbose_name="region"
+            ),
         ),
         migrations.AlterField(
-            model_name='prefix',
-            name='state',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='state'),
+            model_name="prefix",
+            name="state",
+            field=models.CharField(
+                blank=True, max_length=255, null=True, verbose_name="state"
+            ),
         ),
         migrations.AlterField(
-            model_name='prefix',
-            name='system_type',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='system type'),
+            model_name="prefix",
+            name="system_type",
+            field=models.CharField(
+                blank=True, max_length=255, null=True, verbose_name="system type"
+            ),
         ),
     ]

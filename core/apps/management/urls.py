@@ -1,7 +1,7 @@
 from django.urls import path
-from .views import *
 
+from . import views
 
 urlpatterns = [
-    path('data/dump/', DumpDataView.as_view(), name='dump-data'),
+    path("data/dump/", views.DumpDataView.as_view(), name="dump-data"),
 ]

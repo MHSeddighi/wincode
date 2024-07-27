@@ -1,8 +1,9 @@
-from django.urls import path, include, re_path
-from django.contrib import admin
-from django.conf.urls.static import static
 from django.conf import settings
-from config.views import schema_view, handle404
+from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import include, path, re_path
+
+from config.views import handle404, schema_view
 
 admin.site.site_title = "پنل مدیر کل سامانه جامع پیش شماره های ارتباطی"
 admin.site.site_header = "پنل مدیر کل"
@@ -11,21 +12,27 @@ admin.site.index_title = "مدیریت سامانه"
 handler404 = handle404
 
 apipatterns = [
-    path('auth/', include('apps.myauth.urls')),
-    path('documents', include('apps.documents.urls')),
-    path('prefixes', include('apps.prefixes.urls')),
+    path("auth/", include("apps.myauth.urls")),
+    path("documents", include("apps.documents.urls")),
+    path("prefixes", include("apps.prefixes.urls")),
 ]
 
 adminpatterns = [
-    re_path(r'^swagger/$', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
-    re_path(r'^redoc/$', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
-    path('', admin.site.urls),
+    re_path(
+        r"^swagger/$",
+        schema_view.with_ui("swagger", cache_timeout=0),
+        name="schema-swagger-ui",
+    ),
+    re_path(
+        r"^redoc/$", schema_view.with_ui("redoc", cache_timeout=0), name="schema-redoc"
+    ),
+    path("", admin.site.urls),
 ]
 
 urlpatterns = [
-    path('admin/', include(adminpatterns)),
-    path('api/', include(apipatterns)),
-    path('mgnt/', include('apps.management.urls')),
+    path("admin/", include(adminpatterns)),
+    path("api/", include(apipatterns)),
+    path("mgnt/", include("apps.management.urls")),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

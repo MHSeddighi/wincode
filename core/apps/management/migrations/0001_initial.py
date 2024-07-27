@@ -4,23 +4,37 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='LoadDataRecord',
+            name="LoadDataRecord",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('file', models.FileField(upload_to='management/data', verbose_name='فایل بازیابی')),
-                ('created', models.DateTimeField(auto_now_add=True, verbose_name='تاریخ ایجاد')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "file",
+                    models.FileField(
+                        upload_to="management/data", verbose_name="فایل بازیابی"
+                    ),
+                ),
+                (
+                    "created",
+                    models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد"),
+                ),
             ],
             options={
-                'verbose_name': 'فایل بازیابی',
-                'verbose_name_plural': 'فایل های بازیابی',
+                "verbose_name": "فایل بازیابی",
+                "verbose_name_plural": "فایل های بازیابی",
             },
         ),
     ]

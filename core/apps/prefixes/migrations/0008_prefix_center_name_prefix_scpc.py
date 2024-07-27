@@ -4,20 +4,23 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('prefixes', '0007_prefix_center_type'),
+        ("prefixes", "0007_prefix_center_type"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='prefix',
-            name='center_name',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='نام مرکز'),
+            model_name="prefix",
+            name="center_name",
+            field=models.CharField(
+                blank=True, max_length=255, null=True, verbose_name="نام مرکز"
+            ),
         ),
         migrations.AddField(
-            model_name='prefix',
-            name='scpc',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='SCPC'),
+            model_name="prefix",
+            name="scpc",
+            field=models.CharField(
+                blank=True, max_length=255, null=True, verbose_name="SCPC"
+            ),
         ),
     ]

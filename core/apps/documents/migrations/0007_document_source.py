@@ -4,15 +4,23 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('documents', '0006_alter_document_options'),
+        ("documents", "0006_alter_document_options"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='document',
-            name='source',
-            field=models.CharField(choices=[('manual', 'دستی'), ('import', 'فایل'), ('initial', 'ابتدایی')], default='initial', max_length=15, verbose_name='منبع'),
+            model_name="document",
+            name="source",
+            field=models.CharField(
+                choices=[
+                    ("manual", "دستی"),
+                    ("import", "فایل"),
+                    ("initial", "ابتدایی"),
+                ],
+                default="initial",
+                max_length=15,
+                verbose_name="منبع",
+            ),
         ),
     ]

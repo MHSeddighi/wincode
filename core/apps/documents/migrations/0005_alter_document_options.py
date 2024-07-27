@@ -4,14 +4,17 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('documents', '0004_alter_document_options_alter_document_created_at_and_more'),
+        ("documents", "0004_alter_document_options_alter_document_created_at_and_more"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='document',
-            options={'ordering': ['-number'], 'verbose_name': 'سند', 'verbose_name_plural': 'اسناد'},
+            name="document",
+            options={
+                "ordering": ["-number"],
+                "verbose_name": "سند",
+                "verbose_name_plural": "اسناد",
+            },
         ),
     ]

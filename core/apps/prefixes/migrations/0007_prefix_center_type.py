@@ -4,15 +4,16 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('prefixes', '0006_alter_matchcase_options_alter_prefix_options'),
+        ("prefixes", "0006_alter_matchcase_options_alter_prefix_options"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='prefix',
-            name='center_type',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='نوع مرکز'),
+            model_name="prefix",
+            name="center_type",
+            field=models.CharField(
+                blank=True, max_length=255, null=True, verbose_name="نوع مرکز"
+            ),
         ),
     ]

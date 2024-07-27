@@ -1,49 +1,50 @@
 import unicodedata
 
 ARABIC2PERSIAN = {
-    'ء': 'ء',
+    "ء": "ء",
     # 'آ': 'ا',
-    'ئ': 'ی',
-    'أ': 'ا',
-    'إ': 'ا',
-    'ك': 'ک',
-    'ؤ': 'و',
-    'ة': 'ه',
-    'ۀ': 'ه',
-    'ي': 'ی',
-    '٠': '۰',
+    "ئ": "ی",
+    "أ": "ا",
+    "إ": "ا",
+    "ك": "ک",
+    "ؤ": "و",
+    "ة": "ه",
+    "ۀ": "ه",
+    "ي": "ی",
+    "٠": "۰",
     # '0': '۰',
-    '١': '۱',
+    "١": "۱",
     # '1': '۱',
-    '٢': '۲',
+    "٢": "۲",
     # '2': '۲',
-    '٣': '۳',
+    "٣": "۳",
     # '3': '۳',
-    '٤': '۴',
+    "٤": "۴",
     # '4': '۴',
-    '٥': '۵',
+    "٥": "۵",
     # '5': '۵',
-    '٦': '۶',
+    "٦": "۶",
     # '6': '۶',
-    '٧': '۷',
+    "٧": "۷",
     # '7': '۷',
-    '٨': '۸',
+    "٨": "۸",
     # '8': '۸',
-    '٩': '۹',
+    "٩": "۹",
     # '9': '۹',
-    ';': '؛',
-    '?': '؟',
-    ',': '،',
-    'ٱ': 'ا',
-    'ٲ': 'ا',
-    'ٳ': 'ا',
-    'ا...': 'الله',
+    ";": "؛",
+    "?": "؟",
+    ",": "،",
+    "ٱ": "ا",
+    "ٲ": "ا",
+    "ٳ": "ا",
+    "ا...": "الله",
 }
 
 
 def strip_accents(s):
-    return ''.join(c for c in unicodedata.normalize('NFD', s)
-                   if unicodedata.category(c) != 'Mn')
+    return "".join(
+        c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn"
+    )
 
 
 def persian_normalize(in_str):
@@ -54,7 +55,7 @@ def persian_normalize(in_str):
     """
     # NFD normalization
     # in_str = strip_accents(in_str)
-    
+
     if in_str is None:
         return None
 
@@ -63,6 +64,6 @@ def persian_normalize(in_str):
         in_str = in_str.replace(arabic, persian)
 
     # convert ZWNJ to space
-    in_str = in_str.replace('\u200c', ' ')
+    in_str = in_str.replace("\u200c", " ")
 
     return in_str

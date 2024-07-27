@@ -5,14 +5,16 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('prefixes', '0009_add_search'),
+        ("prefixes", "0009_add_search"),
     ]
 
     operations = [
         migrations.AddIndex(
-            model_name='prefix',
-            index=django.contrib.postgres.indexes.GinIndex(fields=['code', 'region', 'state', 'city', 'operator'], name='prefixes_pr_code_807016_gin'),
+            model_name="prefix",
+            index=django.contrib.postgres.indexes.GinIndex(
+                fields=["code", "region", "state", "city", "operator"],
+                name="prefixes_pr_code_807016_gin",
+            ),
         ),
     ]

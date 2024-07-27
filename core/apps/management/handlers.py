@@ -1,6 +1,6 @@
-from django.db.models.signals import pre_save, post_save
-from django.dispatch import receiver
 from django.core import management
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 
 from .models import LoadDataRecord
 
@@ -16,5 +16,5 @@ def my_handler(sender, instance, **kwargs):
     except management.CommandError as e:
         instance.status = LoadDataRecord.Status.FAILURE
         instance.log = str(e)
-    
+
     instance.save()

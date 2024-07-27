@@ -1,10 +1,15 @@
-from rest_framework import serializers
-from utils.serializers import JalaliDateTimeField, LimitedLengthCharField, JalaliDateField, NormalizedCharField
-from .models import *
-from ..prefixes.models import Prefix
-from django.db import models
 from django.utils import timezone
+from rest_framework import serializers
+
 from utils.helpdest import get_dest
+from utils.serializers import (
+    JalaliDateField,
+    JalaliDateTimeField,
+    NormalizedCharField,
+)
+
+from ..prefixes.models import Prefix
+from .models import Document
 
 
 class PrefixRange(serializers.Serializer):
@@ -21,7 +26,7 @@ class PrefixParseResultSerializer(serializers.Serializer):
     center = serializers.CharField()
     operator = serializers.CharField()
     range = PrefixRange()
-    
+
 
 class UserSerializer(serializers.Serializer):
     id = serializers.IntegerField()
@@ -40,8 +45,8 @@ class DocumentListSerializer(serializers.Serializer):
     status = serializers.CharField()
     data_file = serializers.FileField()
     signed_file = serializers.FileField()
-    
-    
+
+
 class DocumentDetailSerializer(serializers.Serializer):
     number = serializers.IntegerField()
     uuid = serializers.UUIDField()
@@ -52,7 +57,7 @@ class DocumentDetailSerializer(serializers.Serializer):
     data_file = serializers.FileField()
     signed_file = serializers.FileField()
     can_delete = serializers.SerializerMethodField()
-    
+
     def get_can_delete(self, obj):
         return Document.objects.max_number() == obj.number
 
@@ -63,7 +68,7 @@ class LastDocumentSerializer(serializers.Serializer):
     creator = UserSerializer()
     status = serializers.CharField()
     prefix_count = serializers.SerializerMethodField()
-    
+
     def get_prefix_count(self, obj):
         return obj.prefixes.count()
 
@@ -75,8 +80,8 @@ class DocumentCreateSerializer(serializers.Serializer):
 
     def create(self, validated_data):
         return Document.objects.create(**validated_data)
-    
-    
+
+
 class PrefixParentSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     operator = serializers.CharField()
@@ -92,23 +97,27 @@ class PrefixSerializer(serializers.Serializer):
     state = NormalizedCharField(allow_blank=True, allow_null=True, required=False)
     city = NormalizedCharField(required=False, allow_null=True, allow_blank=True)
     operator = NormalizedCharField()
-    system_type = serializers.CharField(required=False, allow_null=True, allow_blank=True)
-    center_name = serializers.CharField(required=False, allow_blank=True, allow_null=True)
+    system_type = serializers.CharField(
+        required=False, allow_null=True, allow_blank=True
+    )
+    center_name = serializers.CharField(
+        required=False, allow_blank=True, allow_null=True
+    )
     center_type = serializers.CharField()
     scpc = serializers.CharField(required=False, allow_blank=True, allow_null=True)
-    
+
     range_min = serializers.IntegerField()
     range_max = serializers.IntegerField()
-    
+
     matched_status = serializers.CharField(required=False, allow_null=True)
     matched_parent = PrefixParentSerializer(required=False, allow_null=True)
-    
+
     description = serializers.CharField(required=False, allow_blank=True)
-    
+
     def get_code(self, obj):
         return obj.code[0:4] if obj.region else obj.code
-    
-    
+
+
 class PrefixUpdateSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
     code = serializers.CharField()
@@ -116,20 +125,24 @@ class PrefixUpdateSerializer(serializers.Serializer):
     state = NormalizedCharField(allow_blank=True, allow_null=True, required=False)
     city = NormalizedCharField(required=False, allow_null=True, allow_blank=True)
     operator = NormalizedCharField()
-    system_type = serializers.CharField(required=False, allow_null=True, allow_blank=True)
-    center_name = serializers.CharField(required=False, allow_blank=True, allow_null=True)
+    system_type = serializers.CharField(
+        required=False, allow_null=True, allow_blank=True
+    )
+    center_name = serializers.CharField(
+        required=False, allow_blank=True, allow_null=True
+    )
     center_type = serializers.CharField()
     scpc = serializers.CharField(required=False, allow_blank=True, allow_null=True)
-    
+
     range_min = serializers.IntegerField()
     range_max = serializers.IntegerField()
-    
+
     matched_status = serializers.CharField(required=False, allow_null=True)
     matched_parent = PrefixParentSerializer(required=False, allow_null=True)
-    
+
     description = serializers.CharField(required=False, allow_blank=True)
-    
-    
+
+
 class PrefixDocSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
     code = serializers.SerializerMethodField()
@@ -137,23 +150,27 @@ class PrefixDocSerializer(serializers.Serializer):
     state = serializers.CharField()
     city = serializers.CharField()
     operator = serializers.CharField()
-    system_type = serializers.CharField(required=False, allow_null=True, allow_blank=True)
-    center_name = serializers.CharField(required=False, allow_blank=True, allow_null=True)
+    system_type = serializers.CharField(
+        required=False, allow_null=True, allow_blank=True
+    )
+    center_name = serializers.CharField(
+        required=False, allow_blank=True, allow_null=True
+    )
     center_type = serializers.CharField()
     scpc = serializers.CharField(required=False, allow_blank=True, allow_null=True)
-    
+
     range = serializers.SerializerMethodField()
-    
+
     matched_status = serializers.CharField()
     matched_parent = PrefixParentSerializer(required=False, allow_null=True)
-    
+
     def get_code(self, obj):
         return obj.code[0:4] if obj.region else obj.code
-    
+
     def get_range(self, obj):
-        return f'{obj.range_min}-{obj.range_max}'
-    
-    
+        return f"{obj.range_min}-{obj.range_max}"
+
+
 class DocumentSerializer(serializers.Serializer):
     number = serializers.IntegerField()
     uuid = serializers.UUIDField()
@@ -163,17 +180,17 @@ class DocumentSerializer(serializers.Serializer):
     data_file = serializers.FileField()
     signed_file = serializers.FileField()
     prefixes = PrefixDocSerializer(many=True)
-    
-    
+
+
 class PrefixRemoveDocSerializer(serializers.Serializer):
     action = serializers.SerializerMethodField()
     code = serializers.SerializerMethodField()
     prefix = serializers.SerializerMethodField()
     range = serializers.SerializerMethodField()
     dest = serializers.SerializerMethodField()
-    
+
     def get_action(self, obj):
-        return 'RMV'
+        return "RMV"
 
     def get_code(self, obj):
         return obj.region
@@ -182,11 +199,11 @@ class PrefixRemoveDocSerializer(serializers.Serializer):
         return obj.code
 
     def get_range(self, obj):
-        return f'{obj.range_min}-{obj.range_max}'
+        return f"{obj.range_min}-{obj.range_max}"
 
     def get_dest(self, obj):
         return get_dest(obj.region, obj.city)
-    
+
 
 class PrefixRunDocSerializer(serializers.Serializer):
     locality = serializers.SerializerMethodField()
@@ -195,26 +212,26 @@ class PrefixRunDocSerializer(serializers.Serializer):
     prefix = serializers.SerializerMethodField()
     range = serializers.SerializerMethodField()
     dest = serializers.SerializerMethodField()
-    
+
     def get_locality(self, obj):
-        return 'LOC' if not obj.region else 'NAT'
-    
+        return "LOC" if not obj.region else "NAT"
+
     def get_action(self, obj):
-        return 'ADD'
+        return "ADD"
 
     def get_code(self, obj):
         return obj.region if obj.region else obj.code
 
     def get_prefix(self, obj):
-        return obj.code if obj.region else ''
+        return obj.code if obj.region else ""
 
     def get_range(self, obj):
-        return f'{obj.range_min}-{obj.range_max}'
+        return f"{obj.range_min}-{obj.range_max}"
 
     def get_dest(self, obj):
         return get_dest(obj.region, obj.city)
-    
-    
+
+
 class DocumentRemoveDocSerializer(serializers.Serializer):
     prefixes = PrefixRemoveDocSerializer(many=True)
 
@@ -223,39 +240,43 @@ class DocumentUpdateSerializer(serializers.Serializer):
     status = serializers.CharField()
     prefixes = PrefixUpdateSerializer(many=True)
     number = serializers.HiddenField(default=Document.objects.next_number)
-    
+
     def update(self, instance, validated_data):
-        instance.status = validated_data.get('status', instance.status)
-        instance.number = validated_data.get('number', instance.number)
+        instance.status = validated_data.get("status", instance.status)
+        instance.number = validated_data.get("number", instance.number)
         instance.save()
-        
-        for prefix_data in validated_data.get('prefixes', []):
+
+        for prefix_data in validated_data.get("prefixes", []):
             print(prefix_data)
-            parent_id = (prefix_data.get('matched_parent', None) or {"id": None}).get("id")
+            parent_id = (prefix_data.get("matched_parent", None) or {"id": None}).get(
+                "id"
+            )
             parent = None
             if parent_id:
                 parent = Prefix.objects.get(id=parent_id)
-            Prefix.objects.create(document=instance, **{**prefix_data, "matched_parent": parent} )
-        
+            Prefix.objects.create(
+                document=instance, **{**prefix_data, "matched_parent": parent}
+            )
+
         return instance
 
 
 class DocumentConfirmSerializer(serializers.Serializer):
     status = serializers.CharField()
     signed_file = serializers.FileField()
-    
+
     def update(self, instance, validated_data):
         print(validated_data)
-        instance.status = validated_data.get('status', instance.status)
-        instance.signed_file = validated_data.get('signed_file', instance.signed_file)
+        instance.status = validated_data.get("status", instance.status)
+        instance.signed_file = validated_data.get("signed_file", instance.signed_file)
         instance.signed_at = timezone.now()
         instance.save()
-        
+
         for prefix in instance.prefixes.all():
             prefix.is_active = True
             if prefix.matched_parent:
                 prefix.matched_parent.is_active = False
                 prefix.matched_parent.save()
             prefix.save()
-            
+
         return instance

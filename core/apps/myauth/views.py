@@ -1,6 +1,7 @@
 from rest_framework import generics, permissions
 
-from .serializers import *
+from .models import User
+from .serializers import UserProfile
 
 
 class UserProfile(generics.RetrieveAPIView):

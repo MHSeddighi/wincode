@@ -4,20 +4,28 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('management', '0001_initial'),
+        ("management", "0001_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='loaddatarecord',
-            name='log',
-            field=models.TextField(blank=True, null=True, verbose_name='گزارش'),
+            model_name="loaddatarecord",
+            name="log",
+            field=models.TextField(blank=True, null=True, verbose_name="گزارش"),
         ),
         migrations.AddField(
-            model_name='loaddatarecord',
-            name='status',
-            field=models.CharField(choices=[('pending', 'در انتظار'), ('success', 'موفق'), ('failure', 'ناموفق')], default='pending', max_length=10, verbose_name='وضعیت'),
+            model_name="loaddatarecord",
+            name="status",
+            field=models.CharField(
+                choices=[
+                    ("pending", "در انتظار"),
+                    ("success", "موفق"),
+                    ("failure", "ناموفق"),
+                ],
+                default="pending",
+                max_length=10,
+                verbose_name="وضعیت",
+            ),
         ),
     ]
