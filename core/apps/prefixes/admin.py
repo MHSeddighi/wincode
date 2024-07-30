@@ -6,6 +6,7 @@ from .models import Prefix
 
 class PrefixAdmin(ModelAdminJalaliMixin, admin.ModelAdmin):
     list_display = (
+        "code",
         "region",
         "state",
         "city",
@@ -19,6 +20,11 @@ class PrefixAdmin(ModelAdminJalaliMixin, admin.ModelAdmin):
         "matched_status",
         "description",
         "created_at",
+    )
+    search_fields = (
+        "code",
+        "region",
+        "operator"
     )
 
 
