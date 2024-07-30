@@ -268,7 +268,6 @@ class DocumentConfirmSerializer(serializers.Serializer):
     signed_file = serializers.FileField()
 
     def update(self, instance, validated_data):
-        print(validated_data)
         instance.status = validated_data.get("status", instance.status)
         instance.signed_file = validated_data.get("signed_file", instance.signed_file)
         instance.signed_at = timezone.now()
@@ -282,3 +281,9 @@ class DocumentConfirmSerializer(serializers.Serializer):
             prefix.save()
 
         return instance
+
+
+class DocumentExecSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Document
+        fields = ["execution"]

@@ -19,6 +19,11 @@ urlpatterns = [
         name="document-confirm",
     ),
     path(
+        "/<str:uuid>/exec",
+        views.ExecDocumentView.as_view(),
+        name="exec-confirm",
+    ),
+    path(
         "/<str:uuid>/remove", views.DocumentRemoveDoc.as_view(), name="document-remove"
     ),
     path("/<str:uuid>/run", views.DocumentRunDoc.as_view(), name="document-run"),

@@ -293,6 +293,21 @@ class ConfirmDocumentView(generics.UpdateAPIView):
                 "امکان تایید سند فقط در وضعیت انتظار وجود دارد."
             )
         serializer.save(instance=instance)
+        
+        
+class ExecDocumentView(generics.UpdateAPIView):
+    can = "change_document"
+    serializer_class = serializers.DocumentExecSerializer
+    queryset = Document.objects.all()
+    lookup_field = "uuid"
+
+    def perform_update(self, serializer):
+        instance = self.get_object()
+        if instance.status != Document.Status.CONFIRMED:
+            raise serializers.ValidationError(
+                "امکان اجرای سند فقط در وضعیت تایید شده وجود دارد."
+            )
+        serializer.save(instance=instance)
 
 
 class DeleteDocument(generics.DestroyAPIView):
