@@ -4,15 +4,19 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('documents', '0007_document_source'),
+        ("documents", "0007_document_source"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='document',
-            name='execution',
-            field=models.CharField(choices=[('not_executed', 'اجرا نشده'), ('executed', 'اجرا شده')], default='not_executed', max_length=15, verbose_name='وضعیت اجرا'),
+            model_name="document",
+            name="execution",
+            field=models.CharField(
+                choices=[("not_executed", "اجرا نشده"), ("executed", "اجرا شده")],
+                default="not_executed",
+                max_length=15,
+                verbose_name="وضعیت اجرا",
+            ),
         ),
     ]

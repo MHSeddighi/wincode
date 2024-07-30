@@ -21,21 +21,37 @@ class LoadDataAdmin(ModelAdminJalaliMixin, admin.ModelAdmin):
 
 
 class LogEntryAdmin(ModelAdminJalaliMixin, admin.ModelAdmin):
-    list_display = ("action_time", "user", "content_type", "object_id", "object_repr", "action_flag", "change_message")
+    list_display = (
+        "action_time",
+        "user",
+        "content_type",
+        "object_id",
+        "object_repr",
+        "action_flag",
+        "change_message",
+    )
     list_filter = ("action_time", "user", "content_type", "action_flag")
     search_fields = ("object_repr", "change_message")
     date_hierarchy = "action_time"
-    readonly_fields = ("action_time", "user", "content_type", "object_id", "object_repr", "action_flag", "change_message")
-    
+    readonly_fields = (
+        "action_time",
+        "user",
+        "content_type",
+        "object_id",
+        "object_repr",
+        "action_flag",
+        "change_message",
+    )
+
     def has_add_permission(self, request, obj=None):
         return False
-    
+
     def has_delete_permission(self, request, obj=None):
         return False
 
     def has_change_permission(self, request, obj=None):
         return False
-    
+
 
 admin.site.register(LoadDataRecord, LoadDataAdmin)
 admin.site.register(LogEntry, LogEntryAdmin)

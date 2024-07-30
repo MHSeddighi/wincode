@@ -16,7 +16,7 @@ class DocumentSerializer(serializers.Serializer):
     signed_at = JalaliDateTimeField()
     created_at = JalaliDateTimeField()
     creator = UserSerializer()
-    
+
     class Meta:
         ref_name = "DocumentPrefixSerializer"
 

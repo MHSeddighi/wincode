@@ -25,7 +25,7 @@ class Document(models.Model):
         PENDING = "pending", "در انتظار"
         CONFIRMED = "confirmed", "تایید شده"
         REJECTED = "rejected", "رد شده"
-        
+
     class Execution(models.TextChoices):
         NOT_EXECUTED = "not_executed", "اجرا نشده"
         EXECUTED = "executed", "اجرا شده"
@@ -61,7 +61,7 @@ class Document(models.Model):
         max_length=15,
         choices=Execution.choices,
         default=Execution.NOT_EXECUTED,
-        verbose_name="وضعیت اجرا"
+        verbose_name="وضعیت اجرا",
     )
     data_file = models.FileField(
         upload_to="documents/data", null=True, blank=True, verbose_name="فایل داده"

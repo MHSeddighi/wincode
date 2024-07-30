@@ -21,11 +21,7 @@ class PrefixAdmin(ModelAdminJalaliMixin, admin.ModelAdmin):
         "description",
         "created_at",
     )
-    search_fields = (
-        "code",
-        "region",
-        "operator"
-    )
+    search_fields = ("code", "region", "operator")
 
 
 admin.site.register(Prefix, PrefixAdmin)

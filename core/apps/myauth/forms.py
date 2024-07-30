@@ -1,6 +1,6 @@
 from django import forms
-from django.contrib.auth.models import User
 from django.contrib.auth.forms import UsernameField
+from django.contrib.auth.models import User
 
 from .widgets import ReadOnlyPasswordHashWidget
 
@@ -12,7 +12,7 @@ class ReadOnlyPasswordHashField(forms.Field):
         kwargs.setdefault("required", False)
         kwargs.setdefault("disabled", True)
         super().__init__(*args, **kwargs)
-        
+
 
 class UserChangeForm(forms.ModelForm):
     password = ReadOnlyPasswordHashField(

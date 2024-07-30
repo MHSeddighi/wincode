@@ -1,10 +1,9 @@
-from rest_framework import generics, permissions
+from rest_framework import generics, permissions, status
 from rest_framework.response import Response
-from rest_framework import status
 from rest_framework.serializers import ValidationError
 
-from .models import User
 from . import serializers
+from .models import User
 
 
 class UserProfile(generics.RetrieveAPIView):
@@ -35,10 +34,10 @@ class ChangePassword(generics.UpdateAPIView):
             self.object.set_password(serializer.data.get("new_password"))
             self.object.save()
             response = {
-                'status': 'success',
-                'code': status.HTTP_200_OK,
-                'message': 'گذرواژه با موفقیت تغییر یافت',
-                'data': []
+                "status": "success",
+                "code": status.HTTP_200_OK,
+                "message": "گذرواژه با موفقیت تغییر یافت",
+                "data": [],
             }
 
             return Response(response)

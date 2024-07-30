@@ -293,8 +293,8 @@ class ConfirmDocumentView(generics.UpdateAPIView):
                 "امکان تایید سند فقط در وضعیت انتظار وجود دارد."
             )
         serializer.save(instance=instance)
-        
-        
+
+
 class ExecDocumentView(generics.UpdateAPIView):
     can = "change_document"
     serializer_class = serializers.DocumentExecSerializer
