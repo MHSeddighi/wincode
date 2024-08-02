@@ -8,7 +8,7 @@ class UserSerializer(serializers.Serializer):
     last_name = serializers.CharField()
     avatar = serializers.ImageField()
     phone = serializers.CharField()
-    
+
     class Meta:
         ref_name = "PrefixUserSerializer"
 
