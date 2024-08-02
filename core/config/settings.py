@@ -168,3 +168,5 @@ JALALI_DATE_DEFAULTS = {
 }
 
 EXTRA_SETTINGS_VERBOSE_NAME = "تنظیمات اضافی"
+
+SILENCED_SYSTEM_CHECKS = ['urls.W002', 'security.W019']
