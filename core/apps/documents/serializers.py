@@ -268,7 +268,7 @@ class DocumentUpdateSerializer(serializers.Serializer):
 
 class DocumentConfirmSerializer(serializers.Serializer):
     status = serializers.CharField()
-    signed_file = serializers.FileField()
+    signed_file = serializers.FileField(required=False, allow_null=True)
 
     def update(self, instance, validated_data):
         instance.status = validated_data.get("status", instance.status)
