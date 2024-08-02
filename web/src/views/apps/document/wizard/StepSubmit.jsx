@@ -124,8 +124,18 @@ const StepSubmit = ({ state, setState }) => {
     setState({ ...state, result: newResult })
   }
 
+  const sortedData = () => {
+    return data.sort((a, b) => {
+      if (a.region == b.region) {
+        return a.code - b.code;
+      } else {
+        return a.region - b.region;
+      }
+    })
+  }
+
   const table = useReactTable({
-    data: state.result ?? [],
+    data: sortedData(state.result ?? []),
     columns,
     getCoreRowModel: getCoreRowModel()
   })
@@ -270,7 +280,7 @@ const StepSubmit = ({ state, setState }) => {
       {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'no_action').length && (
         <>
           <Divider className='my-4'>بدون اقدام</Divider>
-          <div className='overflow-x-auto'>
+          <div className='overflow-x-auto bg-red-100'>
             <table className={tableStyles.table}>
               <thead>
                 {table.getHeaderGroups().map(headerGroup => (

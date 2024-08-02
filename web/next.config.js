@@ -7,14 +7,24 @@ const nextConfig = {
   // TODO: below line is added to resolve twice event dispatch in the calendar reducer
   reactStrictMode: false,
 
+  async redirects() {
+    return [
+      {
+        source: '/',
+        destination: '/home',
+        permanent: true
+      }
+    ]
+  },
+
   rewrites() {
     return [
       {
-        source: "/api/:path*",
-        destination: "http://localhost:8000/api/:path*",
-      },
-    ];
-  },
+        source: '/api/:path*',
+        destination: 'http://185.252.86.184:8088/api/:path*'
+      }
+    ]
+  }
 }
 
 module.exports = nextConfig

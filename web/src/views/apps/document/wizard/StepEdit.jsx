@@ -1,5 +1,5 @@
 // React Imports
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 // Next Imports
 
@@ -14,6 +14,8 @@ import IconButton from '@mui/material/IconButton'
 
 import { digitsEnToFa } from '@persian-tools/persian-tools'
 
+import { useTheme } from '@mui/material'
+
 import EditPrefixDialog from '../../prefix/edit/EditPrefixDialog'
 
 import tableStyles from '@core/styles/table.module.css'
@@ -23,7 +25,11 @@ const columnHelper = createColumnHelper()
 const StepEdit = ({ state, setState }) => {
   const [currentRow, setCurrentRow] = useState(null)
   const [open, setOpen] = useState(false)
+  const theme = useTheme()
   const [data, setData] = useState(state?.raw?.map(r => ({ ...r, id: `${r.region}${r.code}` })) ?? [])
+
+  const [isFullScreen, setFullScreen] = useState(false)
+
 
   const handleEditRow = row => {
     setCurrentRow(row)
@@ -99,7 +105,7 @@ const StepEdit = ({ state, setState }) => {
 
   const handleAddRow = () => {
     // console.log('add', data);
-    setData([...data, { id: data.length + 1 }])
+    setData([...data, { id: data.length + 1, range_min: 0, range_max: 0 }])
   }
 
   const handleDeleteRow = row => {
@@ -119,15 +125,49 @@ const StepEdit = ({ state, setState }) => {
     }
   }
 
+  const sortedData = () => {
+    return data.sort((a, b) => {
+      if (a.region == b.region) {
+        return a.code - b.code;
+      } else {
+        return a.region - b.region;
+      }
+    })
+  }
+
   const table = useReactTable({
-    data,
+    data: sortedData(),
     columns,
     getCoreRowModel: getCoreRowModel()
   })
 
+  const handleFullScreenMode = () => {
+    setFullScreen(f => !f)
+  }
+
+  const style = useMemo(() => {
+    if (isFullScreen) {
+      return { header: { position: 'sticky', top: 0, zIndex: 10 }, table: { zIndex: 10, position: 'fixed', top: 0, bottom: 0, right: 0, left: 0, backgroundColor: theme.palette.background.default } }
+    } else {
+      return {
+        table: { overflowY: 'auto', maxHeight: '600px' }, header: {
+          position: 'sticky', top: 0, zIndex: 10
+        }
+      }
+
+    }
+  }, [isFullScreen])
+
   return (
-    <Grid>
+    <Grid >
       <div className='flex items-center justify-end gap-4 pb-4'>
+        <Button
+          variant='outlined'
+          className='is-full sm:is-auto'
+          onClick={handleFullScreenMode}
+        >
+          حالت تمام صفحه
+        </Button>
         <Button
           variant='contained'
           startIcon={<i className='tabler-plus' />}
@@ -136,11 +176,15 @@ const StepEdit = ({ state, setState }) => {
         >
           افزودن سطر
         </Button>
+
       </div>
-      <div className='overflow-x-auto'>
-        <table className={tableStyles.table}>
-          <thead>
-            {table.getHeaderGroups().map(headerGroup => (
+      {isFullScreen && <Button className="fixed top-2 left-4 z-30 " variant='contained' onClick={() => setFullScreen(false)}>
+        خروج از حالت تمام صفحه
+      </Button>}
+      <div className='overflow-x-auto' style={style.table}>
+        <table className={tableStyles.table} >
+          <thead className="transition-all backdrop-blur-xl" style={style.header}>
+            {table?.getHeaderGroups()?.map(headerGroup => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map(header => (
                   <th key={header.id}>

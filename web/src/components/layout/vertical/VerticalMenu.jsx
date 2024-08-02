@@ -7,6 +7,8 @@ import { useTheme } from '@mui/material/styles'
 import PerfectScrollbar from 'react-perfect-scrollbar'
 
 // Component Imports
+import { Typography } from '@mui/material'
+
 import { Menu, MenuItem, SubMenu } from '@menu/vertical-menu'
 
 // Hook Imports
@@ -31,8 +33,8 @@ const VerticalMenu = ({ scrollMenu }) => {
   // Hooks
   const theme = useTheme()
   const verticalNavOptions = useVerticalNav()
+  const { isCollapsed, isHovered, isBreakpointReached } = verticalNavOptions
   const { settings } = useSettings()
-  const { isBreakpointReached } = useVerticalNav()
   const { can } = useProfile()
 
   // Vars
@@ -45,13 +47,13 @@ const VerticalMenu = ({ scrollMenu }) => {
     <ScrollWrapper
       {...(isBreakpointReached
         ? {
-            className: 'bs-full overflow-y-auto overflow-x-hidden',
-            onScroll: container => scrollMenu(container, false)
-          }
+          className: 'bs-full overflow-y-auto overflow-x-hidden',
+          onScroll: container => scrollMenu(container, false)
+        }
         : {
-            options: { wheelPropagation: false, suppressScrollX: true },
-            onScrollY: container => scrollMenu(container, true)
-          })}
+          options: { wheelPropagation: false, suppressScrollX: true },
+          onScrollY: container => scrollMenu(container, true)
+        })}
     >
       {/* Incase you also want to scroll NavHeader to scroll with Vertical Menu, remove NavHeader from above and paste it below this comment */}
       {/* Vertical Menu */}
@@ -81,6 +83,9 @@ const VerticalMenu = ({ scrollMenu }) => {
             </MenuItem>
           </SubMenu>
         )}
+        {!(isCollapsed && !isHovered) && <div className="rounded-lg p-3 mx-3 absolute bottom-3 overflow-hidden transition-opacity" style={{ background: theme.palette.primary.lighterOpacity }}>
+          <Typography className='' fontSize={11} maxHeight={30}> تمامی حقوق متعلق به شرکت پیشتازان فناوری هوشمند سیمرغ می باشد. </Typography>
+        </div>}
       </Menu>
       {/* <Menu
           popoutMenuOffset={{ mainAxis: 23 }}

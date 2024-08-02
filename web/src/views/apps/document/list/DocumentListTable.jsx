@@ -68,6 +68,8 @@ const DocumentListTable = () => {
   })
 
   const query = useQuery({
+    // enabled: false,
+
     queryKey: ['documents', pagination, filters],
     queryFn: async () => {
       const res = await client.get('/documents', {
@@ -99,7 +101,11 @@ const DocumentListTable = () => {
       setDocumentId(res.data.uuid)
       setDialogOpen(true)
     } catch (e) {
-      toast.error(e.response.data.join('\n'))
+      if (Array.isArray(e.response.data)) {
+        toast.error(e.response.data.join('\n'));
+      } else {
+        toast.error('مشکلی پیش امده است.')
+      }
     }
   }
 

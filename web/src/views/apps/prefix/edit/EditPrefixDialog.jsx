@@ -44,7 +44,7 @@ function isEmpty(obj) {
 const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   // States
   const [data, setData] = useState()
-  const [params, setParams] = useState()
+  const [params, setParams] = useState({})
   const [alertOpen, setAlertOpen] = useState(false)
   const [checked, setChecked] = useState(false)
   const [errors, setErrors] = useState({})
@@ -83,6 +83,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   }, [data])
 
   const query = useQuery({
+    enabled: false,
     queryKey: ['editCurrentPrefix', params],
     queryFn: async () => {
       const res = await client.get('/prefixes', {
@@ -95,19 +96,9 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
 
       return res.data
     },
-    placeholderData: keepPreviousData
+
+    // placeholderData: keepPreviousData
   })
-
-  useEffect(() => {
-    const results = query.data?.results ?? []
-
-    setChecked(true)
-
-    if (results.length > 0 && data?.code && data?.region) {
-      setAlertOpen(true)
-      setData(results[0])
-    }
-  }, [query.data?.results])
 
   useEffect(() => {
     let newData = data
@@ -135,18 +126,39 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     setData(initial)
   }, [initial])
 
-  const handleLoad = () => {
+  const getParams = () => {
+    var paramData = {}
+
     if (data?.code) {
-      setParams({ code: data.code, region: data.region })
+      paramData = { ...paramData, code: data?.code }
     }
+
+    if (data?.region) {
+      paramData = { ...paramData, region: data?.region }
+    }
+
+    setParams(paramData)
+
+    return paramData
   }
 
   const handleClose = () => {
     setOpen(false)
   }
 
-  const close = () => {
-    let newData = { ...data }
+  const getNewData = (prevData = data) => {
+    let newData = { ...prevData }
+    let matched_status = newData.matched_status || 'edit_prefix'
+
+    if (newData?.prefixFound) {
+      if (newData.operator != initial.operator) {
+        if (newData.range_min != initial.range_min || newData.range_max != initial.range_max) {
+          matched_status = 'new_prefix'
+        } else {
+          matched_status = 'operator_change'
+        }
+      }
+    }
 
     if (query.data?.results.length > 0) {
       const parent = query.data.results[0]
@@ -159,29 +171,78 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           range_min: parent.range_min,
           range_max: parent.range_max
         },
-        matched_status: newData.matched_status || 'edit_prefix'
+        matched_status: matched_status
       }
     } else {
       newData = {
         ...newData,
-        matched_status: newData.matched_status || 'edit_prefix'
+        matched_status: matched_status
       }
     }
 
-    onSubmit(newData)
-    setOpen(false)
+    return newData
   }
 
-  const handleSubmit = async () => {
-    if (checked) {
-      close()
-    } else {
-      handleLoad()
-      await query.refetch()
+  const handleSubmit = async (e, { callFrom = 'submit' }) => {
+    e.preventDefault();
+    e.stopPropagation();
 
-      if (query.data?.results.length === 0) {
-        close()
+    switch (callFrom) {
+      case 'submit':
+        onSubmitForm();
+        break;
+      case 'search':
+        onSearchClicked();
+        break;
+    }
+  }
+
+  const onSubmitForm = async () => {
+    if (checked) {
+      onSubmit(getNewData())
+      setOpen(false)
+    } else {
+      const res = await client.get('/prefixes', {
+        params: {
+          page: 1,
+          size: 1,
+          ...getParams()
+        }
+      });
+
+      const results = res.data?.results ?? []
+
+      if (results.length > 0) {
+        setData({ ...results[0], prefixFound: true })
+        setChecked(true)
+        setAlertOpen(true)
+        onSubmit(getNewData(results[0]))
+      } else {
+        onSubmit(getNewData())
+        setData((d) => ({ ...d, prefixFound: false }))
+        setOpen(false)
       }
+    }
+  }
+
+  const onSearchClicked = async () => {
+    const res = await client.get('/prefixes', {
+      params: {
+        page: 1,
+        size: 1,
+        ...getParams()
+      }
+    });
+
+    const results = res.data?.results ?? []
+
+    if (results.length > 0) {
+      setData({ ...results[0], prefixFound: true })
+      setChecked(true)
+      setAlertOpen(true)
+    } else {
+      setData((d) => ({ ...d, prefixFound: false }))
+      toast.error('پیش شماره ای بااین کد وجود ندارد')
     }
   }
 
@@ -202,7 +263,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           برای ذخیره روی دکمه تایید کلیک کنید
         </Typography>
       </DialogTitle>
-      <form onSubmit={e => e.preventDefault()}>
+      <form onSubmit={e => { e.preventDefault(); e.stopPropagation(); }}>
         <DialogContent className='overflow-visible pbs-0 sm:pli-16'>
           <Grid container spacing={5}>
             <Grid item xs={12}>
@@ -220,6 +281,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 label='کد استان'
                 placeholder='کد استان بدون ۰ ابتدا'
                 type='number'
+                disabled={data?.prefixFound || false}
                 value={data?.region}
                 onChange={e => {
                   setData({ ...data, region: e.target.value })
@@ -233,6 +295,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 label='کد'
                 placeholder='پیش شماره'
                 type='number'
+                disabled={data?.prefixFound || false}
                 value={data?.code}
                 onChange={e => {
                   setData({ ...data, code: e.target.value })
@@ -245,9 +308,9 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
               <Button
                 variant='tonal'
                 color='primary'
-                type='reset'
-                disabled={checked || !data?.code}
-                onClick={handleLoad}
+                type='button'
+                disabled={checked || !data?.code || data?.prefixFound}
+                onClick={(e) => handleSubmit(e, { callFrom: 'search' })}
               >
                 جستجو
               </Button>
@@ -258,7 +321,8 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 select
                 fullWidth
                 label='استان'
-                value={data?.state}
+                disabled={data?.prefixFound || false}
+                value={data?.state || ''}
                 onChange={e => setData({ ...data, state: e.target.value })}
               >
                 {cities
@@ -276,14 +340,19 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                   select
                   fullWidth
                   label='شهرستان'
-                  value={data?.city}
+                  disabled={data?.prefixFound || false}
+                  value={data?.city || ''}
                   onChange={e => setData({ ...data, city: e.target.value })}
                 >
+                  {(data?.city && data?.city != '') && <MenuItem key={0} value={data?.city}>
+                    {data?.city}
+                  </MenuItem>}
                   {getCities(data?.state).map((city, index) => (
-                    <MenuItem key={index} value={city}>
+                    data?.city != city && <MenuItem key={index + 1} value={city}>
                       {city}
                     </MenuItem>
                   ))}
+
                 </CustomTextField>
               </Grid>
             )}
@@ -315,6 +384,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
               <CustomTextField
                 fullWidth
                 label='SC/PC'
+                disabled={data?.prefixFound || false}
                 value={data?.scpc}
                 onChange={e => setData({ ...data, scpc: e.target.value })}
               />
@@ -323,6 +393,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
               <CustomTextField
                 fullWidth
                 label='نام مرکز'
+                disabled={data?.prefixFound || false}
                 value={data?.center_name}
                 onChange={e => setData({ ...data, center_name: e.target.value })}
               />
@@ -332,10 +403,11 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 select
                 fullWidth
                 label='نوع مرکز'
-                value={data?.center_type}
+                disabled={data?.prefixFound || false}
+                value={data?.center_type || ''}
                 onChange={e => setData({ ...data, center_type: e.target.value })}
               >
-                {['LX', 'MOBILE', 'IN', 'CALL CENTER', 'FCP', 'SERVCO', 'MVNO'].map((type, index) => (
+                {["LX", "MOBILE", "IN", "CALL CENTER", "FCP", "SERVCO", "MVNO"].map((type, index) => (
                   <MenuItem key={index} value={type}>
                     {type}
                   </MenuItem>
@@ -345,11 +417,11 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           </Grid>
         </DialogContent>
         {query.isFetching && <LinearProgress />}
-        <DialogActions className='justify-center pbs-0 sm:pbe-16 sm:pli-16'>
+        <DialogActions className='justify-end pbs-0 sm:pbe-16 sm:pli-16'>
           <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
             انصراف
           </Button>
-          <Button variant='tonal' color='success' disabled={!isEmpty(errors)} onClick={handleSubmit} type='submit'>
+          <Button variant='tonal' color='success' type='submit' disabled={!isEmpty(errors)} onClick={(e) => handleSubmit(e, { callFrom: 'submit' })}>
             تایید
           </Button>
         </DialogActions>
@@ -382,7 +454,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           <Button onClick={() => setAlertOpen(false)}>متوجه شدم</Button>
         </DialogActions>
       </Dialog>
-    </Dialog>
+    </Dialog >
   )
 }
 

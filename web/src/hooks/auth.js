@@ -6,6 +6,7 @@ import client from '@/libs/api'
 
 export function useProfile() {
   const profileQuery = useQuery({
+    // enabled: false,
     queryKey: ['profile'],
     queryFn: async () => {
       const res = await client.get('/auth/profile')

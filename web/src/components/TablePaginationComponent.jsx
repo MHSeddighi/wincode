@@ -12,11 +12,10 @@ const TablePaginationComponent = ({ table, query }) => {
         </Skeleton>
       ) : (
         <Typography color='text.disabled'>
-          {`نمایش ${
-            table.getRowCount() === 0
-              ? 0
-              : table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1
-          }
+          {`نمایش ${table.getRowCount() === 0
+            ? 0
+            : table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1
+            }
         تا ${Math.min((table.getState().pagination.pageIndex + 1) * table.getState().pagination.pageSize, table.getRowCount())} از ${table.getRowCount()} سطر`}
         </Typography>
       )}
