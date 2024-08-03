@@ -10,12 +10,10 @@ import Button from '@mui/material/Button'
 import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
 import DialogActions from '@mui/material/DialogActions'
-import Chip from '@mui/material/Chip'
 import MenuItem from '@mui/material/MenuItem'
 import Typography from '@mui/material/Typography'
 import LinearProgress from '@mui/material/LinearProgress'
-import Switch from '@mui/material/Switch'
-import { DialogContentText, FormControlLabel } from '@mui/material'
+import { CircularProgress, DialogContentText, useTheme } from '@mui/material'
 
 // Component Imports
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
@@ -48,6 +46,8 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   const [alertOpen, setAlertOpen] = useState(false)
   const [checked, setChecked] = useState(false)
   const [errors, setErrors] = useState({})
+  const [submitLoading, setSubmitLoading] = useState(false)
+  const theme = useTheme()
 
   useEffect(() => {
     const newErrors = {}
@@ -202,6 +202,8 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
       onSubmit(getNewData())
       setOpen(false)
     } else {
+      setSubmitLoading(true)
+
       const res = await client.get('/prefixes', {
         params: {
           page: 1,
@@ -210,6 +212,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
         }
       });
 
+      setSubmitLoading(false)
       const results = res.data?.results ?? []
 
       if (results.length > 0) {
@@ -220,6 +223,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
       } else {
         onSubmit(getNewData())
         setData((d) => ({ ...d, prefixFound: false }))
+
         setOpen(false)
       }
     }
@@ -421,7 +425,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
             انصراف
           </Button>
-          <Button variant='tonal' color='success' type='submit' disabled={!isEmpty(errors)} onClick={(e) => handleSubmit(e, { callFrom: 'submit' })}>
+          <Button variant='tonal' color='success' type='submit' disabled={!isEmpty(errors) || submitLoading} onClick={(e) => handleSubmit(e, { callFrom: 'submit' })}>
             تایید
           </Button>
         </DialogActions>
