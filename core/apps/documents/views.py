@@ -63,6 +63,7 @@ class ParseDocument(views.APIView):
         document = Document(
             creator=request.user,
             status=Document.Status.INITIATED,
+            source=Document.Source.IMPORT,
             data_file=request.FILES["file"],
         )
 
@@ -123,6 +124,7 @@ class ImportISMN(views.APIView):
                 document = Document.objects.create(
                     creator=request.user,
                     status=Document.Status.CONFIRMED,
+                    source=Document.Source.INITIAL,
                     number=doc_number,
                     signed_at=self.parse_date(date_str),
                 )
@@ -210,7 +212,7 @@ class CreateDocument(generics.CreateAPIView):
                 "ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است."
             )
 
-        serializer.save(creator=self.request.user, status=Document.Status.INITIATED)
+        serializer.save(creator=self.request.user, status=Document.Status.INITIATED, source=Document.Source.MANUAL)
 
 
 class UpdateDocument(generics.UpdateAPIView):

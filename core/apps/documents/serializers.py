@@ -59,6 +59,7 @@ class DocumentDetailSerializer(serializers.Serializer):
     data_file = serializers.FileField()
     signed_file = serializers.FileField()
     can_delete = serializers.SerializerMethodField()
+    source = serializers.CharField()
 
     def get_can_delete(self, obj):
         return Document.objects.max_number() == obj.number
