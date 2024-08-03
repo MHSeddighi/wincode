@@ -252,7 +252,6 @@ class DocumentUpdateSerializer(serializers.Serializer):
         instance.save()
 
         for prefix_data in validated_data.get("prefixes", []):
-            print(prefix_data)
             parent_id = (prefix_data.get("matched_parent", None) or {"id": None}).get(
                 "id"
             )
