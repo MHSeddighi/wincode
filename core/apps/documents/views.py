@@ -212,7 +212,11 @@ class CreateDocument(generics.CreateAPIView):
                 "ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است."
             )
 
-        serializer.save(creator=self.request.user, status=Document.Status.INITIATED, source=Document.Source.MANUAL)
+        serializer.save(
+            creator=self.request.user,
+            status=Document.Status.INITIATED,
+            source=Document.Source.MANUAL,
+        )
 
 
 class UpdateDocument(generics.UpdateAPIView):

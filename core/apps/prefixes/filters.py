@@ -1,20 +1,23 @@
 import django_filters
 from django.db.models.functions import Concat
 
-
 from .models import Prefix
 
 
 class PrefixFilter(django_filters.FilterSet):
     full_code__contains = django_filters.CharFilter(method="filter_full_code_contains")
     full_code__in = django_filters.CharFilter(method="filter_full_code_in")
-    
+
     def filter_full_code_contains(self, queryset, name, value):
-        return queryset.annotate(full_code=Concat("region", "code")).filter(full_code__icontains=value)
-    
+        return queryset.annotate(full_code=Concat("region", "code")).filter(
+            full_code__icontains=value
+        )
+
     def filter_full_code_in(self, queryset, name, value):
-        return queryset.annotate(full_code=Concat("region", "code")).filter(full_code__in=value.split(','))
-    
+        return queryset.annotate(full_code=Concat("region", "code")).filter(
+            full_code__in=value.split(",")
+        )
+
     class Meta:
         model = Prefix
         fields = {
