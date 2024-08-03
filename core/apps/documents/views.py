@@ -241,8 +241,9 @@ class ComparePrefixes(views.APIView):
         return name1 == name2
 
     def compare_prefix(self, prefix):
-        try:
-            parent = Prefix.objects.all_active().get(code=prefix["code"], region=prefix["region"])
+        parent = Prefix.objects.all_active().filter(code=prefix["code"], region=prefix["region"])
+        if parent.exists():
+            parent = parent.first()
             parent_serializer = serializers.PrefixParentSerializer()
 
             for match in MatchCase.objects.all():
@@ -266,7 +267,7 @@ class ComparePrefixes(views.APIView):
                 "matched_status": MatchStatus.NO_ACTION,
                 "matched_parent": parent_serializer.to_representation(instance=parent),
             }
-        except Prefix.DoesNotExist:
+        else:
             return {
                 "matched_status": MatchStatus.NEW_PREFIX,
                 "matched_parent": None,
