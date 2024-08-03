@@ -62,7 +62,7 @@ const PreviewActions = ({ number }) => {
             </Button>
           )}
           <div className='flex items-center gap-4'>
-            {can('change', 'document')&& (data?.source !== 'initial') && (
+            {can('change', 'document') && (data?.source !== 'initial') && (
               <Button
                 fullWidth
                 target='_blank'
@@ -75,7 +75,7 @@ const PreviewActions = ({ number }) => {
                 فایل اجرا-افزودن
               </Button>
             )}
-            {can('change', 'document')&& (data?.source !== 'initial') && (
+            {can('change', 'document') && (data?.source !== 'initial') && (
               <Button
                 fullWidth
                 component={Link}

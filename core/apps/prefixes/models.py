@@ -63,6 +63,10 @@ class PrefixManager(models.Manager):
         return self.filter(
             is_active=True, document__status__in=["pending", "confirmed"]
         )
+    
+    # def get_queryset(self):
+        # qs = super(PrefixManager, self).get_queryset().annotate(full_code=Concat("region", "code"))
+        # return qs
 
 
 class Prefix(models.Model):

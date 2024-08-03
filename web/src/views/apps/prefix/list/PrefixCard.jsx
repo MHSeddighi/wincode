@@ -144,6 +144,17 @@ const DocumentCard = ({ filters, onFiltersChange }) => {
               />
             </Grid>
 
+            <Grid item xs={12} sm={12}>
+              <Autocomplete
+                multiple
+                limitTags={4}
+                options={[]}
+                freeSolo
+                onChange={(e, value) => onFiltersChange({ ...filters, full_code: value })}
+                renderInput={params => <CustomTextField {...params} label='کد + پیش شماره' placeholder='کد + پیش شماره' />}
+              />
+            </Grid>
+
             {/* <Grid item xs={12} sm={12}>
               <CustomTextField
                 value={filters.description || ''}

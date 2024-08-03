@@ -1,24 +1,36 @@
 import django_filters
+from django.db.models.functions import Concat
+
 
 from .models import Prefix
 
 
 class PrefixFilter(django_filters.FilterSet):
+    full_code__contains = django_filters.CharFilter(method="filter_full_code_contains")
+    full_code__in = django_filters.CharFilter(method="filter_full_code_in")
+    
+    def filter_full_code_contains(self, queryset, name, value):
+        return queryset.annotate(full_code=Concat("region", "code")).filter(full_code__icontains=value)
+    
+    def filter_full_code_in(self, queryset, name, value):
+        return queryset.annotate(full_code=Concat("region", "code")).filter(full_code__in=value.split(','))
+    
     class Meta:
         model = Prefix
         fields = {
-            "document__number": ["exact", "in"],
-            "document__status": ["exact", "in"],
-            "operator": ["exact", "in"],
+            "document__number": ["exact", "in", "contains"],
+            "document__status": ["exact", "in", "contains"],
+            "operator": ["exact", "in", "contains"],
             "range_min": ["exact"],
             "range_max": ["exact"],
             "is_active": ["exact"],
-            "region": ["exact", "in"],
-            "code": ["exact", "in"],
-            "state": ["exact", "in"],
-            "city": ["exact", "in"],
-            "scpc": ["exact", "in"],
-            "center_name": ["exact", "in"],
-            "center_type": ["exact", "in"],
-            "matched_status": ["exact", "in"],
+            "region": ["exact", "in", "contains"],
+            "code": ["exact", "in", "contains"],
+            # "full_code": ["exact", "in", "contains"],
+            "state": ["exact", "in", "contains"],
+            "city": ["exact", "in", "contains"],
+            "scpc": ["exact", "in", "contains"],
+            "center_name": ["exact", "in", "contains"],
+            "center_type": ["exact", "in", "contains"],
+            "matched_status": ["exact", "in", "contains"],
         }
