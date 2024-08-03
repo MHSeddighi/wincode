@@ -26,6 +26,7 @@ import Typography from '@mui/material/Typography'
 import FileUploaderSingle from '@/components/FileUploaderSingle'
 
 import client from '@/libs/api'
+import Logo from '@/components/layout/shared/Logo'
 
 const RestoreInput = () => {
   const [showAlert, setShowAlert] = useState(false)
@@ -58,7 +59,8 @@ const RestoreInput = () => {
   }
 
   return (
-    <Grid container spacing={6}>
+    <Grid container spacing={6} className='relative'>
+
       <Grid item xs={12}>
         <Card>
           <CardHeader
@@ -136,7 +138,7 @@ const RestoreInput = () => {
           )}
         </Dialog>
       </Grid>
-      <Grid item xs={12}></Grid>
+      {/* <Grid item xs={12}></Grid> */}
     </Grid>
   )
 }

@@ -6,6 +6,8 @@ import { useState } from 'react'
 import Grid from '@mui/material/Grid'
 
 // Component Imports
+import { Typography } from '@mui/material'
+
 import PrefixListTable from './PrefixListTable'
 import PrefixCard from './PrefixCard'
 

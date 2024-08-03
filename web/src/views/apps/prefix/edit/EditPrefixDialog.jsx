@@ -250,6 +250,8 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     }
   }
 
+  console.log(data)
+
   return (
     <Dialog
       open={open}

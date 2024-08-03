@@ -83,9 +83,6 @@ const VerticalMenu = ({ scrollMenu }) => {
             </MenuItem>
           </SubMenu>
         )}
-        {!(isCollapsed && !isHovered) && <div className="rounded-lg p-3 mx-3 absolute bottom-3 overflow-hidden transition-opacity" style={{ background: theme.palette.primary.lighterOpacity }}>
-          <Typography className='' fontSize={11} maxHeight={30}> تمامی حقوق متعلق به شرکت پیشتازان فناوری هوشمند سیمرغ می باشد. </Typography>
-        </div>}
       </Menu>
       {/* <Menu
           popoutMenuOffset={{ mainAxis: 23 }}

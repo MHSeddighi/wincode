@@ -17,6 +17,7 @@ import ScrollToTop from '@core/components/scroll-to-top'
 
 // Util Imports
 import { getMode, getSystemMode } from '@core/utils/serverHelpers'
+import Logo from '@/components/layout/shared/Logo'
 
 const Layout = async ({ children }) => {
   // Vars
@@ -33,6 +34,9 @@ const Layout = async ({ children }) => {
             navigation={<Navigation mode={mode} systemMode={systemMode} />}
             navbar={<Navbar />}
             footer={<VerticalFooter />}
+            background={<div className='absolute' style={{ top: '50%', left: '50%', translate: '-50% -50%', zIndex: '-1' }}>
+              <Logo size={400} style={{ opacity: 0.1 }} />
+            </div>}
           >
             {children}
           </VerticalLayout>

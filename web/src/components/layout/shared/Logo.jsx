@@ -35,7 +35,7 @@ const LogoText = styled.span`
     isCollapsed && !isHovered ? 'opacity: 0; margin-inline-start: 0;' : 'opacity: 1; margin-inline-start: 12px;'}
 `
 
-const Logo = ({ size }) => {
+const Logo = ({ size, style }) => {
   // Refs
   const logoTextRef = useRef(null)
 
@@ -67,7 +67,7 @@ const Logo = ({ size }) => {
   return (
     <Link href='/' className='flex items-center'>
       {/* <VuexyLogo className='text-2xl text-primary' /> */}
-      <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50' width={size || 36}>
+      <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50' width={size || 36} style={style}>
         <path
           opacity={1}
           fillRule='evenodd'
