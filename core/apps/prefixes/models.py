@@ -58,7 +58,14 @@ class MatchCase(models.Model):
         verbose_name_plural = "موارد مطابقت"
 
 
+class PrefixManager(models.Manager):
+    def all_active(self):
+        return self.filter(is_active=True, document__status__in=["pending", "confirmed"])
+
+
 class Prefix(models.Model):
+    objects = PrefixManager()
+    
     document = models.ForeignKey(
         "documents.Document",
         on_delete=models.CASCADE,

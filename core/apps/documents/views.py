@@ -242,7 +242,7 @@ class ComparePrefixes(views.APIView):
 
     def compare_prefix(self, prefix):
         try:
-            parent = Prefix.objects.get(code=prefix["code"], region=prefix["region"])
+            parent = Prefix.objects.all_active().get(code=prefix["code"], region=prefix["region"])
             parent_serializer = serializers.PrefixParentSerializer()
 
             for match in MatchCase.objects.all():
