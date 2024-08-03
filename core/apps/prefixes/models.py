@@ -60,12 +60,14 @@ class MatchCase(models.Model):
 
 class PrefixManager(models.Manager):
     def all_active(self):
-        return self.filter(is_active=True, document__status__in=["pending", "confirmed"])
+        return self.filter(
+            is_active=True, document__status__in=["pending", "confirmed"]
+        )
 
 
 class Prefix(models.Model):
     objects = PrefixManager()
-    
+
     document = models.ForeignKey(
         "documents.Document",
         on_delete=models.CASCADE,
