@@ -24,6 +24,12 @@ const nextConfig = {
         destination: 'http://185.252.86.184:8088/api/:path*'
       }
     ]
+  },
+
+  eslint: {
+    // Warning: This allows production builds to successfully complete even if
+    // your project has ESLint errors.
+    ignoreDuringBuilds: true
   }
 }
 

@@ -1,13 +1,12 @@
 from django.http import HttpResponseNotFound, JsonResponse
-from rest_framework import permissions
-
-from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
+from drf_yasg.views import get_schema_view
+from rest_framework import permissions
 
 schema_view = get_schema_view(
     openapi.Info(
         title="Wincode",
-        default_version='v1',
+        default_version="v1",
         description="Wincode API documentation",
     ),
     public=True,
@@ -16,10 +15,10 @@ schema_view = get_schema_view(
 
 
 def handle404(request, exception):
-    accept = request.META.get('HTTP_ACCEPT', '')
+    accept = request.META.get("HTTP_ACCEPT", "")
     content_type = request.content_type
-    if 'text/html' in accept:
+    if "text/html" in accept:
         return HttpResponseNotFound("<b>Page not found</b>")
-    if 'application/json' in content_type:
+    if "application/json" in content_type:
         return JsonResponse(data={"message": "Route not found"}, status=404)
     return HttpResponseNotFound("Not found")

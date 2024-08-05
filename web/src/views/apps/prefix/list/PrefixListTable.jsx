@@ -30,6 +30,7 @@ import PagedListTable from '@/components/PagedListTable'
 
 import CustomTextField from '@core/components/mui/TextField'
 
+import { transformObject } from '@/utils/request'
 // Util Imports
 
 // Style Imports
@@ -37,22 +38,6 @@ import client from '@/libs/api'
 
 // Column Definitions
 const columnHelper = createColumnHelper()
-
-function transformObject(input) {
-  const output = {}
-
-  for (const key in input) {
-    if (input.hasOwnProperty(key)) {
-      if (Array.isArray(input[key])) {
-        output[`${key}__in`] = input[key].join(',')
-      } else {
-        output[key] = input[key]
-      }
-    }
-  }
-
-  return output
-}
 
 function createParams(obj) {
   return Object.entries(obj)

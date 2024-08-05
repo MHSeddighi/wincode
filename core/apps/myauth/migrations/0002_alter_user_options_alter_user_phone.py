@@ -4,19 +4,20 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('myauth', '0001_initial'),
+        ("myauth", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='user',
-            options={'verbose_name': 'کاربر', 'verbose_name_plural': 'کاربران'},
+            name="user",
+            options={"verbose_name": "کاربر", "verbose_name_plural": "کاربران"},
         ),
         migrations.AlterField(
-            model_name='user',
-            name='phone',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='شماره تماس'),
+            model_name="user",
+            name="phone",
+            field=models.CharField(
+                blank=True, max_length=255, null=True, verbose_name="شماره تماس"
+            ),
         ),
     ]

@@ -4,14 +4,13 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('documents', '0005_alter_document_options'),
+        ("documents", "0005_alter_document_options"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='document',
-            options={'verbose_name': 'سند', 'verbose_name_plural': 'اسناد'},
+            name="document",
+            options={"verbose_name": "سند", "verbose_name_plural": "اسناد"},
         ),
     ]

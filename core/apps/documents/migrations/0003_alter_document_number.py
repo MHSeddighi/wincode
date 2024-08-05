@@ -4,15 +4,16 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('documents', '0002_initial'),
+        ("documents", "0002_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='document',
-            name='number',
-            field=models.PositiveBigIntegerField(blank=True, null=True, unique=True, verbose_name='number'),
+            model_name="document",
+            name="number",
+            field=models.PositiveBigIntegerField(
+                blank=True, null=True, unique=True, verbose_name="number"
+            ),
         ),
     ]

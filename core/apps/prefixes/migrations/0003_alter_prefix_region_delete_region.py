@@ -4,19 +4,20 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('prefixes', '0002_remove_region_name'),
+        ("prefixes", "0002_remove_region_name"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='prefix',
-            name='region',
-            field=models.CharField(blank=True, default='', max_length=15, verbose_name='region'),
+            model_name="prefix",
+            name="region",
+            field=models.CharField(
+                blank=True, default="", max_length=15, verbose_name="region"
+            ),
             preserve_default=False,
         ),
         migrations.DeleteModel(
-            name='Region',
+            name="Region",
         ),
     ]

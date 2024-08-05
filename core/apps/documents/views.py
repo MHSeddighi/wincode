@@ -1,114 +1,137 @@
-from rest_framework import generics, views, mixins
-from django.http import JsonResponse
-from django.db import transaction, models
-from django.http import JsonResponse, HttpResponse
-from django_filters.rest_framework import DjangoFilterBackend
-
-from utils.office import generate_document_file
-from utils.normalizers import persian_normalize
-
-from openpyxl import load_workbook
-from openpyxl.worksheet.worksheet import Worksheet
-import pandas as pd
-import jdatetime
 import io
 
-from .models import *
-from ..prefixes.models import Prefix, MatchCase, MatchStatus
-from .serializers import *
+import jdatetime
+import pandas as pd
+from django.db import models
+from django.http import HttpResponse, JsonResponse
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import generics, mixins, views
+from utils.normalizers import persian_normalize
+from utils.office import generate_document_file
+
+from ..prefixes.models import MatchCase, MatchStatus, Prefix
+from . import serializers
+from .models import Document
+
 
 class ParseDocument(views.APIView):
     def parse_excel_file(self, file):
         df = pd.read_excel(file, dtype=str)
-        
+
         prefixes = []
         failed_rows = []
         for row in df.itertuples():
             try:
-                prefixes.append({
-                    'state': row[2],
-                    'city': row[3],
-                    'operator': row[4],
-                    'code': str(row[5])[:min(4, len(str(row[5])))],
-                    'scpc': row[6],
-                    'center_name': row[7],
-                    'region': str(row[8]).lstrip('0'),
-                    'center_type': 'LX',
-                    'range_min': max(int(row[9].split('-')[0].strip()) - 4, 0),
-                    'range_max': max(int(row[9].split('-')[1].strip()) - 4, 0),
-                })
-            except:
-                failed_rows.append(f'{row[0] + 2}')
-        
+                prefixes.append(
+                    {
+                        "state": row[2],
+                        "city": row[3],
+                        "operator": row[4],
+                        "code": str(row[5])[: min(4, len(str(row[5])))],
+                        "scpc": row[6],
+                        "center_name": row[7],
+                        "region": str(row[8]).lstrip("0"),
+                        "center_type": "LX",
+                        "range_min": max(int(row[9].split("-")[0].strip()) - 4, 0),
+                        "range_max": max(int(row[9].split("-")[1].strip()) - 4, 0),
+                    }
+                )
+            except Exception:
+                failed_rows.append(f"{row[0] + 2}")
+
         return prefixes, failed_rows
-    
+
     def generate_report(self, failed_rows):
         if not failed_rows:
-            return '.تمام سطر ها با موفقیت خوانده شدند'
+            return ".تمام سطر ها با موفقیت خوانده شدند"
         else:
-            return 'خواندن سطر های زیر با مشکل مواجه شد:' + '\n' + '\n'.join(['- ' + r for r in failed_rows])
-    
+            return (
+                "خواندن سطر های زیر با مشکل مواجه شد:"
+                + "\n"
+                + "\n".join(["- " + r for r in failed_rows])
+            )
+
     def post(self, request):
-        existing_document = Document.objects.filter(status__in=[Document.Status.PENDING]).first()
+        existing_document = Document.objects.filter(
+            status__in=[Document.Status.PENDING]
+        ).first()
         if existing_document:
-            raise serializers.ValidationError('ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است.')
-        
+            raise serializers.ValidationError(
+                "ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است."
+            )
+
         document = Document(
             creator=request.user,
             status=Document.Status.INITIATED,
-            data_file=request.FILES['file']
+            source=Document.Source.IMPORT,
+            data_file=request.FILES["file"],
         )
-        
-        parse_result, failed_rows = self.parse_excel_file(document.data_file)
-        
-        document.save()
-        
-        doc = DocumentCreateSerializer()
 
-        return JsonResponse({'prefixes': parse_result, 'document': doc.to_representation(instance=document), 'report': self.generate_report(failed_rows)}, status=200)    
+        parse_result, failed_rows = self.parse_excel_file(document.data_file)
+
+        document.save()
+
+        doc = serializers.DocumentCreateSerializer()
+
+        return JsonResponse(
+            {
+                "prefixes": parse_result,
+                "document": doc.to_representation(instance=document),
+                "report": self.generate_report(failed_rows),
+            },
+            status=200,
+        )
 
 
 class ImportISMN(views.APIView):
-    can = 'change_setting'
+    can = "change_setting"
+
     def parse_date(self, date_str):
         try:
-            return jdatetime.datetime.strptime(date_str , "%Y/%m/%d").date().togregorian()
-        except:
+            return (
+                jdatetime.datetime.strptime(date_str, "%Y/%m/%d").date().togregorian()
+            )
+        except Exception:
             return jdatetime.datetime.now().date().togregorian()
-        
+
     def generate_report(self, failed_rows):
         if not failed_rows:
-            return '.تمام سطر ها با موفقیت بازیابی شدند'
+            return ".تمام سطر ها با موفقیت بازیابی شدند"
         else:
-            return 'بازیابی سطر های زیر با مشکل مواجه شد:' + '\n' + '\n'.join(['- ' + r for r in failed_rows])
-    
+            return (
+                "بازیابی سطر های زیر با مشکل مواجه شد:"
+                + "\n"
+                + "\n".join(["- " + r for r in failed_rows])
+            )
+
     # @transaction.atomic
     def post(self, request):
         Prefix.objects.all().delete()
         Document.objects.all().delete()
-        
-        df = pd.read_excel(request.FILES['file'])
-        
+
+        df = pd.read_excel(request.FILES["file"])
+
         df = df.astype(str)
-        df[df.columns[0]] = df[df.columns[0]].apply(lambda x: x.lstrip('0'))
-        df[df.columns[5]] = df[df.columns[5]].apply(lambda x: x.lstrip('0'))
-        df = df.replace(r'^\s*-\s*$', None, regex=True)
-        
+        df[df.columns[0]] = df[df.columns[0]].apply(lambda x: x.lstrip("0"))
+        df[df.columns[5]] = df[df.columns[5]].apply(lambda x: x.lstrip("0"))
+        df = df.replace(r"^\s*-\s*$", None, regex=True)
+
         failed_rows = []
         documents = dict()
-                
+
         for (date_str, doc_number), frame in df.groupby([df.columns[7], df.columns[8]]):
-            if not doc_number in documents:
+            if doc_number not in documents:
                 document = Document.objects.create(
                     creator=request.user,
                     status=Document.Status.CONFIRMED,
+                    source=Document.Source.INITIAL,
                     number=doc_number,
                     signed_at=self.parse_date(date_str),
                 )
                 documents[doc_number] = document
             else:
                 document = documents[doc_number]
-            
+
             for row in frame.itertuples():
                 try:
                     if not row[1] or not row[2]:
@@ -117,7 +140,7 @@ class ImportISMN(views.APIView):
                     else:
                         region = row[1]
                         code = row[2]
-                    
+
                     Prefix.objects.create(
                         document=document,
                         is_active=True,
@@ -129,22 +152,26 @@ class ImportISMN(views.APIView):
                         system_type=row[10],
                         center_type=row[11],
                         matched_status=MatchStatus.NEW_PREFIX,
-                        range_min=int((row[3] or '0-0').split('-')[0].strip()), 
-                        range_max=int((row[3] or '0-0').split('-')[1].strip()),
+                        range_min=int((row[3] or "0-0").split("-")[0].strip()),
+                        range_max=int((row[3] or "0-0").split("-")[1].strip()),
                     )
                 except Exception as e:
                     print(row, e)
-                    failed_rows.append(f'{row[0] + 2}')
-        
-        return JsonResponse({'report': self.generate_report(failed_rows)}, status=200)
+                    failed_rows.append(f"{row[0] + 2}")
+
+        return JsonResponse({"report": self.generate_report(failed_rows)}, status=200)
 
 
 class DocumentList(generics.GenericAPIView, mixins.ListModelMixin):
-    serializer_class = DocumentListSerializer
-    queryset = Document.objects.all_active().select_related('creator').order_by(models.F('number').desc(nulls_last=False))
+    serializer_class = serializers.DocumentListSerializer
+    queryset = (
+        Document.objects.all_active()
+        .select_related("creator")
+        .order_by(models.F("number").desc(nulls_last=False))
+    )
     filter_backends = [DjangoFilterBackend]
     filterset_fields = {
-        'number': ['exact', 'in', 'startswith'],
+        "number": ["exact", "in", "startswith"],
     }
 
     def get(self, request, *args, **kwargs):
@@ -152,110 +179,157 @@ class DocumentList(generics.GenericAPIView, mixins.ListModelMixin):
 
 
 class DocumentDetail(generics.RetrieveAPIView):
-    serializer_class = DocumentDetailSerializer
+    serializer_class = serializers.DocumentDetailSerializer
     queryset = Document.objects.all_active()
-    lookup_field = 'number'
+    lookup_field = "number"
 
 
 class LastDocument(generics.RetrieveAPIView):
-    serializer_class = LastDocumentSerializer
-    
+    serializer_class = serializers.LastDocumentSerializer
+
     def get(self, request):
-        instance = Document.objects.all_active().select_related('creator').order_by(models.F('number').desc(nulls_last=True)).first()
+        instance = (
+            Document.objects.all_active()
+            .select_related("creator")
+            .order_by(models.F("number").desc(nulls_last=True))
+            .first()
+        )
         serializer = self.get_serializer(instance)
         return JsonResponse(serializer.data)
 
 
 class CreateDocument(generics.CreateAPIView):
-    can = 'add_document'
-    serializer_class = DocumentCreateSerializer
+    can = "add_document"
+    serializer_class = serializers.DocumentCreateSerializer
     queryset = Document.objects.all()
-    
-    def perform_create(self, serializer):
-        existing_document = Document.objects.filter(status__in=[Document.Status.PENDING]).first()
-        if existing_document:
-            raise serializers.ValidationError('ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است.')
 
-        serializer.save(creator=self.request.user, status=Document.Status.INITIATED)
+    def perform_create(self, serializer):
+        existing_document = Document.objects.filter(
+            status__in=[Document.Status.PENDING]
+        ).first()
+        if existing_document:
+            raise serializers.ValidationError(
+                "ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است."
+            )
+
+        serializer.save(
+            creator=self.request.user,
+            status=Document.Status.INITIATED,
+            source=Document.Source.MANUAL,
+        )
 
 
 class UpdateDocument(generics.UpdateAPIView):
-    can = 'add_document'
-    serializer_class = DocumentUpdateSerializer
+    can = "add_document"
+    serializer_class = serializers.DocumentUpdateSerializer
     queryset = Document.objects.all()
-    lookup_field = 'uuid'
+    lookup_field = "uuid"
 
     def perform_update(self, serializer):
         instance = self.get_object()
         if instance.status != Document.Status.INITIATED:
-            raise serializers.ValidationError('امکان ویرایش سند فقط در وضعیت ابتدایی وجود دارد.')
-        existing_document = Document.objects.filter(status__in=[Document.Status.PENDING]).first()
+            raise serializers.ValidationError(
+                "امکان ویرایش سند فقط در وضعیت ابتدایی وجود دارد."
+            )
+        existing_document = Document.objects.filter(
+            status__in=[Document.Status.PENDING]
+        ).first()
         if existing_document:
-            raise serializers.ValidationError('ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است.')
-        
+            raise serializers.ValidationError(
+                "ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است."
+            )
+
         serializer.save(instance=instance)
-        
+
 
 class ComparePrefixes(views.APIView):
     def match_name(self, name1, name2):
         return name1 == name2
-    
+
     def compare_prefix(self, prefix):
-        try:
-            print(prefix['code'], prefix['region'])
-            parent = Prefix.objects.get(code=prefix['code'], region=prefix['region'])
-            parent_serializer = PrefixParentSerializer()
-            
+        parent = Prefix.objects.all_active().filter(
+            code=prefix["code"], region=prefix["region"]
+        )
+        if parent.exists():
+            parent = parent.first()
+            parent_serializer = serializers.PrefixParentSerializer()
+
             for match in MatchCase.objects.all():
-                if (parent.range_min == match.old_range_min and parent.range_max == match.old_range_max and
-                    prefix['range_min'] == match.new_range_min and prefix['range_max'] == match.new_range_max and
-                    match.match_operator == self.match_name(prefix['operator'], parent.operator)):
+                if (
+                    parent.range_min == match.old_range_min
+                    and parent.range_max == match.old_range_max
+                    and prefix["range_min"] == match.new_range_min
+                    and prefix["range_max"] == match.new_range_max
+                    and match.match_operator
+                    == self.match_name(prefix["operator"], parent.operator)
+                ):
                     return {
-                        'range_min': match.result_range_min,
-                        'range_max': match.result_range_max,
-                        'matched_status': match.result_status,
-                        'matched_parent': parent_serializer.to_representation(instance=parent),
+                        "range_min": match.result_range_min,
+                        "range_max": match.result_range_max,
+                        "matched_status": match.result_status,
+                        "matched_parent": parent_serializer.to_representation(
+                            instance=parent
+                        ),
                     }
             return {
-                'matched_status': MatchStatus.NO_ACTION,
-                'matched_parent': parent_serializer.to_representation(instance=parent),
+                "matched_status": MatchStatus.NO_ACTION,
+                "matched_parent": parent_serializer.to_representation(instance=parent),
             }
-        except Prefix.DoesNotExist:
+        else:
             return {
-                'matched_status': MatchStatus.NEW_PREFIX,
-                'matched_parent': None,
+                "matched_status": MatchStatus.NEW_PREFIX,
+                "matched_parent": None,
             }
-    
+
     def post(self, request):
         prefixes = []
-        for prefix in request.data['prefixes']:
+        for prefix in request.data["prefixes"]:
             prefixes.append({**prefix, **self.compare_prefix(prefix)})
-        return JsonResponse({'prefixes': prefixes})
+        return JsonResponse({"prefixes": prefixes})
 
 
 class ConfirmDocumentView(generics.UpdateAPIView):
-    can = 'change_document'
-    serializer_class = DocumentConfirmSerializer
+    can = "change_document"
+    serializer_class = serializers.DocumentConfirmSerializer
     queryset = Document.objects.all()
-    lookup_field = 'uuid'
+    lookup_field = "uuid"
 
     def perform_update(self, serializer):
         instance = self.get_object()
         if instance.status != Document.Status.PENDING:
-            raise serializers.ValidationError('امکان تایید سند فقط در وضعیت انتظار وجود دارد.')
+            raise serializers.ValidationError(
+                "امکان تایید سند فقط در وضعیت انتظار وجود دارد."
+            )
         serializer.save(instance=instance)
-        
+
+
+class ExecDocumentView(generics.UpdateAPIView):
+    can = "change_document"
+    serializer_class = serializers.DocumentExecSerializer
+    queryset = Document.objects.all()
+    lookup_field = "uuid"
+
+    def perform_update(self, serializer):
+        instance = self.get_object()
+        if instance.status != Document.Status.CONFIRMED:
+            raise serializers.ValidationError(
+                "امکان اجرای سند فقط در وضعیت تایید شده وجود دارد."
+            )
+        serializer.save(instance=instance)
+
 
 class DeleteDocument(generics.DestroyAPIView):
-    can = 'delete_document'
-    serializer_class = DocumentDetailSerializer
+    can = "delete_document"
+    serializer_class = serializers.DocumentDetailSerializer
     queryset = Document.objects.all()
-    lookup_field = 'uuid'
+    lookup_field = "uuid"
 
     def perform_destroy(self, instance):
         if instance.number != Document.objects.max_number():
-            raise serializers.ValidationError('امکان حذف سند فقط برای آخرین سند وجود دارد.')
-        
+            raise serializers.ValidationError(
+                "امکان حذف سند فقط برای آخرین سند وجود دارد."
+            )
+
         for prefix in instance.prefixes.all():
             if prefix.matched_parent:
                 prefix.matched_parent.is_active = True
@@ -266,87 +340,107 @@ class DeleteDocument(generics.DestroyAPIView):
 
 
 class DocumentFileView(generics.GenericAPIView):
-    serializer_class = DocumentSerializer
+    serializer_class = serializers.DocumentSerializer
     queryset = Document.objects.all()
-    lookup_field = 'uuid'
-    
+    lookup_field = "uuid"
+
     def retrieve(self, request, *args, **kwargs):
         instance = self.get_object()
         serializer = self.get_serializer(instance)
         return serializer.data
-    
+
     def get(self, request, *args, **kwargs):
         data = self.retrieve(request, *args, **kwargs)
-        
+
         buffer = generate_document_file(data)
 
-        response = HttpResponse(buffer, content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document')
-        response['Content-Disposition'] = 'attachment; filename="document.docx"'
+        response = HttpResponse(
+            buffer,
+            content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        )
+        response["Content-Disposition"] = 'attachment; filename="document.docx"'
         return response
-    
+
 
 class DocumentRemoveDoc(generics.GenericAPIView):
-    serializer_class = PrefixRemoveDocSerializer
+    serializer_class = serializers.PrefixRemoveDocSerializer
     queryset = Document.objects.all()
-    lookup_field = 'uuid'
-    
+    lookup_field = "uuid"
+
     def retrieve(self, request, *args, **kwargs):
         instance = self.get_object()
-        prefixes = [prefix.matched_parent for prefix in instance.prefixes.all() if prefix.matched_status in [MatchStatus.LENGTH_FIX, MatchStatus.EDIT_PREFIX] if prefix.matched_parent]
+        prefixes = [
+            prefix.matched_parent
+            for prefix in instance.prefixes.all()
+            if prefix.matched_status
+            in [MatchStatus.LENGTH_FIX, MatchStatus.EDIT_PREFIX]
+            if prefix.matched_parent
+        ]
         serializer = self.get_serializer(prefixes, many=True)
         return serializer.data
-    
+
     def get(self, request, *args, **kwargs):
         data = self.retrieve(request, *args, **kwargs)
 
         df = pd.DataFrame(data)
         custom_headers = {
-            'action': 'ACT',
-            'code': 'CODE',
-            'prefix': 'PREFIX',
-            'range': 'MIN-MAX',
-            'dest': 'DEST',
+            "action": "ACT",
+            "code": "CODE",
+            "prefix": "PREFIX",
+            "range": "MIN-MAX",
+            "dest": "DEST",
         }
         df.rename(columns=custom_headers, inplace=True)
-        
+
         output = io.BytesIO()
-        df.to_excel(output, index=False, engine='openpyxl')
+        df.to_excel(output, index=False, engine="openpyxl")
         output.seek(0)
 
-        response = HttpResponse(output, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-        response['Content-Disposition'] = 'attachment; filename="remove.xlsx"'
+        response = HttpResponse(
+            output,
+            content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        )
+        response["Content-Disposition"] = 'attachment; filename="remove.xlsx"'
         return response
 
 
 class DocumentRunDoc(generics.GenericAPIView):
-    serializer_class = PrefixRunDocSerializer
+    serializer_class = serializers.PrefixRunDocSerializer
     queryset = Document.objects.all()
-    lookup_field = 'uuid'
-    
+    lookup_field = "uuid"
+
     def retrieve(self, request, *args, **kwargs):
         instance = self.get_object()
-        prefixes = [prefix for prefix in instance.prefixes.all() if prefix.matched_status in [MatchStatus.LENGTH_FIX, MatchStatus.NEW_PREFIX, MatchStatus.EDIT_PREFIX]]
+        prefixes = [
+            prefix
+            for prefix in instance.prefixes.all()
+            if prefix.matched_status
+            in [MatchStatus.LENGTH_FIX, MatchStatus.NEW_PREFIX, MatchStatus.EDIT_PREFIX]
+        ]
         serializer = self.get_serializer(prefixes, many=True)
         return serializer.data
-    
+
     def get(self, request, *args, **kwargs):
         data = self.retrieve(request, *args, **kwargs)
 
         df = pd.DataFrame(data)
         custom_headers = {
-            'locality': 'LOCALITY',
-            'action': 'ACT',
-            'code': 'CODE',
-            'prefix': 'PREFIX',
-            'range': 'MIN-MAX',
-            'dest': 'DEST',
+            "locality": "LOCALITY",
+            "action": "ACT",
+            "code": "CODE",
+            "prefix": "PREFIX",
+            "range": "MIN-MAX",
+            "dest": "DEST",
         }
         df.rename(columns=custom_headers, inplace=True)
-        
+
         output = io.BytesIO()
-        df.to_excel(output, index=False, engine='openpyxl')
+        df.to_excel(output, index=False, engine="openpyxl")
         output.seek(0)
 
-        response = HttpResponse(output, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-        response['Content-Disposition'] = 'attachment; filename="exec.xlsx"'
+        response = HttpResponse(
+            output,
+            content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        )
+        response["Content-Disposition"] = 'attachment; filename="exec.xlsx"'
         return response

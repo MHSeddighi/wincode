@@ -4,15 +4,19 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('myauth', '0002_alter_user_options_alter_user_phone'),
+        ("myauth", "0002_alter_user_options_alter_user_phone"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='user',
-            name='avatar',
-            field=models.ImageField(blank=True, null=True, upload_to='users/avatars', verbose_name='تصویر پروفایل'),
+            model_name="user",
+            name="avatar",
+            field=models.ImageField(
+                blank=True,
+                null=True,
+                upload_to="users/avatars",
+                verbose_name="تصویر پروفایل",
+            ),
         ),
     ]

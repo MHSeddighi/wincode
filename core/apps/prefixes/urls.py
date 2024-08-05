@@ -1,10 +1,10 @@
 from django.urls import path
-from .views import *
 
+from . import views
 
 urlpatterns = [
-    path('', PrefixList.as_view(), name='prefix-list'),
-    path('/<str:field>/values', ValueList.as_view(), name='values-list'),
-    path('/export', ExportPrefixes.as_view(), name='prefix-export'),
-    path('/<int:pk>', PrefixDetail.as_view(), name='prefix-detail'),
+    path("", views.PrefixList.as_view(), name="prefix-list"),
+    path("/<str:field>/values", views.ValueList.as_view(), name="values-list"),
+    path("/export", views.ExportPrefixes.as_view(), name="prefix-export"),
+    path("/<int:pk>", views.PrefixDetail.as_view(), name="prefix-detail"),
 ]

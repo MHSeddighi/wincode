@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from utils.serializers import JalaliDateTimeField, JalaliDateField
+from utils.serializers import JalaliDateField, JalaliDateTimeField
 
 
 class UserSerializer(serializers.Serializer):
@@ -9,6 +9,9 @@ class UserSerializer(serializers.Serializer):
     avatar = serializers.ImageField()
     phone = serializers.CharField()
 
+    class Meta:
+        ref_name = "PrefixUserSerializer"
+
 
 class DocumentSerializer(serializers.Serializer):
     number = serializers.IntegerField()
@@ -16,6 +19,9 @@ class DocumentSerializer(serializers.Serializer):
     signed_at = JalaliDateTimeField()
     created_at = JalaliDateTimeField()
     creator = UserSerializer()
+
+    class Meta:
+        ref_name = "DocumentPrefixSerializer"
 
 
 class PrefixSerializer(serializers.Serializer):
@@ -30,18 +36,18 @@ class PrefixSerializer(serializers.Serializer):
     center_type = serializers.CharField()
     center_name = serializers.CharField()
     scpc = serializers.CharField()
-    
+
     range_min = serializers.IntegerField()
     range_max = serializers.IntegerField()
-    
+
     matched_status = serializers.CharField()
-    
+
     description = serializers.CharField()
     created_at = JalaliDateTimeField()
-    
+
     def get_code(self, obj):
         return obj.code[0:4] if obj.region else obj.code
-    
+
 
 class ISMNSerializer(serializers.Serializer):
     region = serializers.CharField()
@@ -57,10 +63,10 @@ class ISMNSerializer(serializers.Serializer):
     center_type = serializers.CharField()
     national_code = serializers.SerializerMethodField()
     full_code = serializers.SerializerMethodField()
-        
+
     def get_range(self, obj):
-        return f'{obj.range_min}-{obj.range_max}'
-    
+        return f"{obj.range_min}-{obj.range_max}"
+
     def get_document_date(self, obj):
         return JalaliDateField().to_representation(obj.document.signed_at)
 
@@ -68,17 +74,17 @@ class ISMNSerializer(serializers.Serializer):
         return obj.document.number
 
     def get_national_code(self, obj):
-        return '-'
-    
+        return "-"
+
     def get_full_code(self, obj):
-        return (obj.region or '') + (obj.code or '')
-    
+        return (obj.region or "") + (obj.code or "")
+
     def get_state_code(self, obj):
         return obj.region
-    
-    
+
+
 class ValueSerializer(serializers.Serializer):
     value = serializers.SerializerMethodField()
-    
+
     def get_value(self, obj):
-        return obj['field']
+        return obj["field"]
