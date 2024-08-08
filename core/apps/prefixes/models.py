@@ -133,3 +133,6 @@ class Prefix(models.Model):
         verbose_name_plural = "پیش شماره ها"
 
         indexes = [GinIndex(fields=["code", "region", "state", "city", "operator"])]
+        
+    def __str__(self):
+        return f"{self.region}{'-' if self.region else ''}{self.code}"

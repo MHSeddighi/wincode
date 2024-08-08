@@ -60,3 +60,9 @@ msgstr "تنظیمات"
 
 msgid "staff status"
 msgstr "دسترسی پنل ادمین"
+
+msgid "log entry"
+msgstr "رویداد"
+
+msgid "log entries"
+msgstr "مدیریت رویداد ها"

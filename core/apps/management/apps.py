@@ -7,4 +7,4 @@ class ManagementConfig(AppConfig):
     verbose_name = "پشتیبان گیری و بازیابی"
 
     def ready(self):
-        pass
+        from . import handlers
