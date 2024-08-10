@@ -44,6 +44,49 @@
   src: url('/fonts/IRANSansWeb/IRANSansWeb.woff') format('woff');
 }
 
+@font-face {
+  font-family: 'Iran Yekan';
+  font-style: normal;
+  font-weight: 900;
+  src: url('/fonts/IRANYekan/IRANYekanExtraBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Iran Yekan';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/fonts/IRANYekan/IRANYekanBlack.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Iran Yekan';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/IRANYekan/IRANYekanMedium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Iran Yekan';
+  font-style: normal;
+  font-weight: 300;
+  src: url('/fonts/IRANYekan/IRANYekanLight.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Iran Yekan';
+  font-style: normal;
+  font-weight: normal;
+  src: url('/fonts/IRANYekan/IRANYekanRegular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: QsIRANYekan;
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+  src: url('/fonts/iranyekan-cufonfonts/Qs_Iranyekan medium.ttf');
+}
+
 :root {
   --border-radius: var(--mui-shape-borderRadius);
   --border-color: var(--mui-palette-divider);

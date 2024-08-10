@@ -19,12 +19,16 @@ import Button from '@mui/material/Button'
 
 import { Grid } from '@mui/material'
 
+import { toast } from 'react-toastify'
+
 import CustomAvatar from '@core/components/mui/Avatar'
 
 import DirectionalIcon from '@components/DirectionalIcon'
 
+
 // Styled Component Imports
 import StepperWrapper from '@core/styles/stepper'
+
 
 // Styled Components
 const Stepper = styled(MuiStepper)(({ theme }) => ({
@@ -79,7 +83,13 @@ const Wizard = ({ steps, initial, onSubmit, handleClose }) => {
   const handleNext = () => {
     if (activeStep === steps.length - 1) {
       if (onSubmit) {
-        onSubmit(state)
+        if (state?.raw.length > 0) {
+          // console.log(state)
+          onSubmit(state)
+        } else {
+          toast.error('هیچ پیش شماره ای وارد نشده است.')
+        }
+
       }
 
       return

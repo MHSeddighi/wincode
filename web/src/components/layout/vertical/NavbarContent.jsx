@@ -4,6 +4,8 @@
 import classnames from 'classnames'
 
 // Component Imports
+import { Typography } from '@mui/material'
+
 import NavToggle from './NavToggle'
 import ModeDropdown from '@components/layout/shared/ModeDropdown'
 import UserDropdown from '@components/layout/shared/UserDropdown'
@@ -17,6 +19,9 @@ const NavbarContent = () => {
       <div className='flex items-center gap-4'>
         <NavToggle />
         <ModeDropdown />
+      </div>
+      <div className='flex items-center gap-4'>
+        <Typography className='text-2xl' fontFamily={"Iran Sans"} fontWeight={"900"}>سامانه نامبرینگ شرکت ارتباطات زیرساخت</Typography>
       </div>
       <div className='flex items-center'>
         <UserDropdown />

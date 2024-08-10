@@ -82,7 +82,7 @@ const DocumentCard = () => {
         },
         error: {
           render({ data }) {
-            return data.response.data.join('\n')
+            return Array.isArray(data.response.data) ? data.response.data.join('\n') : 'مشکلی پیش امده است.'
           }
         }
       }

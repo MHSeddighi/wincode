@@ -7,6 +7,16 @@ const nextConfig = {
   // TODO: below line is added to resolve twice event dispatch in the calendar reducer
   reactStrictMode: false,
 
+  async redirects() {
+    return [
+      {
+        source: '/',
+        destination: '/home',
+        permanent: true
+      }
+    ]
+  },
+
   rewrites() {
     return [
       {

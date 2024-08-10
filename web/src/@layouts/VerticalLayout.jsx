@@ -9,13 +9,14 @@ import { verticalLayoutClasses } from './utils/layoutClasses'
 
 const VerticalLayout = props => {
   // Props
-  const { navbar, footer, navigation, children } = props
+  const { navbar, footer, navigation, background, children } = props
 
   return (
     <div className={classnames(verticalLayoutClasses.root, 'flex flex-auto')}>
       {navigation || null}
-      <div className={classnames(verticalLayoutClasses.contentWrapper, 'flex flex-col min-is-0 is-full')}>
+      <div className={classnames(verticalLayoutClasses.contentWrapper, 'flex flex-col min-is-0 is-full') + ' relative'}>
         {navbar || null}
+        {background || null}
         {/* Content */}
         <LayoutContent>{children}</LayoutContent>
         {footer || null}

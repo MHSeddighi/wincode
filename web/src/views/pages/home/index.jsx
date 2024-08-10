@@ -2,6 +2,8 @@
 
 import Grid from '@mui/material/Grid'
 
+import { Typography } from '@mui/material'
+
 import LastDocument from './LastDocument'
 
 const HomeWidgets = () => {

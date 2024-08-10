@@ -124,20 +124,36 @@ const StepSubmit = ({ state, setState }) => {
     setState({ ...state, result: newResult })
   }
 
+  const sortedData = (data) => {
+    return data.sort((a, b) => {
+      if (a.region == b.region) {
+        return a.code - b.code;
+      } else {
+        return a.region - b.region;
+      }
+    })
+  }
+
   const table = useReactTable({
-    data: state.result ?? [],
+    data: sortedData(state.result ?? []),
     columns,
     getCoreRowModel: getCoreRowModel()
   })
+
+  const calculateTableHeight = () => {
+
+  }
 
   return (
     <Grid>
       {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'new_prefix').length && (
         <>
           <Divider className='my-4'>پیش شماره های جدید</Divider>
-          <div className='overflow-x-auto'>
+          <div className='overflow-x-auto' style={{ overflowY: 'auto', maxHeight: '600px' }}>
             <table className={tableStyles.table}>
-              <thead>
+              <thead className="transition-all backdrop-blur-xl" style={{
+                position: 'sticky', top: 0, zIndex: 10
+              }}>
                 {table.getHeaderGroups().map(headerGroup => (
                   <tr key={headerGroup.id}>
                     {headerGroup.headers.map(header => (
@@ -180,9 +196,11 @@ const StepSubmit = ({ state, setState }) => {
       {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'length_fix').length && (
         <>
           <Divider className='my-4'>اصلاح طول ارقام مشترکین</Divider>
-          <div className='overflow-x-auto'>
+          <div className='overflow-x-auto' style={{ overflowY: 'auto', maxHeight: '600px' }}>
             <table className={tableStyles.table}>
-              <thead>
+              <thead className="transition-all backdrop-blur-xl" style={{
+                position: 'sticky', top: 0, zIndex: 10
+              }}>
                 {table.getHeaderGroups().map(headerGroup => (
                   <tr key={headerGroup.id}>
                     {headerGroup.headers.map(header => (
@@ -225,9 +243,11 @@ const StepSubmit = ({ state, setState }) => {
       {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'operator_change').length && (
         <>
           <Divider className='my-4'>تغییر بهره بردار</Divider>
-          <div className='overflow-x-auto'>
-            <table className={tableStyles.table}>
-              <thead>
+          <div className='overflow-x-auto' style={{ overflowY: 'auto', maxHeight: '600px' }}>
+            <table className={tableStyles.table} >
+              <thead className="transition-all backdrop-blur-xl" style={{
+                position: 'sticky', top: 0, zIndex: 10
+              }}>
                 {table.getHeaderGroups().map(headerGroup => (
                   <tr key={headerGroup.id}>
                     {headerGroup.headers.map(header => (
@@ -270,9 +290,11 @@ const StepSubmit = ({ state, setState }) => {
       {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'no_action').length && (
         <>
           <Divider className='my-4'>بدون اقدام</Divider>
-          <div className='overflow-x-auto'>
-            <table className={tableStyles.table}>
-              <thead>
+          <div className='overflow-x-auto bg-red-100' style={{ overflowY: 'auto', maxHeight: '600px' }}>
+            <table className={tableStyles.table} >
+              <thead className="transition-all backdrop-blur-xl" style={{
+                position: 'sticky', top: 0, zIndex: 10
+              }}>
                 {table.getHeaderGroups().map(headerGroup => (
                   <tr key={headerGroup.id}>
                     {headerGroup.headers.map(header => (

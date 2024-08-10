@@ -26,7 +26,7 @@ export async function middleware(request) {
       return NextResponse.redirect(redirectUrl)
     }
   } catch (error) {
-    if (error.response.status === 401 && privateRoute) {
+    if (error.response?.status === 401 && privateRoute) {
       const redirectUrl = new URL('/login', request.url).toString()
 
       return NextResponse.redirect(redirectUrl)

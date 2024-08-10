@@ -58,6 +58,8 @@ const LoginV1 = () => {
       toast.success('با موفقیت وارد شدید')
       router.replace('/home')
     } catch (error) {
+      console.error(error);
+
       if (error.response?.status === 401) {
         toast.error('نام کاربری یا رمز عبور اشتباه است')
       } else {
@@ -77,7 +79,7 @@ const LoginV1 = () => {
           </div>
           <div className='flex flex-col gap-1 mbe-6'>
             <Typography variant='h5'>
-              به سامانه جامع تعریف و بازنشانی پیش شماره های ارتباطی شرکت مخابرات ایران خوش آمدید
+              به سامانه جامع تعریف و بازنشانی پیش شماره های ارتباطی شرکت ارتباطات زیرساخت خوش آمدید
             </Typography>
             <Typography>لطفا وارد حساب کاربری خود شوید</Typography>
           </div>
