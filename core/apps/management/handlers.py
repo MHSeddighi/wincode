@@ -1,10 +1,10 @@
-from django.core import management
-from django.db.models.signals import post_save, post_delete
-from django.dispatch import receiver
-from django.contrib.admin.models import LogEntry, ADDITION, CHANGE, DELETION
+from django.contrib.admin.models import ADDITION, CHANGE, DELETION, LogEntry
 from django.contrib.contenttypes.models import ContentType
-from .get_request import current_request
+from django.core import management
+from django.db.models.signals import post_delete, post_save
+from django.dispatch import receiver
 
+from .get_request import current_request
 from .models import LoadDataRecord
 
 
@@ -21,29 +21,30 @@ def my_handler(sender, instance, **kwargs):
         instance.log = str(e)
 
     instance.save()
-    
-    
+
+
 def handle_logentry(sender, instance, action, user, message=""):
     LogEntry.objects.log_action(
-            user_id=user.id,
-            content_type_id=ContentType.objects.get_for_model(sender).pk,
-            object_id=instance.pk,
-            object_repr=str(instance),
-            action_flag=action,
-            change_message=message)
-    
+        user_id=user.id,
+        content_type_id=ContentType.objects.get_for_model(sender).pk,
+        object_id=instance.pk,
+        object_repr=str(instance),
+        action_flag=action,
+        change_message=message,
+    )
+
 
 @receiver(post_save)
 def logentry_handler(sender, instance, created, **kwargs):
     if sender == LogEntry:
         return
-    
+
     if not current_request() or not current_request().user:
         return
-    
+
     if current_request().path.startswith("/admin"):
         return
-    
+
     if created:
         handle_logentry(sender, instance, ADDITION, current_request().user)
     else:
@@ -54,11 +55,11 @@ def logentry_handler(sender, instance, created, **kwargs):
 def logentry_handler(sender, instance, **kwargs):
     if sender == LogEntry:
         return
-    
+
     if not current_request() or not current_request().user:
         return
-    
+
     if current_request().path.startswith("/admin"):
         return
-    
+
     handle_logentry(sender, instance, DELETION, current_request().user)
