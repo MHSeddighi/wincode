@@ -38,6 +38,9 @@ def logentry_handler(sender, instance, created, **kwargs):
     if sender == LogEntry:
         return
     
+    if not current_request() or not current_request().user:
+        return
+    
     if current_request().path.startswith("/admin"):
         return
     
@@ -50,6 +53,9 @@ def logentry_handler(sender, instance, created, **kwargs):
 @receiver(post_delete)
 def logentry_handler(sender, instance, **kwargs):
     if sender == LogEntry:
+        return
+    
+    if not current_request() or not current_request().user:
         return
     
     if current_request().path.startswith("/admin"):
