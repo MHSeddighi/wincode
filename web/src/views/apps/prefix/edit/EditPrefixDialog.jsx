@@ -13,10 +13,10 @@ import DialogActions from '@mui/material/DialogActions'
 import MenuItem from '@mui/material/MenuItem'
 import Typography from '@mui/material/Typography'
 import LinearProgress from '@mui/material/LinearProgress'
-import { CircularProgress, DialogContentText, useTheme } from '@mui/material'
+import { DialogContentText, useTheme } from '@mui/material'
 
 // Component Imports
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 
 import { toast } from 'react-toastify'
 
@@ -104,9 +104,9 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     let newData = data
 
     if (data?.state) {
-      if (!data?.region) {
-        newData = { ...newData, region: cities.filter(city => city.state === data.state)[0].region }
-      }
+      // if (!data?.region) {
+      //   newData = { ...newData, region: cities.filter(city => city.state === data.state)[0].region }
+      // }
 
       const myCities = getCities(data.state)[0]
 
@@ -195,6 +195,28 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
         onSearchClicked();
         break;
     }
+  }
+
+  const handleReset = (e) => {
+    e.preventDefault();
+    setData({
+      "document": {},
+      "code": "",
+      "region": "",
+      "state": "",
+      "city": "",
+      "operator": "",
+      "system_type": "",
+      "center_type": "",
+      "center_name": "",
+      "scpc": "",
+      "range_min": 0,
+      "range_max": 0,
+      "matched_status": "",
+      "description": "",
+      "prefixFound": false
+    })
+    setParams({})
   }
 
   const onSubmitForm = async () => {
@@ -423,7 +445,10 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           </Grid>
         </DialogContent>
         {query.isFetching && <LinearProgress />}
-        <DialogActions className='justify-end pbs-0 sm:pbe-16 sm:pli-16'>
+        <DialogActions className='justify-start pbs-0 sm:pbe-16 sm:pli-16'>
+          <Button className="ml-auto" variant='outlined' color='primary' type='button' onClick={handleReset}>
+            بازگردانی
+          </Button>
           <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
             انصراف
           </Button>
