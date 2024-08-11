@@ -27,7 +27,7 @@ import { digitsEnToFa } from '@persian-tools/persian-tools'
 import { toast } from 'react-toastify'
 
 import PagedListTable from '@/components/PagedListTable'
-
+import LazyLink from '@/components/LazyLink'
 import CustomTextField from '@core/components/mui/TextField'
 
 import { transformObject } from '@/utils/request'
@@ -227,7 +227,7 @@ const PrefixListTable = ({ filters }) => {
         <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
           <Button
             variant='contained'
-            component={Link}
+            component={LazyLink}
             target='_blank'
             startIcon={<i className='tabler-printer' />}
             href={`/api/prefixes/export?${createParams({
