@@ -95,22 +95,7 @@ class ExportPrefixes(generics.GenericAPIView):
         "center_name",
     ]
     ordering = ["-document__number", "region", "code"]
-    filterset_fields = {
-        "document__number": ["exact", "in"],
-        "document__status": ["exact", "in"],
-        "operator": ["exact", "in"],
-        "range_min": ["exact"],
-        "range_max": ["exact"],
-        "is_active": ["exact"],
-        "region": ["exact", "in"],
-        "code": ["exact", "in"],
-        "state": ["exact", "in"],
-        "city": ["exact", "in"],
-        "scpc": ["exact", "in"],
-        "center_name": ["exact", "in"],
-        "center_type": ["exact", "in"],
-        "matched_status": ["in"],
-    }
+    filterset_class = PrefixFilter
 
     def list(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())

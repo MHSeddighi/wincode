@@ -29,7 +29,6 @@ class PrefixFilter(django_filters.FilterSet):
             "is_active": ["exact"],
             "region": ["exact", "in", "contains"],
             "code": ["exact", "in", "contains"],
-            # "full_code": ["exact", "in", "contains"],
             "state": ["exact", "in", "contains"],
             "city": ["exact", "in", "contains"],
             "scpc": ["exact", "in", "contains"],
