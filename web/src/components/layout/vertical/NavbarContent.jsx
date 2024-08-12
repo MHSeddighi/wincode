@@ -21,7 +21,7 @@ const NavbarContent = () => {
         <ModeDropdown />
       </div>
       <div className='flex items-center gap-4'>
-        <Typography className='text-2xl' fontFamily={"Iran Sans"} fontWeight={"900"}>سامانه نامبرینگ شرکت ارتباطات زیرساخت</Typography>
+        <Typography className='text-md sm:text-2xl' fontFamily={"Iran Sans"} fontWeight={"900"}>سامانه نامبرینگ شرکت ارتباطات زیرساخت</Typography>
       </div>
       <div className='flex items-center'>
         <UserDropdown />

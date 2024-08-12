@@ -14,7 +14,7 @@ const VerticalLayout = props => {
   return (
     <div className={classnames(verticalLayoutClasses.root, 'flex flex-auto')}>
       {navigation || null}
-      <div className={classnames(verticalLayoutClasses.contentWrapper, 'flex flex-col min-is-0 is-full') + ' relative'}>
+      <div className={classnames(verticalLayoutClasses.contentWrapper, 'flex flex-col min-is-0 is-full') + ' relative overflow-hidden'}>
         {navbar || null}
         {background || null}
         {/* Content */}

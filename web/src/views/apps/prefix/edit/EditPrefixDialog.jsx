@@ -13,10 +13,10 @@ import DialogActions from '@mui/material/DialogActions'
 import MenuItem from '@mui/material/MenuItem'
 import Typography from '@mui/material/Typography'
 import LinearProgress from '@mui/material/LinearProgress'
-import { CircularProgress, DialogContentText, useTheme } from '@mui/material'
+import { DialogContentText, useTheme } from '@mui/material'
 
 // Component Imports
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 
 import { toast } from 'react-toastify'
 
@@ -104,9 +104,9 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     let newData = data
 
     if (data?.state) {
-      if (!data?.region) {
-        newData = { ...newData, region: cities.filter(city => city.state === data.state)[0].region }
-      }
+      // if (!data?.region) {
+      //   newData = { ...newData, region: cities.filter(city => city.state === data.state)[0].region }
+      // }
 
       const myCities = getCities(data.state)[0]
 
@@ -123,7 +123,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   }, [data?.state])
 
   useEffect(() => {
-    setData(initial)
+    setData({ ...initial })
   }, [initial])
 
   const getParams = () => {
@@ -148,6 +148,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
 
   const getNewData = (prevData = data) => {
     let newData = { ...prevData }
+
     let matched_status = newData.matched_status || 'edit_prefix'
 
     if (newData?.prefixFound) {
@@ -197,11 +198,37 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     }
   }
 
+  const handleReset = (e) => {
+    e.preventDefault();
+    setData(data => ({
+      "id": data.id,
+      "document": {},
+      "code": "",
+      "region": "",
+      "state": "",
+      "city": "",
+      "operator": "",
+      "system_type": "",
+      "center_type": "",
+      "center_name": "",
+      "scpc": "",
+      "range_min": 0,
+      "range_max": 0,
+      "matched_status": "",
+      "description": "",
+      "prefixFound": false
+    }))
+    setParams({})
+    setChecked(false)
+  }
+
   const onSubmitForm = async () => {
+    var p = getParams();
+
     if (checked) {
       onSubmit(getNewData())
       setOpen(false)
-    } else {
+    } else if (p?.code || p?.region) {
       setSubmitLoading(true)
 
       const res = await client.get('/prefixes', {
@@ -210,23 +237,28 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           size: 1,
           ...getParams()
         }
+      }).finally(() => {
+        setSubmitLoading(false)
       });
 
-      setSubmitLoading(false)
+
       const results = res.data?.results ?? []
 
       if (results.length > 0) {
         setData({ ...results[0], prefixFound: true })
         setChecked(true)
         setAlertOpen(true)
-        onSubmit(getNewData(results[0]))
+        onSubmit(getNewData({ ...results[0], prefixFound: true }))
       } else {
-        onSubmit(getNewData())
+        onSubmit(getNewData({ ...d, prefixFound: false }))
         setData((d) => ({ ...d, prefixFound: false }))
-
         setOpen(false)
       }
+    } else {
+      onSubmit(getNewData())
+      setOpen(false)
     }
+
   }
 
   const onSearchClicked = async () => {
@@ -249,8 +281,6 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
       toast.error('پیش شماره ای بااین کد وجود ندارد')
     }
   }
-
-  console.log(data)
 
   return (
     <Dialog
@@ -423,7 +453,10 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           </Grid>
         </DialogContent>
         {query.isFetching && <LinearProgress />}
-        <DialogActions className='justify-end pbs-0 sm:pbe-16 sm:pli-16'>
+        <DialogActions className='justify-start pbs-0 sm:pbe-16 sm:pli-16'>
+          <Button className="ml-auto" variant='outlined' color='primary' type='button' onClick={handleReset}>
+            بازگردانی
+          </Button>
           <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
             انصراف
           </Button>
