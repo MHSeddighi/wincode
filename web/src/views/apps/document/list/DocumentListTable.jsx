@@ -96,9 +96,9 @@ const DocumentListTable = () => {
 
   const handleInitDocument = async () => {
     try {
-      const res = await client.post('/documents/init')
+      // const res = await client.post('/documents/init')
 
-      setDocumentId(res.data.uuid)
+      // setDocumentId(res.data.uuid)
       setDialogOpen(true)
     } catch (e) {
       if (Array.isArray(e.response.data)) {

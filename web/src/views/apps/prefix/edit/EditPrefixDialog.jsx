@@ -123,7 +123,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   }, [data?.state])
 
   useEffect(() => {
-    setData(initial)
+    setData({ ...initial })
   }, [initial])
 
   const getParams = () => {
@@ -148,6 +148,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
 
   const getNewData = (prevData = data) => {
     let newData = { ...prevData }
+
     let matched_status = newData.matched_status || 'edit_prefix'
 
     if (newData?.prefixFound) {
@@ -199,7 +200,8 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
 
   const handleReset = (e) => {
     e.preventDefault();
-    setData({
+    setData(data => ({
+      "id": data.id,
       "document": {},
       "code": "",
       "region": "",
@@ -215,15 +217,18 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
       "matched_status": "",
       "description": "",
       "prefixFound": false
-    })
+    }))
     setParams({})
+    setChecked(false)
   }
 
   const onSubmitForm = async () => {
+    var p = getParams();
+
     if (checked) {
       onSubmit(getNewData())
       setOpen(false)
-    } else {
+    } else if (p?.code || p?.region) {
       setSubmitLoading(true)
 
       const res = await client.get('/prefixes', {
@@ -232,23 +237,28 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           size: 1,
           ...getParams()
         }
+      }).finally(() => {
+        setSubmitLoading(false)
       });
 
-      setSubmitLoading(false)
+
       const results = res.data?.results ?? []
 
       if (results.length > 0) {
         setData({ ...results[0], prefixFound: true })
         setChecked(true)
         setAlertOpen(true)
-        onSubmit(getNewData(results[0]))
+        onSubmit(getNewData({ ...results[0], prefixFound: true }))
       } else {
-        onSubmit(getNewData())
+        onSubmit(getNewData({ ...d, prefixFound: false }))
         setData((d) => ({ ...d, prefixFound: false }))
-
         setOpen(false)
       }
+    } else {
+      onSubmit(getNewData())
+      setOpen(false)
     }
+
   }
 
   const onSearchClicked = async () => {
@@ -271,8 +281,6 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
       toast.error('پیش شماره ای بااین کد وجود ندارد')
     }
   }
-
-  console.log(data)
 
   return (
     <Dialog
