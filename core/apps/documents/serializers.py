@@ -9,6 +9,7 @@ from utils.serializers import (
 
 from ..prefixes.models import Prefix
 from .models import Document
+from rest_framework.serializers import ValidationError
 
 
 class PrefixRange(serializers.Serializer):
