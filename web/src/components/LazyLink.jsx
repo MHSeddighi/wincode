@@ -7,3 +7,5 @@ const LazyLink = ({ children, ...rest }) => {
         </Link>
     )
 }
+
+export default LazyLink;
