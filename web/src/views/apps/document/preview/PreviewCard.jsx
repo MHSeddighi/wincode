@@ -42,7 +42,6 @@ import client from '@/libs/api'
 import Logo from '@components/layout/shared/Logo'
 
 // Style Imports
-import tableStyles from '@core/styles/table.module.css'
 import { getFullName } from '@/utils/name'
 import { getInitials } from '@/utils/getInitials'
 import CustomAvatar from '@/@core/components/mui/Avatar'
@@ -51,6 +50,8 @@ import { transformObject } from '@/utils/request'
 const documentStatusObj = {
   pending: { color: 'secondary', icon: 'tabler-send', text: 'در انتظار تایید' },
   confirmed: { color: 'success', icon: 'tabler-check', text: 'تایید شده' },
+  "executed ": { color: 'success', icon: 'tabler-check', text: 'اجرا شده' },
+  not_executed: { color: 'error', icon: 'tabler-x', text: 'اجرا نشده' },
   rejected: { color: 'error', icon: 'tabler-x', text: 'رد شده' }
 }
 
@@ -227,6 +228,11 @@ const PreviewCard = ({ number }) => {
                     {data?.status && (
                       <CustomAvatar skin='light' color={documentStatusObj[data.status].color} className='is-8 bs-8'>
                         <i className={documentStatusObj[data.status].icon} />
+                      </CustomAvatar>
+                    )}
+                    {data?.executed && (
+                      <CustomAvatar skin='light' color={documentStatusObj[data?.executed].color} className='is-8 bs-8'>
+                        <i className={documentStatusObj[data?.executed].icon} />
                       </CustomAvatar>
                     )}
                     <div className='flex flex-col flex-wrap'>

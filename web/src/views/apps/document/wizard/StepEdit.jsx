@@ -22,7 +22,7 @@ import tableStyles from '@core/styles/table.module.css'
 
 const columnHelper = createColumnHelper()
 
-const StepEdit = ({ state, setState }) => {
+const StepEdit = ({ state, setState, showActions = true }) => {
   const [currentRow, setCurrentRow] = useState(null)
   const [open, setOpen] = useState(false)
   const theme = useTheme()
@@ -36,70 +36,95 @@ const StepEdit = ({ state, setState }) => {
   }
 
   useEffect(() => {
+    // Step 2 (Data Entry) 
+    if (showActions) {
+      setData(d => {
+        for (let p of d) {
+          p.range_min = Math.max(p?.range_min - 4, 0);
+          p.range_max = Math.max(p?.range_max - 4, 0);
+        }
+
+
+        return [...d];
+      }
+      )
+    }
+  }, [showActions])
+
+  useEffect(() => {
     setState({ ...state, raw: data })
   }, [data, setState])
 
   const columns = useMemo(
-    () => [
-      columnHelper.accessor('operator', {
-        header: 'بهره بردار',
-        cell: ({ row }) => <Typography>{row.original.operator}</Typography>
-      }),
-      columnHelper.accessor('range', {
-        header: 'ارقام مشترک',
-        enableSorting: false,
-        cell: ({ row }) => (
-          <Typography>
-            <Chip
-              label={`${row.original.range_max || 0} - ${row.original.range_min || 0}`}
-              color='primary'
-              size='small'
-              variant='tonal'
-            />
-          </Typography>
-        )
-      }),
-      columnHelper.accessor('center_name', {
-        header: 'مرکز',
-        cell: ({ row }) => <Typography>{row.original.center_name}</Typography>
-      }),
-      columnHelper.accessor('region', {
-        header: 'کد استان',
-        cell: ({ row }) => <Typography>{digitsEnToFa(row.original.region || '-')}</Typography>
-      }),
-      columnHelper.accessor('code', {
-        header: 'کد',
-        cell: ({ row }) => <Typography>{digitsEnToFa(row.original.code || '-')}</Typography>
-      }),
-      columnHelper.accessor('scpc', {
-        header: 'SC/PC',
-        cell: ({ row }) => <Typography>{row.original.scpc}</Typography>
-      }),
-      columnHelper.accessor('state', {
-        header: 'استان',
-        cell: ({ row }) => <Typography>{row.original.state}</Typography>
-      }),
-      columnHelper.accessor('city', {
-        header: 'شهرستان',
-        cell: ({ row }) => <Typography>{row.original.city}</Typography>
-      }),
-      columnHelper.accessor('action', {
-        header: 'عملیات',
-        cell: ({ row }) => (
-          <div className='flex items-center'>
-            <IconButton onClick={() => handleEditRow(row)}>
-              <i className='tabler-edit text-[22px] text-textSecondary' />
-            </IconButton>
-            <IconButton onClick={() => handleDeleteRow(row)}>
-              <i className='tabler-trash text-[22px] text-error' />
-            </IconButton>
-          </div>
-        ),
-        enableSorting: false
-      })
-    ],
+    () => {
+      var tmpData = [
+        columnHelper.accessor('operator', {
+          header: 'بهره بردار',
+          cell: ({ row }) => <Typography>{row.original.operator}</Typography>
+        }),
+        columnHelper.accessor('range', {
+          header: 'ارقام مشترک',
+          enableSorting: false,
+          cell: ({ row }) => (
+            <Typography>
+              <Chip
+                label={`${row.original.range_max || 0} - ${row.original.range_min || 0}`}
+                color='primary'
+                size='small'
+                variant='tonal'
+              />
+            </Typography>
+          )
+        }),
+        columnHelper.accessor('center_name', {
+          header: 'مرکز',
+          cell: ({ row }) => <Typography>{row.original.center_name}</Typography>
+        }),
+        columnHelper.accessor('region', {
+          header: 'کد استان',
+          cell: ({ row }) => <Typography>{digitsEnToFa(row.original.region || '-')}</Typography>
+        }),
+        columnHelper.accessor('code', {
+          header: 'کد',
+          cell: ({ row }) => <Typography>{digitsEnToFa(row.original.code || '-')}</Typography>
+        }),
+        columnHelper.accessor('scpc', {
+          header: 'SC/PC',
+          cell: ({ row }) => <Typography>{row.original.scpc}</Typography>
+        }),
+        columnHelper.accessor('state', {
+          header: 'استان',
+          cell: ({ row }) => <Typography>{row.original.state}</Typography>
+        }),
+        columnHelper.accessor('city', {
+          header: 'شهرستان',
+          cell: ({ row }) => <Typography>{row.original.city}</Typography>
+        }),
+      ]
+
+      if (showActions) {
+        tmpData = [...tmpData, columnHelper.accessor('action', {
+          header: 'عملیات',
+          cell: ({ row }) => (
+            <div className='flex items-center'>
+              <IconButton onClick={() => handleEditRow(row)}>
+                <i className='tabler-edit text-[22px] text-textSecondary' />
+              </IconButton>
+              <IconButton onClick={() => handleDeleteRow(row)}>
+                <i className='tabler-trash text-[22px] text-error' />
+              </IconButton>
+            </div>
+          ),
+          enableSorting: false
+        })]
+      }
+
+
+      return tmpData;
+
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data]
+    [data, showActions]
   )
 
   const handleAddRow = () => {
@@ -124,7 +149,7 @@ const StepEdit = ({ state, setState }) => {
     }
   }
 
-  const sortedData = () => {
+  const sortData = () => {
     return data.sort((a, b) => {
       if (a.region == b.region) {
         return a.code - b.code;
@@ -135,7 +160,7 @@ const StepEdit = ({ state, setState }) => {
   }
 
   const table = useReactTable({
-    data: sortedData(),
+    data: sortData(),
     columns,
     getCoreRowModel: getCoreRowModel()
   })
@@ -167,14 +192,13 @@ const StepEdit = ({ state, setState }) => {
         >
           حالت تمام صفحه
         </Button>
-        <Button
+        {showActions && <Button
           variant='contained'
           startIcon={<i className='tabler-plus' />}
           className='is-full sm:is-auto'
-          onClick={handleAddRow}
-        >
+          onClick={handleAddRow}>
           افزودن سطر
-        </Button>
+        </Button>}
 
       </div>
       {isFullScreen && <Button className="fixed top-2 left-4 z-30 " variant='contained' onClick={() => setFullScreen(false)}>
