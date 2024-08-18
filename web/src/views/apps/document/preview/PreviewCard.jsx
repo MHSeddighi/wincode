@@ -224,23 +224,34 @@ const PreviewCard = ({ number }) => {
                   <div>
                     <Typography color='text.primary'>ثبت شده در {digitsEnToFa(data?.created_at ?? '')}</Typography>
                   </div>
-                  <div className='flex items-center gap-2.5'>
-                    {data?.status && (
-                      <CustomAvatar skin='light' color={documentStatusObj[data.status].color} className='is-8 bs-8'>
-                        <i className={documentStatusObj[data.status].icon} />
-                      </CustomAvatar>
-                    )}
-                    {data?.executed && (
-                      <CustomAvatar skin='light' color={documentStatusObj[data?.executed].color} className='is-8 bs-8'>
-                        <i className={documentStatusObj[data?.executed].icon} />
-                      </CustomAvatar>
-                    )}
-                    <div className='flex flex-col flex-wrap'>
-                      <Typography variant='body2' className='font-medium'>
-                        {data?.status && documentStatusObj[data.status].text}
-                      </Typography>
-                      {data?.status === 'confirmed' && (
-                        <Typography variant='body2'>{digitsEnToFa(data.signed_at)}</Typography>
+                  <div className='flex justify-start gap-5'>
+                    <div className='flex items-center gap-2.5'>
+                      {data?.status && (
+                        <CustomAvatar skin='light' color={documentStatusObj[data.status].color} className='is-8 bs-8'>
+                          <i className={documentStatusObj[data.status].icon} />
+                        </CustomAvatar>
+                      )}
+                      <div className='flex flex-col flex-wrap'>
+                        <Typography variant='body2' className='font-medium'>
+                          {data?.status && documentStatusObj[data.status].text}
+                        </Typography>
+                        {data?.status === 'confirmed' && (
+                          <Typography variant='body2'>{digitsEnToFa(data.signed_at)}</Typography>
+                        )}
+                      </div>
+                    </div>
+                    <div className='flex items-center gap-2.5'>
+                      {data?.executed && (
+                        <>
+                          <CustomAvatar skin='light' color={documentStatusObj[data?.executed]?.color} className='is-8 bs-8'>
+                            <i className={documentStatusObj[data?.executed]?.icon} />
+                          </CustomAvatar>
+                          <div className='flex flex-col flex-wrap'>
+                            <Typography variant='body2' className='font-medium'>
+                              {documentStatusObj[data?.executed].text}
+                            </Typography>
+                          </div>
+                        </>
                       )}
                     </div>
                   </div>

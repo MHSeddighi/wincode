@@ -13,6 +13,8 @@ import CardContent from '@mui/material/CardContent'
 import Button from '@mui/material/Button'
 import { useQuery } from '@tanstack/react-query'
 
+import axios from 'axios'
+
 import ConfirmDocumentDialog from './ConfirmDocumentDialog'
 import DeleteDocumentDialog from './DeleteDocumentDialog'
 import { useProfile } from '@/hooks/auth'
@@ -23,7 +25,7 @@ const PreviewActions = ({ number }) => {
   const { can } = useProfile()
 
   // Hooks
-  const { data } = useQuery({
+  const { data, refetch } = useQuery({
     queryKey: ['documents', number],
     queryFn: async () => {
       const res = await client.get(`/documents/${number}`)
@@ -31,6 +33,16 @@ const PreviewActions = ({ number }) => {
       return res.data
     }
   })
+
+  const execDocument = async () => {
+    const res = await axios.patch(`/documents/${data?.uuid}/exec`, {
+      "execution": "executed"
+    });
+
+    if (res) {
+      refetch()
+    }
+  }
 
   return (
     <>
@@ -112,6 +124,19 @@ const PreviewActions = ({ number }) => {
               className='capitalize'
             >
               فایل تایید
+            </Button>
+          )}
+
+          {can('change', 'document') && !data?.executed && (
+            <Button
+              fullWidth
+              color='secondary'
+              variant='tonal'
+              className='capitalize'
+              onClick={execDocument}
+              startIcon={<i className='tabler-play' />}
+            >
+              اجرای سند
             </Button>
           )}
 
