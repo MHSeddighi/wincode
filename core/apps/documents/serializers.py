@@ -46,6 +46,7 @@ class DocumentListSerializer(serializers.Serializer):
     created_at = JalaliDateTimeField()
     creator = UserSerializer()
     status = serializers.CharField()
+    execution = serializers.CharField()
     data_file = serializers.FileField()
     signed_file = serializers.FileField()
 
@@ -57,6 +58,7 @@ class DocumentDetailSerializer(serializers.Serializer):
     created_at = JalaliDateTimeField()
     creator = UserSerializer()
     status = serializers.CharField()
+    execution = serializers.CharField()
     data_file = serializers.FileField()
     signed_file = serializers.FileField()
     can_delete = serializers.SerializerMethodField()
@@ -71,6 +73,7 @@ class LastDocumentSerializer(serializers.Serializer):
     created_at = JalaliDateTimeField()
     creator = UserSerializer()
     status = serializers.CharField()
+    execution = serializers.CharField()
     prefix_count = serializers.SerializerMethodField()
 
     def get_prefix_count(self, obj):
