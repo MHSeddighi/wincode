@@ -1,4 +1,5 @@
 import io
+from datetime import datetime
 
 import jdatetime
 import pandas as pd
@@ -12,7 +13,6 @@ from utils.office import generate_document_file
 from ..prefixes.models import MatchCase, MatchStatus, Prefix
 from . import serializers
 from .models import Document
-from datetime import datetime
 
 
 class ParseDocument(views.APIView):
