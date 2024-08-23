@@ -8,7 +8,7 @@ from utils.serializers import (
     NormalizedCharField,
 )
 
-from ..prefixes.models import Prefix, MatchStatus
+from ..prefixes.models import MatchStatus, Prefix
 from .models import Document
 
 
@@ -267,8 +267,10 @@ class DocumentUpdateSerializer(serializers.Serializer):
                 parent = Prefix.objects.get(id=parent_id)
                 if not status:
                     oc = parent.operator != prefix_data.get("operator")
-                    rc = parent.range_min != prefix_data.get("range_min") or parent.range_max != prefix_data.get("range_max")
-                    
+                    rc = parent.range_min != prefix_data.get(
+                        "range_min"
+                    ) or parent.range_max != prefix_data.get("range_max")
+
                     if oc and rc:
                         status = MatchStatus.NEW_PREFIX
                     elif oc:
@@ -278,7 +280,8 @@ class DocumentUpdateSerializer(serializers.Serializer):
                     else:
                         status = MatchStatus.NO_ACTION
             Prefix.objects.create(
-                document=instance, **{**prefix_data, "matched_parent": parent, "matched_status": status}
+                document=instance,
+                **{**prefix_data, "matched_parent": parent, "matched_status": status},
             )
 
         return instance
