@@ -12,6 +12,7 @@ from utils.office import generate_document_file
 from ..prefixes.models import MatchCase, MatchStatus, Prefix
 from . import serializers
 from .models import Document
+from datetime import datetime
 
 
 class ParseDocument(views.APIView):
@@ -315,6 +316,8 @@ class ExecDocumentView(generics.UpdateAPIView):
             raise serializers.ValidationError(
                 "امکان اجرای سند فقط در وضعیت تایید شده وجود دارد."
             )
+        instance.exec_at = datetime.now()
+        instance.save()
         serializer.save(instance=instance)
 
 

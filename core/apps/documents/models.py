@@ -63,6 +63,7 @@ class Document(models.Model):
         default=Execution.NOT_EXECUTED,
         verbose_name="وضعیت اجرا",
     )
+    exec_at = models.DateTimeField(null=True, blank=True, verbose_name="تاریخ اجرا")
     data_file = models.FileField(
         upload_to="documents/data", null=True, blank=True, verbose_name="فایل داده"
     )
