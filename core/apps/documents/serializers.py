@@ -71,6 +71,7 @@ class DocumentDetailSerializer(serializers.Serializer):
 class LastDocumentSerializer(serializers.Serializer):
     number = serializers.IntegerField()
     created_at = JalaliDateTimeField()
+    exec_at = JalaliDateTimeField()
     creator = UserSerializer()
     status = serializers.CharField()
     execution = serializers.CharField()
