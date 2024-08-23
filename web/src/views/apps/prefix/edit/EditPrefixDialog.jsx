@@ -149,37 +149,23 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   const getNewData = (prevData = data) => {
     let newData = { ...prevData }
 
-    let matched_status = newData.matched_status || 'edit_prefix'
-
-    if (newData?.prefixFound) {
-      if (newData.operator != initial.operator) {
-        if (newData.range_min != initial.range_min || newData.range_max != initial.range_max) {
-          matched_status = 'new_prefix'
-        } else {
-          matched_status = 'operator_change'
-        }
+    if (prevData.prefixFound) {
+      const matched_parent = {
+        id: prevData.id,
+        operator: prevData.operator,
+        range_min: prevData.range_min,
+        range_max: prevData.range_max,
       }
-    }
-
-    if (query.data?.results.length > 0) {
-      const parent = query.data.results[0]
 
       newData = {
         ...newData,
-        matched_parent: {
-          id: parent.id,
-          operator: parent.operator,
-          range_min: parent.range_min,
-          range_max: parent.range_max
-        },
-        matched_status: matched_status
-      }
-    } else {
-      newData = {
-        ...newData,
-        matched_status: matched_status
+        matched_parent,
       }
     }
+
+    newData.matched_status = undefined;
+
+    console.log({newData});
 
     return newData
   }
@@ -214,7 +200,6 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
       "scpc": "",
       "range_min": 0,
       "range_max": 0,
-      "matched_status": "",
       "description": "",
       "prefixFound": false
     }))
@@ -278,7 +263,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
       setAlertOpen(true)
     } else {
       setData((d) => ({ ...d, prefixFound: false }))
-      toast.error('پیش شماره ای بااین کد وجود ندارد')
+      toast.error('پیش شماره ای با این کد وجود ندارد')
     }
   }
 

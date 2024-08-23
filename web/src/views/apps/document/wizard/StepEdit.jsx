@@ -36,22 +36,6 @@ const StepEdit = ({ state, setState, showActions = true }) => {
   }
 
   useEffect(() => {
-    // Step 2 (Data Entry) 
-    if (showActions) {
-      setData(d => {
-        for (let p of d) {
-          p.range_min = Math.max(p?.range_min - 4, 0);
-          p.range_max = Math.max(p?.range_max - 4, 0);
-        }
-
-
-        return [...d];
-      }
-      )
-    }
-  }, [showActions])
-
-  useEffect(() => {
     setState({ ...state, raw: data })
   }, [data, setState])
 
@@ -99,6 +83,10 @@ const StepEdit = ({ state, setState, showActions = true }) => {
         columnHelper.accessor('city', {
           header: 'شهرستان',
           cell: ({ row }) => <Typography>{row.original.city}</Typography>
+        }),
+        columnHelper.accessor('center_type', {
+          header: 'نوع مرکز',
+          cell: ({ row }) => <Typography>{row.original.center_type}</Typography>
         }),
       ]
 

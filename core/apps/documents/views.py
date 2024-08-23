@@ -33,8 +33,8 @@ class ParseDocument(views.APIView):
                         "center_name": row[7],
                         "region": str(row[8]).lstrip("0"),
                         "center_type": "LX",
-                        "range_min": max(int(row[9].split("-")[0].strip()) - 4, 0),
-                        "range_max": max(int(row[9].split("-")[1].strip()) - 4, 0),
+                        "range_min": max(int(row[9].split("-")[0].strip()), 0),
+                        "range_max": max(int(row[9].split("-")[1].strip()), 0),
                     }
                 )
             except Exception:

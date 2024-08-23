@@ -19,6 +19,7 @@ import FileUploaderSingle from '@/components/FileUploaderSingle'
 import client from '@/libs/api'
 import StepEdit from '../wizard/StepEdit'
 import StepSubmit from '../wizard/StepSubmit'
+import StepInit from '../wizard/StepInit'
 import { useProfile } from '@/hooks/auth'
 
 const DocumentCard = () => {
@@ -103,14 +104,14 @@ const DocumentCard = () => {
         />
       </CardContent>
       <CreateDocument
-        initial={{ documentId, raw: rawData }}
+        initial={{ documentId, original: rawData }}
         open={dialogOpen}
         setOpen={setDialogOpen}
         steps={[
           {
             title: 'ورود اطلاعات',
             icon: 'tabler-transfer-in',
-            render: ({ state, setState }) => <StepEdit state={state} setState={setState} showActions={false} />
+            render: ({ state, setState }) => <StepInit state={state} setState={setState} />
           },
           {
             title: 'ویرایش اطلاعات',
