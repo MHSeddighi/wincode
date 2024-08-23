@@ -256,7 +256,7 @@ const DocumentListTable = () => {
     enableRowSelection: true,
     onPaginationChange: setPagination,
     onRowSelectionChange: setRowSelection,
-    getCoreRowModel: getCoreRowModel()
+    getCoreRowModel: getCoreRowModel(),
   })
 
   const getAvatar = params => {

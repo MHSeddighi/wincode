@@ -110,6 +110,11 @@ const DocumentCard = () => {
           {
             title: 'ورود اطلاعات',
             icon: 'tabler-transfer-in',
+            render: ({ state, setState }) => <StepEdit state={state} setState={setState} showActions={false} />
+          },
+          {
+            title: 'ویرایش اطلاعات',
+            icon: 'tabler-transfer-in',
             render: ({ state, setState }) => <StepEdit state={state} setState={setState} />
           },
           {

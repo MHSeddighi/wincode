@@ -39,9 +39,11 @@ const ConfirmDocumentDialog = ({ open, setOpen, id }) => {
       const data = new FormData()
 
       data.append('status', 'confirmed')
+
       if (file) {
         data.append('signed_file', file)
       }
+
       const res = await client.put(`/documents/${id}/confirm`, data)
 
       return res.data

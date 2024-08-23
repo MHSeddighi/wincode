@@ -11,24 +11,46 @@ import { useParams } from 'next/navigation'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Button from '@mui/material/Button'
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 
 import ConfirmDocumentDialog from './ConfirmDocumentDialog'
 import DeleteDocumentDialog from './DeleteDocumentDialog'
 import { useProfile } from '@/hooks/auth'
+import client from '@/libs/api'
 
 const PreviewActions = ({ number }) => {
   const [confirmation, setConfirmation] = useState(false)
   const [deletion, setDeletion] = useState(false)
+  const [executed, setExecution] = useState(false)
   const { can } = useProfile()
 
   // Hooks
-  const { data } = useQuery({
-    queryKey: ['documents', number],
+  const { data, refetch } = useQuery({
+    queryKey: ['documents', number, executed],
     queryFn: async () => {
       const res = await client.get(`/documents/${number}`)
 
       return res.data
+    }
+  })
+
+
+  const mutation = useMutation({
+    mutationFn: async () => {
+      const res = await client.patch(`/documents/${data?.uuid}/exec`, {
+        "execution": "executed"
+      });
+
+      return res.data
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ predicate: () => true })
+      toast.success('اجرای سند با موفقیت انجام شد')
+      setOpen(false)
+    },
+    onError: e => {
+      toast.error('خطا در اجرای سند')
+      console.error(e)
     }
   })
 
@@ -112,6 +134,21 @@ const PreviewActions = ({ number }) => {
               className='capitalize'
             >
               فایل تایید
+            </Button>
+          )}
+
+          {can('change', 'document') && data?.execution != "executed" && (
+            <Button
+              fullWidth
+              color='secondary'
+              variant='tonal'
+              className='capitalize'
+              onClick={() => {
+                mutation.mutate()
+              }}
+              startIcon={<i className='tabler-play' />}
+            >
+              اجرای سند
             </Button>
           )}
 
