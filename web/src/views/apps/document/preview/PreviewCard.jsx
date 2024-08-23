@@ -50,7 +50,7 @@ import { transformObject } from '@/utils/request'
 const documentStatusObj = {
   pending: { color: 'secondary', icon: 'tabler-send', text: 'در انتظار تایید' },
   confirmed: { color: 'success', icon: 'tabler-check', text: 'تایید شده' },
-  "executed ": { color: 'success', icon: 'tabler-check', text: 'اجرا شده' },
+  executed: { color: 'success', icon: 'tabler-check', text: 'اجرا شده' },
   not_executed: { color: 'error', icon: 'tabler-x', text: 'اجرا نشده' },
   rejected: { color: 'error', icon: 'tabler-x', text: 'رد شده' }
 }
@@ -241,14 +241,14 @@ const PreviewCard = ({ number }) => {
                       </div>
                     </div>
                     <div className='flex items-center gap-2.5'>
-                      {data?.executed && (
+                      {data?.execution && (
                         <>
-                          <CustomAvatar skin='light' color={documentStatusObj[data?.executed]?.color} className='is-8 bs-8'>
-                            <i className={documentStatusObj[data?.executed]?.icon} />
+                          <CustomAvatar skin='light' color={documentStatusObj[data?.execution]?.color} className='is-8 bs-8'>
+                            <i className={documentStatusObj[data?.execution]?.icon} />
                           </CustomAvatar>
                           <div className='flex flex-col flex-wrap'>
                             <Typography variant='body2' className='font-medium'>
-                              {documentStatusObj[data?.executed].text}
+                              {documentStatusObj[data?.execution].text}
                             </Typography>
                           </div>
                         </>

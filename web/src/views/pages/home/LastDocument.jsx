@@ -55,7 +55,7 @@ const LastDocument = ({ }) => {
       <CardHeader title='آخرین سند' titleTypographyProps={{ fontSize: 25, fontWeight: '600' }} />
       <CardContent className='flex flex-col justify-between gap-7'>
         <Grid className='flex flex-col gap-6 is-full sm:is-[unset]'>
-          <Grid display={'flex'} flexDirection={'row'}>
+          <Grid container>
             <Grid items md={6} sm={12} lg={6}>{isLoading ? (
               <Skeleton variant='text'>
                 <Typography variant='h2'>#1000</Typography>
@@ -86,7 +86,7 @@ const LastDocument = ({ }) => {
               )}
             </Grid>
           </Grid>
-          <Grid display={'flex'} flexDirection={'row'}>
+          <Grid container>
             <Grid items md={6} sm={12} lg={6}>
               {isLoading ? (
                 <Skeleton variant='text'>
@@ -108,8 +108,7 @@ const LastDocument = ({ }) => {
               ) : (
                 <div className='flex flex-row gap-2.5  items-center'>
                   <Typography variant='h5'>تاریخ اجرا : </Typography>
-                  -
-                  {/* <Typography variant='h5'>{digitsEnToFa(data?.created_at ?? 0)}</Typography> */}
+                  <Typography variant='h5'>{digitsEnToFa(data?.exec_at ?? 0)}</Typography>
                 </div>
 
               )}
@@ -117,7 +116,7 @@ const LastDocument = ({ }) => {
           </Grid>
 
         </Grid>
-        <Grid display={'flex'} flexDirection={'row'}>
+        <Grid container>
           <Grid items md={6} sm={12} lg={6} className='flex items-center gap-2.5'>
             <div className='flex items-center gap-3'>
               {isLoading ? (

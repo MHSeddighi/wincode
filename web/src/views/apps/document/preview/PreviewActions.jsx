@@ -11,22 +11,22 @@ import { useParams } from 'next/navigation'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Button from '@mui/material/Button'
-import { useQuery } from '@tanstack/react-query'
-
-import axios from 'axios'
+import { useMutation, useQuery } from '@tanstack/react-query'
 
 import ConfirmDocumentDialog from './ConfirmDocumentDialog'
 import DeleteDocumentDialog from './DeleteDocumentDialog'
 import { useProfile } from '@/hooks/auth'
+import client from '@/libs/api'
 
 const PreviewActions = ({ number }) => {
   const [confirmation, setConfirmation] = useState(false)
   const [deletion, setDeletion] = useState(false)
+  const [executed, setExecution] = useState(false)
   const { can } = useProfile()
 
   // Hooks
   const { data, refetch } = useQuery({
-    queryKey: ['documents', number],
+    queryKey: ['documents', number, executed],
     queryFn: async () => {
       const res = await client.get(`/documents/${number}`)
 
@@ -34,15 +34,25 @@ const PreviewActions = ({ number }) => {
     }
   })
 
-  const execDocument = async () => {
-    const res = await axios.patch(`/documents/${data?.uuid}/exec`, {
-      "execution": "executed"
-    });
 
-    if (res) {
-      refetch()
+  const mutation = useMutation({
+    mutationFn: async () => {
+      const res = await client.patch(`/documents/${data?.uuid}/exec`, {
+        "execution": "executed"
+      });
+
+      return res.data
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ predicate: () => true })
+      toast.success('اجرای سند با موفقیت انجام شد')
+      setOpen(false)
+    },
+    onError: e => {
+      toast.error('خطا در اجرای سند')
+      console.error(e)
     }
-  }
+  })
 
   return (
     <>
@@ -127,13 +137,15 @@ const PreviewActions = ({ number }) => {
             </Button>
           )}
 
-          {can('change', 'document') && !data?.executed && (
+          {can('change', 'document') && data?.execution != "executed" && (
             <Button
               fullWidth
               color='secondary'
               variant='tonal'
               className='capitalize'
-              onClick={execDocument}
+              onClick={() => {
+                mutation.mutate()
+              }}
               startIcon={<i className='tabler-play' />}
             >
               اجرای سند
