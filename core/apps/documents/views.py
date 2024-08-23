@@ -316,8 +316,6 @@ class ExecDocumentView(generics.UpdateAPIView):
             raise serializers.ValidationError(
                 "امکان اجرای سند فقط در وضعیت تایید شده وجود دارد."
             )
-        instance.exec_at = datetime.now()
-        instance.save()
         serializer.save(instance=instance)
 
 

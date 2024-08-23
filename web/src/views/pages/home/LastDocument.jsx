@@ -108,9 +108,8 @@ const LastDocument = ({ }) => {
               ) : (
                 <div className='flex flex-row gap-2.5  items-center'>
                   <Typography variant='h5'>تاریخ اجرا : </Typography>
-                  <Typography variant='h5'>{digitsEnToFa(data?.exec_at ?? 0)}</Typography>
+                  <Typography variant='h5'>{digitsEnToFa(data?.exec_at ?? '-')}</Typography>
                 </div>
-
               )}
             </Grid>
           </Grid>

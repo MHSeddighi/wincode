@@ -11,18 +11,21 @@ import { useParams } from 'next/navigation'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Button from '@mui/material/Button'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import ConfirmDocumentDialog from './ConfirmDocumentDialog'
 import DeleteDocumentDialog from './DeleteDocumentDialog'
 import { useProfile } from '@/hooks/auth'
 import client from '@/libs/api'
+import { toast } from 'react-toastify'
+
 
 const PreviewActions = ({ number }) => {
   const [confirmation, setConfirmation] = useState(false)
   const [deletion, setDeletion] = useState(false)
   const [executed, setExecution] = useState(false)
   const { can } = useProfile()
+  const queryClient = useQueryClient()
 
   // Hooks
   const { data, refetch } = useQuery({
@@ -46,7 +49,6 @@ const PreviewActions = ({ number }) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ predicate: () => true })
       toast.success('اجرای سند با موفقیت انجام شد')
-      setOpen(false)
     },
     onError: e => {
       toast.error('خطا در اجرای سند')
@@ -137,11 +139,11 @@ const PreviewActions = ({ number }) => {
             </Button>
           )}
 
-          {can('change', 'document') && data?.execution != "executed" && (
+          {can('change', 'document') && data?.execution != "executed" && data?.status == 'confirmed' && (
             <Button
               fullWidth
-              color='secondary'
-              variant='tonal'
+              color='success'
+              variant='contained'
               className='capitalize'
               onClick={() => {
                 mutation.mutate()

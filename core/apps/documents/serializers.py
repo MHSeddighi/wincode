@@ -291,7 +291,11 @@ class DocumentConfirmSerializer(serializers.Serializer):
         return instance
 
 
-class DocumentExecSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Document
-        fields = ["execution"]
+class DocumentExecSerializer(serializers.Serializer):
+    execution = serializers.CharField()
+
+    def update(self, instance, validated_data):
+        instance.execution = validated_data.get("execution", instance.execution)
+        instance.exec_at = timezone.now()
+        instance.save()
+        return instance
