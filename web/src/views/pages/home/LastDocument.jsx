@@ -56,7 +56,7 @@ const LastDocument = ({ }) => {
       <CardContent className='flex flex-col justify-between gap-7'>
         <Grid className='flex flex-col gap-6 is-full sm:is-[unset]'>
           <Grid container>
-            <Grid items md={6} sm={12} lg={6}>{isLoading ? (
+            <Grid items md={6} sm={6} xs={12} lg={6} gap={30}>{isLoading ? (
               <Skeleton variant='text'>
                 <Typography variant='h2'>#1000</Typography>
               </Skeleton>
@@ -71,7 +71,7 @@ const LastDocument = ({ }) => {
               >{`شماره سند : ${data?.number ?? 0}#`}</Typography>
             )}
             </Grid>
-            <Grid items md={6} sm={12} lg={6} display={'flex'} alignItems={'center'}>
+            <Grid items md={6} sm={6} xs={12} lg={6} gap={30} display={'flex'} alignItems={'center'}>
               {isLoading ? (
                 <Skeleton variant='text'>
                   <Typography>وضعیت اجرا</Typography>
@@ -87,7 +87,7 @@ const LastDocument = ({ }) => {
             </Grid>
           </Grid>
           <Grid container>
-            <Grid items md={6} sm={12} lg={6}>
+            <Grid items md={6} sm={6} xs={12} lg={6} gap={30}>
               {isLoading ? (
                 <Skeleton variant='text'>
                   <Typography variant='h5'>۵۵:۵۵ ۵۵/۵۵/۵۵</Typography>
@@ -100,7 +100,7 @@ const LastDocument = ({ }) => {
 
               )}
             </Grid>
-            <Grid items md={6} sm={12} lg={6}>
+            <Grid items md={6} sm={6} xs={12} lg={6} gap={30}>
               {isLoading ? (
                 <Skeleton variant='text'>
                   <Typography variant='h5'>۵۵:۵۵ ۵۵/۵۵/۵۵</Typography>
@@ -117,7 +117,7 @@ const LastDocument = ({ }) => {
 
         </Grid>
         <Grid container>
-          <Grid items md={6} sm={12} lg={6} className='flex items-center gap-2.5'>
+          <Grid items md={6} sm={6} xs={12} lg={6} gap={30} className='flex items-center gap-2.5'>
             <div className='flex items-center gap-3'>
               {isLoading ? (
                 <Skeleton variant='circular'>
@@ -141,7 +141,7 @@ const LastDocument = ({ }) => {
               </div>
             </div>
           </Grid>
-          <Grid items md={6} sm={12} lg={6} className='flex items-center gap-4'>
+          <Grid items md={6} sm={6} xs={12} lg={6} gap={30} className='flex items-center gap-4'>
             <CustomAvatar skin='light' variant='rounded' color='primary' size={34}>
               <i className={classnames('tabler-number-123', 'text-[22px]')} />
             </CustomAvatar>
