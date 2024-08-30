@@ -17,3 +17,56 @@ export function transformObject(input) {
 
   return output
 }
+
+
+export function parseObject(input) {
+  const output = {}
+
+  for (const key in input) {
+    if (input.hasOwnProperty(key)) {
+      const [k, v] = key.split('__')
+
+      if (v === 'contains') {
+        output[k] = [input[key]]
+      } else if (v === 'in') {
+        output[k] = input[key].split(',')
+      } else {
+        output[k] = input[key]
+      }
+    }
+  }
+
+  return output
+}
+
+
+export function paramsToString(obj) {
+  return Object.entries(obj)
+    .map(([key, val]) => `${key}=${val}`)
+    .join('&')
+}
+
+
+export function createParams(pagination, sorting, filters) {
+  return {
+    page: pagination.pageIndex + 1,
+    size: pagination.pageSize,
+    ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
+    ...transformObject(filters)
+  }
+}
+
+
+export function parseParams(params) {
+  return {
+    pagination: {
+      pageIndex: params.page - 1,
+      pageSize: params.size
+    },
+    sorting: params.ordering.split(',').map(order => ({
+      id: order.replace(/^-/, ''),
+      desc: order.startsWith('-')
+    })),
+    filters: parseObject(Object.fromEntries(Object.entries(params).filter(([key]) => !['page', 'size', 'ordering'].includes(key))))
+  }
+}
