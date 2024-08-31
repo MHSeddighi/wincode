@@ -24,10 +24,7 @@ def generate_record(data):
         **data,
     }
 
-    return {
-        k: v if v else '-'
-        for k, v in to_render.items()
-    }
+    return {k: v if v else "-" for k, v in to_render.items()}
 
 
 def generate_document_file(document_data):
@@ -81,7 +78,8 @@ def generate_document_file(document_data):
     context["new_prefixes_virtual"] = [
         generate_record(prefix)
         for prefix in document_data["prefixes"]
-        if prefix["matched_status"] == "new_prefix" and prefix.get("matched_parent", None)
+        if prefix["matched_status"] == "new_prefix"
+        and prefix.get("matched_parent", None)
     ]
 
     doc = DocxTemplate("template.docx")
