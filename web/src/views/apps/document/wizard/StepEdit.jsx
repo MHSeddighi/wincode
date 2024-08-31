@@ -1,5 +1,5 @@
 // React Imports
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 // Next Imports
 
@@ -169,6 +169,20 @@ const StepEdit = ({ state, setState, showActions = true }) => {
 
     }
   }, [isFullScreen])
+
+  const escFunction = useCallback((event) => {
+    if (event.key === "Escape") {
+      setFullScreen(false)
+    }
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener("keydown", escFunction, false);
+
+    return () => {
+      document.removeEventListener("keydown", escFunction, false);
+    };
+  }, [escFunction]);
 
   return (
     <Grid >

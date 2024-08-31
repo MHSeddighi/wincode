@@ -17,13 +17,21 @@ const PrefixList = () => {
     document__status: 'confirmed'
   })
 
+  const [pagination, setPagination] = useState({
+    pageIndex: 0,
+    pageSize: 10
+  })
+
   return (
     <Grid container spacing={6}>
       <Grid item xs={12}>
-        <PrefixCard filters={filters} onFiltersChange={setFilters} />
+        <PrefixCard filters={filters} onFiltersChange={newFilters => {
+          setFilters(newFilters)
+          setPagination({ ...pagination, pageIndex: 0 })
+        }} />
       </Grid>
       <Grid item xs={12}>
-        <PrefixListTable filters={filters} />
+        <PrefixListTable filters={filters} pagination={pagination} setPagination={setPagination} />
       </Grid>
     </Grid>
   )

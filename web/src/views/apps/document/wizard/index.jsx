@@ -25,7 +25,7 @@ const CreateDocument = ({ open, setOpen, steps, onSubmit, initial }) => {
   }
 
   return (
-    <Dialog open={open} fullScreen onClose={handleClose}>
+    <Dialog open={open} fullScreen disableEscapeKeyDown onClose={handleClose}>
       {/* <DialogCloseButton onClick={() => setOpen(false)} disableRipple>
         <i className='tabler-x' />
       </DialogCloseButton> */}

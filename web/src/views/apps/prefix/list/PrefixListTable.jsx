@@ -30,39 +30,28 @@ import PagedListTable from '@/components/PagedListTable'
 import LazyLink from '@/components/LazyLink'
 import CustomTextField from '@core/components/mui/TextField'
 
-import { transformObject } from '@/utils/request'
+import { createParams, transformObject, paramsToString } from '@/utils/request'
 // Util Imports
 
 // Style Imports
 import client from '@/libs/api'
+import { usePathname, useRouter } from 'next/navigation'
 
 // Column Definitions
 const columnHelper = createColumnHelper()
 
-function createParams(obj) {
-  return Object.entries(obj)
-    .map(([key, val]) => `${key}=${val}`)
-    .join('&')
-}
 
-const PrefixListTable = ({ filters }) => {
-  const [pagination, setPagination] = useState({
-    pageIndex: 0,
-    pageSize: 10
-  })
+const PrefixListTable = ({ filters, pagination, setPagination }) => {
 
   const [sorting, setSorting] = useState([])
+  const router = useRouter()
+  const pathname = usePathname()
 
   const query = useQuery({
     queryKey: ['prefixes', pagination, sorting, filters],
     queryFn: async () => {
       const res = await client.get('/prefixes', {
-        params: {
-          page: pagination.pageIndex + 1,
-          size: pagination.pageSize,
-          ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
-          ...transformObject(filters)
-        }
+        params: createParams(pagination, sorting, filters)
       })
 
       return res.data
@@ -78,6 +67,11 @@ const PrefixListTable = ({ filters }) => {
       console.log(query.error)
     }
   }, [query.error])
+
+  // useEffect(() => {
+  //   const params = createParams(pagination, sorting, filters)
+  //   router.replace(`${pathname}?${paramsToString(params)}`, undefined, { shallow: true })
+  // }, [pagination, sorting, filters])
 
   const columns = useMemo(
     () => [
@@ -230,7 +224,7 @@ const PrefixListTable = ({ filters }) => {
             component={LazyLink}
             target='_blank'
             startIcon={<i className='tabler-printer' />}
-            href={`/api/prefixes/export?${createParams({
+            href={`/api/prefixes/export?${paramsToString({
               ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
               ...transformObject(filters)
             })}`}

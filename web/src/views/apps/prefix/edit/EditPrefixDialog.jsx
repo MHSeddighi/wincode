@@ -105,7 +105,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
 
     if (data?.state) {
       // if (!data?.region) {
-      //   newData = { ...newData, region: cities.filter(city => city.state === data.state)[0].region }
+        newData = { ...newData, region: cities.filter(city => city.state === data.state)[0].region }
       // }
 
       const myCities = getCities(data.state)[0]
@@ -235,7 +235,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
         setAlertOpen(true)
         onSubmit(getNewData({ ...results[0], prefixFound: true }))
       } else {
-        onSubmit(getNewData({ ...d, prefixFound: false }))
+        onSubmit(getNewData({ ...data, prefixFound: false }))
         setData((d) => ({ ...d, prefixFound: false }))
         setOpen(false)
       }
