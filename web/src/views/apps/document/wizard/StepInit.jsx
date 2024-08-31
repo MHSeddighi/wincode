@@ -20,7 +20,7 @@ import tableStyles from '@core/styles/table.module.css'
 
 const columnHelper = createColumnHelper()
 
-const StepInit = ({ state, setState }) => {
+const StepInit = ({ state, setState, hint }) => {
   const theme = useTheme()
   const [data, setData] = useState(state?.original?.map(r => ({ ...r, id: `${r.region}${r.code}` })) ?? [])
   const [isFullScreen, setFullScreen] = useState(false)
@@ -33,7 +33,7 @@ const StepInit = ({ state, setState }) => {
         return d;
     })
 
-    setState({ ...state, original: data, raw })
+    setState({ ...state, original: data, init: raw })
   }, [data, setState])
 
   const columns = useMemo(
@@ -138,6 +138,9 @@ const StepInit = ({ state, setState }) => {
 
   return (
     <Grid >
+      {hint && <Typography variant='body'>
+        {hint}
+      </Typography>}
       <div className='flex items-center justify-end gap-4 pb-4'>
         <Button
           variant='outlined'

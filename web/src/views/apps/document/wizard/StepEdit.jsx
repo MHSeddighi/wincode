@@ -22,7 +22,7 @@ import tableStyles from '@core/styles/table.module.css'
 
 const columnHelper = createColumnHelper()
 
-const StepEdit = ({ state, setState, showActions = true }) => {
+const StepEdit = ({ state, setState, showActions = true, hint }) => {
   const [currentRow, setCurrentRow] = useState(null)
   const [open, setOpen] = useState(false)
   const theme = useTheme()
@@ -36,7 +36,11 @@ const StepEdit = ({ state, setState, showActions = true }) => {
   }
 
   useEffect(() => {
-    setState({ ...state, raw: data })
+    const newData = data.filter(d => d.code && d.operator)
+
+    const allData = [...(state?.init ?? []), ...newData];
+
+    setState({ ...state, raw: newData, all: allData })
   }, [data, setState])
 
   const columns = useMemo(
@@ -186,6 +190,9 @@ const StepEdit = ({ state, setState, showActions = true }) => {
 
   return (
     <Grid >
+      {hint && <Typography variant='body'>
+        {hint}
+      </Typography>}
       <div className='flex items-center justify-end gap-4 pb-4'>
         <Button
           variant='outlined'

@@ -28,11 +28,11 @@ import client from '@/libs/api'
 
 const columnHelper = createColumnHelper()
 
-const StepSubmit = ({ state, setState }) => {
+const StepSubmit = ({ state, setState, hint }) => {
   const query = useQuery({
-    queryKey: ['compare', state?.raw],
+    queryKey: ['compare', state?.all],
     queryFn: async () => {
-      const res = await client.post('/documents/compare', { prefixes: state?.raw })
+      const res = await client.post('/documents/compare', { prefixes: state?.all })
 
       return res.data
     }
@@ -146,6 +146,9 @@ const StepSubmit = ({ state, setState }) => {
 
   return (
     <Grid>
+      {hint && <Typography variant='body'>
+        {hint}
+      </Typography>}
       {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'new_prefix').length && (
         <>
           <Divider className='my-4'>پیش شماره های جدید</Divider>

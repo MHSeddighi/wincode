@@ -151,6 +151,18 @@ class PrefixUpdateSerializer(serializers.Serializer):
     description = serializers.CharField(required=False, allow_blank=True)
 
 
+class PrefixDocParentSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    operator = serializers.CharField()
+    range_min = serializers.IntegerField()
+    range_max = serializers.IntegerField()
+    description = serializers.CharField(required=False, allow_blank=True)
+    range = serializers.SerializerMethodField()
+
+    def get_range(self, obj):
+        return f"{obj.range_min}-{obj.range_max}"
+
+
 class PrefixDocSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
     code = serializers.SerializerMethodField()
@@ -170,7 +182,7 @@ class PrefixDocSerializer(serializers.Serializer):
     range = serializers.SerializerMethodField()
 
     matched_status = serializers.CharField()
-    matched_parent = PrefixParentSerializer(required=False, allow_null=True)
+    matched_parent = PrefixDocParentSerializer(required=False, allow_null=True)
 
     def get_code(self, obj):
         return obj.code[0:4] if obj.region else obj.code
@@ -279,6 +291,8 @@ class DocumentUpdateSerializer(serializers.Serializer):
                         status = MatchStatus.LENGTH_FIX
                     else:
                         status = MatchStatus.NO_ACTION
+            elif not status:
+                status = MatchStatus.NEW_PREFIX
             Prefix.objects.create(
                 document=instance,
                 **{**prefix_data, "matched_parent": parent, "matched_status": status},

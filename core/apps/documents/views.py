@@ -374,7 +374,7 @@ class DocumentRemoveDoc(generics.GenericAPIView):
             prefix.matched_parent
             for prefix in instance.prefixes.all()
             if prefix.matched_status
-            in [MatchStatus.LENGTH_FIX, MatchStatus.EDIT_PREFIX]
+            in [MatchStatus.LENGTH_FIX, MatchStatus.EDIT_PREFIX, MatchStatus.NEW_PREFIX]
             if prefix.matched_parent
         ]
         serializer = self.get_serializer(prefixes, many=True)

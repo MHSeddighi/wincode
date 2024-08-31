@@ -384,7 +384,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 type='number'
                 placeholder='0'
                 value={data?.range_min}
-                onChange={e => setData({ ...data, range_min: e.target.value })}
+                onChange={e => setData({ ...data, range_min: parseInt(e.target.value) })}
                 InputProps={{ inputProps: { min: 0, max: 8 } }}
                 {...errors.range_min}
               />
@@ -396,7 +396,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 type='number'
                 placeholder='0'
                 value={data?.range_max}
-                onChange={e => setData({ ...data, range_max: e.target.value })}
+                onChange={e => setData({ ...data, range_max: parseInt(e.target.value) })}
                 InputProps={{ inputProps: { min: 0, max: 8 } }}
                 {...errors.range_max}
               />

@@ -94,6 +94,14 @@ const DocumentListTable = () => {
     }
   }, [query.error])
 
+  const onChangeFilters = e => {
+    setPagination({
+      pageIndex: 0,
+      pageSize: 10
+    })
+    setFilters({ ...filters, number__startswith: e.target.value })
+  }
+
   const handleInitDocument = async () => {
     try {
       const res = await client.post('/documents/init')
@@ -292,7 +300,7 @@ const DocumentListTable = () => {
           </div>
           <CustomTextField
             value={filters.number__startswith || ''}
-            onChange={e => setFilters({ ...filters, number__startswith: e.target.value })}
+            onChange={onChangeFilters}
             placeholder='فیلتر بر اساس شماره'
             className='is-[250px]'
           />

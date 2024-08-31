@@ -1,4 +1,5 @@
 import io
+from xmlrpc.client import boolean
 
 from docxtpl import DocxTemplate
 
@@ -16,12 +17,16 @@ target_mapping = {
 
 
 def generate_record(data):
-    print(data)
-    return {
+    to_render = {
         "target": target_mapping.get(data["center_name"], data["center_name"]),
         "scpc2": data["city"] if data["scpc"] == "SC1,2" else data["scpc"],
         "full_code": f"{data['region'] or ''}{data['code'] or ''}",
         **data,
+    }
+
+    return {
+        k: v if v else '-'
+        for k, v in to_render.items()
     }
 
 
@@ -72,6 +77,11 @@ def generate_document_file(document_data):
         generate_record(prefix)
         for prefix in document_data["prefixes"]
         if prefix["center_type"] == "IN"
+    ]
+    context["new_prefixes_virtual"] = [
+        generate_record(prefix)
+        for prefix in document_data["prefixes"]
+        if prefix["matched_status"] == "new_prefix" and prefix.get("matched_parent", None)
     ]
 
     doc = DocxTemplate("template.docx")

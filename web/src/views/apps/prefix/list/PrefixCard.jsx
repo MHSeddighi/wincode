@@ -134,13 +134,12 @@ const DocumentCard = ({ filters, onFiltersChange }) => {
             </Grid>
 
             <Grid item xs={12} sm={12}>
-              <Autocomplete
-                multiple
-                limitTags={4}
-                options={['LX', 'MOBILE', 'IN', 'CALL CENTER', 'FCP', 'SERVCO', 'MVNO']}
-                freeSolo
+              <AsyncAutocomplete
+                entity='prefixes'
+                field='center_type'
+                value={filters.center_type}
                 onChange={(e, value) => onFiltersChange({ ...filters, center_type: value })}
-                renderInput={params => <CustomTextField {...params} label='نوع مرکز' placeholder='نوع مرکز' />}
+                InputProps={{ label: 'نوع مرکز', placeholder: 'نوع مرکز' }}
               />
             </Grid>
 

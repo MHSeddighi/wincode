@@ -16,4 +16,4 @@ def get_dest(number, cit):
     query = [city["dest"] for city in cities.get(number, []) if city["city"] == cit]
     if query:
         return query[0]
-    return cities.get(number, [{"dest": "Not Found"}])[0]["dest"]
+    return cities.get(number, [{"dest": "-"}])[0]["dest"]

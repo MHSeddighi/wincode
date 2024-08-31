@@ -231,9 +231,9 @@ const PreviewCard = ({ id }) => {
                   </div>
                 </div>
                 <div className='flex flex-col gap-6'>
-                  <Typography variant='h5'>{`پیش شماره ${data?.region}${data?.code}`}</Typography>
+                  <Typography variant='h5'>{`پیش شماره ${data?.region || ''}${data?.code}`}</Typography>
                   <div className='flex flex-col gap-1'>
-                    <Typography color='text.primary'>{`کد: ${data?.region}`}</Typography>
+                    <Typography color='text.primary'>{`کد: ${data?.region || '-'}`}</Typography>
                     <Typography color='text.primary'>{`پیش شماره: ${data?.code}`}</Typography>
                   </div>
                 </div>

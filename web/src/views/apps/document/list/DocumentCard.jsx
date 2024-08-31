@@ -111,12 +111,12 @@ const DocumentCard = () => {
           {
             title: 'ورود اطلاعات',
             icon: 'tabler-transfer-in',
-            render: ({ state, setState }) => <StepInit state={state} setState={setState} />
+            render: ({ state, setState }) => <StepInit state={state} setState={setState} hint="سطر های زیر با موفقیت خوانده شدند." />
           },
           {
             title: 'ویرایش اطلاعات',
             icon: 'tabler-transfer-in',
-            render: ({ state, setState }) => <StepEdit state={state} setState={setState} />
+            render: ({ state, setState }) => <StepEdit state={state} setState={setState} hint="در صورتی که میخواهید پیش شماره هایی را به صورت دستی اضافه کنید، از این قسمت استفاده کنید." />
           },
           {
             title: 'تایید اطلاعات',
