@@ -6,7 +6,6 @@ import Card from '@mui/material/Card'
 import Grid from '@mui/material/Grid'
 import CardContent from '@mui/material/CardContent'
 import CardHeader from '@mui/material/CardHeader'
-import MenuItem from '@mui/material/MenuItem'
 
 import { Autocomplete, Collapse, IconButton } from '@mui/material'
 
@@ -16,13 +15,13 @@ import AsyncAutocomplete from '@/components/AsyncAutocomplete'
 
 import CustomTextField from '@core/components/mui/TextField'
 
-const DocumentCard = ({ filters, onFiltersChange }) => {
+const PrefixFiltersCard = ({ filters, onFiltersChange, title }) => {
   const [collapse, setCollapse] = useState(false)
 
   return (
     <Card>
       <CardHeader
-        title='فیلتر ها'
+        title={title}
         action={
           <IconButton size='small' aria-label='collapse' onClick={() => setCollapse(!collapse)}>
             <i className={classNames(collapse ? 'tabler-chevron-down' : 'tabler-chevron-up', 'text-xl')} />
@@ -38,6 +37,7 @@ const DocumentCard = ({ filters, onFiltersChange }) => {
                 limitTags={2}
                 options={[]}
                 freeSolo
+                value={filters.document__number}
                 onChange={(e, value) => onFiltersChange({ ...filters, document__number: value })}
                 renderInput={params => <CustomTextField {...params} label='سند' placeholder='شماره سند' />}
               />
@@ -118,6 +118,7 @@ const DocumentCard = ({ filters, onFiltersChange }) => {
                 limitTags={2}
                 options={[]}
                 freeSolo
+                value={filters.scpc}
                 onChange={(e, value) => onFiltersChange({ ...filters, scpc: value })}
                 renderInput={params => <CustomTextField {...params} label='SC/PC' placeholder='SC/PC' />}
               />
@@ -149,6 +150,7 @@ const DocumentCard = ({ filters, onFiltersChange }) => {
                 limitTags={4}
                 options={[]}
                 freeSolo
+                value={filters.full_code}
                 onChange={(e, value) => onFiltersChange({ ...filters, full_code: value })}
                 renderInput={params => <CustomTextField {...params} label='کد + پیش شماره' placeholder='کد + پیش شماره' />}
               />
@@ -170,4 +172,4 @@ const DocumentCard = ({ filters, onFiltersChange }) => {
   )
 }
 
-export default DocumentCard
+export default PrefixFiltersCard

@@ -41,9 +41,8 @@ import { usePathname, useRouter } from 'next/navigation'
 const columnHelper = createColumnHelper()
 
 
-const PrefixListTable = ({ filters, pagination, setPagination }) => {
+const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorting }) => {
 
-  const [sorting, setSorting] = useState([])
   const router = useRouter()
   const pathname = usePathname()
 
@@ -67,11 +66,6 @@ const PrefixListTable = ({ filters, pagination, setPagination }) => {
       console.log(query.error)
     }
   }, [query.error])
-
-  // useEffect(() => {
-  //   const params = createParams(pagination, sorting, filters)
-  //   router.replace(`${pathname}?${paramsToString(params)}`, undefined, { shallow: true })
-  // }, [pagination, sorting, filters])
 
   const columns = useMemo(
     () => [
