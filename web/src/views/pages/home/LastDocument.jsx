@@ -123,7 +123,7 @@ const LastDocument = ({ }) => {
                   <CustomAvatar skin='light' size={34} />
                 </Skeleton>
               ) : (
-                getAvatar({ avatar: data.creator.avatar, name: getFullName(data.creator) })
+                getAvatar({ avatar: data?.creator?.avatar, name: getFullName(data?.creator) })
               )}
               <div className='flex flex-col'>
                 {isLoading ? (
@@ -134,7 +134,7 @@ const LastDocument = ({ }) => {
                   </Skeleton>
                 ) : (
                   <Typography className='font-medium' color='text.primary'>
-                    {getFullName(data.creator)}
+                    {getFullName(data?.creator)}
                   </Typography>
                 )}
               </div>

@@ -18,17 +18,21 @@ import MenuItem from '@mui/material/MenuItem'
 import Button from '@mui/material/Button'
 
 // Hook Imports
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { useSettings } from '@core/hooks/useSettings'
 import { removeToken } from '@/libs/auth'
 import { getInitials } from '@/utils/getInitials'
 import { getFullName } from '@/utils/name'
 import client from '@/libs/api'
+import ChangePassDialog from '@/views/apps/auth/wizards/ChangePassDialog'
+
 
 const UserDropdown = () => {
   // States
   const [open, setOpen] = useState(false)
+  const [showPassDialog, setShowPassDialog] = useState(false)
+
   const queryClient = useQueryClient()
 
   const profileQuery = useQuery({
@@ -70,8 +74,13 @@ const UserDropdown = () => {
     router.push('/login')
   }
 
+  const handleUserChangePassword = async () => {
+    setShowPassDialog(true)
+  }
+
   return (
     <>
+      <ChangePassDialog showPassDialog={showPassDialog} setShowPassDialog={setShowPassDialog} />
       <Avatar
         ref={anchorRef}
         alt={!!profileQuery.data ? getFullName(profileQuery.data) : 'User'}
@@ -114,6 +123,19 @@ const UserDropdown = () => {
                       </Typography>
                       {/* <Typography variant='caption'>مدیر سیستم</Typography> */}
                     </div>
+                  </div>
+                  <Divider className='mlb-1' />
+                  <div className='flex items-center plb-2 pli-3' tabIndex={-1}>
+                    <Button
+                      fullWidth
+                      variant='contained'
+                      color='primary'
+                      size='small'
+                      onClick={handleUserChangePassword}
+                      sx={{ '& .MuiButton-endIcon': { marginInlineStart: 1.5 } }}
+                    >
+                      تغییر رمز کاربری
+                    </Button>
                   </div>
                   <Divider className='mlb-1' />
                   <div className='flex items-center plb-2 pli-3'>
