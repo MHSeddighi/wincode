@@ -1,15 +1,14 @@
 from django.utils import timezone
 from rest_framework import serializers
-from rest_framework.serializers import ValidationError
+
 from utils.helpdest import get_dest
 from utils.serializers import (
     JalaliDateField,
     JalaliDateTimeField,
     NormalizedCharField,
 )
-
-from ..prefixes.models import MatchStatus, Prefix
 from .models import Document
+from ..prefixes.models import MatchStatus, Prefix
 
 
 class PrefixRange(serializers.Serializer):
@@ -43,9 +42,11 @@ class DocumentListSerializer(serializers.Serializer):
     number = serializers.IntegerField()
     uuid = serializers.UUIDField()
     signed_at = JalaliDateTimeField()
+    exec_at = JalaliDateTimeField()
     created_at = JalaliDateTimeField()
     creator = UserSerializer()
     status = serializers.CharField()
+    state = serializers.CharField()
     execution = serializers.CharField()
     data_file = serializers.FileField()
     signed_file = serializers.FileField()
@@ -55,6 +56,7 @@ class DocumentDetailSerializer(serializers.Serializer):
     number = serializers.IntegerField()
     uuid = serializers.UUIDField()
     signed_at = JalaliDateTimeField()
+    exec_at = JalaliDateTimeField()
     created_at = JalaliDateTimeField()
     creator = UserSerializer()
     status = serializers.CharField()

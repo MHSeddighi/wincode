@@ -4,11 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e4b3ac80-e16b-4191-8c40-30fcd2921ca2" name="Changes" comment="Change DB default of execution to executed">
+    <list default="true" id="e4b3ac80-e16b-4191-8c40-30fcd2921ca2" name="Changes" comment="Add matchpdf django management command">
+      <change afterPath="$PROJECT_DIR$/apps/management/management/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/apps/management/management/commands/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/apps/management/management/commands/matchpdf.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/prefix/list/PrefixCard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/prefix/list/PrefixCard.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/prefix/list/PrefixListTable.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/prefix/list/PrefixListTable.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/prefix/list/index.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/prefix/list/index.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/documents/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/documents/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/documents/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/documents/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/document/list/DocumentListTable.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/document/list/DocumentListTable.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/document/preview/PreviewCard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/document/preview/PreviewCard.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/document/wizard/Wizard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/document/wizard/Wizard.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,7 +41,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Django Server.core.executor": "Debug",
+    "Django Server.core.executor": "Run",
     "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
@@ -108,7 +114,8 @@
       <workItem from="1725113666484" duration="4000" />
       <workItem from="1725113735191" duration="9000" />
       <workItem from="1725113804835" duration="35000" />
-      <workItem from="1725113855321" duration="12378000" />
+      <workItem from="1725113855321" duration="13058000" />
+      <workItem from="1725391823486" duration="10763000" />
     </task>
     <task id="LOCAL-00001" summary="Change DB default of execution to executed">
       <option name="closed" value="true" />
@@ -126,7 +133,15 @@
       <option name="project" value="LOCAL" />
       <updated>1725141932242</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Add matchpdf django management command">
+      <option name="closed" value="true" />
+      <created>1725567007234</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1725567007234</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -146,13 +161,21 @@
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_CLEANUP_BEFORE_PROJECT_COMMIT" value="true" />
     <MESSAGE value="Change DB default of execution to executed" />
-    <option name="LAST_COMMIT_MESSAGE" value="Change DB default of execution to executed" />
+    <MESSAGE value="Add matchpdf django management command" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add matchpdf django management command" />
     <option name="OPTIMIZE_IMPORTS_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="REFORMAT_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="REARRANGE_BEFORE_PROJECT_COMMIT" value="true" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/apps/documents/models.py</url>
+          <line>80</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
       <default-breakpoints>
         <breakpoint type="python-exception">
           <properties notifyOnTerminate="true" exception="BaseException">

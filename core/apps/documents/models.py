@@ -77,6 +77,11 @@ class Document(models.Model):
         verbose_name="منبع",
     )
 
+    def state(self):
+        if self.execution == Document.Execution.EXECUTED:
+            return self.execution
+        return self.status
+
     class Meta:
         verbose_name = "سند"
         verbose_name_plural = "اسناد"

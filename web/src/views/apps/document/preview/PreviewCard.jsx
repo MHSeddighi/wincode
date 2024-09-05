@@ -250,6 +250,9 @@ const PreviewCard = ({ number }) => {
                             <Typography variant='body2' className='font-medium'>
                               {documentStatusObj[data?.execution].text}
                             </Typography>
+                            {data?.execution === 'executed' && data?.exec_at && (
+                              <Typography variant='body2'>{digitsEnToFa(data.exec_at)}</Typography>
+                            )}
                           </div>
                         </>
                       )}

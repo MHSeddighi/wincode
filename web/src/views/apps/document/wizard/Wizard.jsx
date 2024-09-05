@@ -83,13 +83,7 @@ const Wizard = ({ steps, initial, onSubmit, handleClose }) => {
   const handleNext = () => {
     if (activeStep === steps.length - 1) {
       if (onSubmit) {
-        if (state?.raw.length > 0) {
-          // console.log(state)
           onSubmit(state)
-        } else {
-          toast.error('هیچ پیش شماره ای وارد نشده است.')
-        }
-
       }
 
       return

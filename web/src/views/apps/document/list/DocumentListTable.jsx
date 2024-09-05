@@ -49,7 +49,8 @@ import { transformObject } from '@/utils/request'
 const documentStatusObj = {
   pending: { color: 'secondary', icon: 'tabler-send', text: 'در انتظار تایید' },
   confirmed: { color: 'success', icon: 'tabler-check', text: 'تایید شده' },
-  rejected: { color: 'error', icon: 'tabler-x', text: 'رد شده' }
+  executed: { color: 'success', icon: 'tabler-checks', text: 'اجرا شده' },
+  rejected: { color: 'error', icon: 'tabler-x', text: 'رد شده' },
 }
 
 // Column Definitions
@@ -158,22 +159,31 @@ const DocumentListTable = () => {
             title={
               <div>
                 <Typography variant='body2' component='span' className='text-inherit'>
-                  {documentStatusObj[row.original.status].text}
+                  {documentStatusObj[row.original.state].text}
                 </Typography>
-                {row.original.status === 'confirmed' && (
+                {row.original.state === 'confirmed' && row.original.signed_at && (
                   <>
                     <br />
                     <Typography variant='body2' component='span' className='text-inherit'>
                       تاریخ امضا:
                     </Typography>{' '}
-                    {row.original.signed_at}
+                    {digitsEnToFa(row.original.signed_at)}
+                  </>
+                )}
+                {row.original.state === 'executed' && row.original.exec_at && (
+                  <>
+                    <br />
+                    <Typography variant='body2' component='span' className='text-inherit'>
+                      تاریخ اجرا:
+                    </Typography>{' '}
+                    {digitsEnToFa(row.original.exec_at)}
                   </>
                 )}
               </div>
             }
           >
-            <CustomAvatar skin='light' color={documentStatusObj[row.original.status].color} size={28}>
-              <i className={classnames('bs-4 is-4', documentStatusObj[row.original.status].icon)} />
+            <CustomAvatar skin='light' color={documentStatusObj[row.original.state].color} size={28}>
+              <i className={classnames('bs-4 is-4', documentStatusObj[row.original.state].icon)} />
             </CustomAvatar>
           </Tooltip>
         )
