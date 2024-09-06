@@ -18,7 +18,7 @@ import MenuItem from '@mui/material/MenuItem'
 import Button from '@mui/material/Button'
 
 // Hook Imports
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { useSettings } from '@core/hooks/useSettings'
 import { removeToken } from '@/libs/auth'
@@ -26,7 +26,6 @@ import { getInitials } from '@/utils/getInitials'
 import { getFullName } from '@/utils/name'
 import client from '@/libs/api'
 import ChangePassDialog from '@/views/apps/auth/wizards/ChangePassDialog'
-
 
 const UserDropdown = () => {
   // States
@@ -125,19 +124,11 @@ const UserDropdown = () => {
                     </div>
                   </div>
                   <Divider className='mlb-1' />
-                  <div className='flex items-center plb-2 pli-3' tabIndex={-1}>
-                    <Button
-                      fullWidth
-                      variant='contained'
-                      color='primary'
-                      size='small'
-                      onClick={handleUserChangePassword}
-                      sx={{ '& .MuiButton-endIcon': { marginInlineStart: 1.5 } }}
-                    >
-                      تغییر رمز کاربری
-                    </Button>
-                  </div>
-                  <Divider className='mlb-1' />
+                  <MenuItem className='mli-2 gap-3' onClick={handleUserChangePassword}>
+                    <i className='tabler-key text-[22px]' />
+                    <Typography color='text.primary'>تغییر رمز عبور</Typography>
+                  </MenuItem>
+                  {/*<Divider className='mlb-1' />*/}
                   <div className='flex items-center plb-2 pli-3'>
                     <Button
                       fullWidth
