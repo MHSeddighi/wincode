@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e4b3ac80-e16b-4191-8c40-30fcd2921ca2" name="Changes" comment="Add matchpdf django management command" />
+    <list default="true" id="e4b3ac80-e16b-4191-8c40-30fcd2921ca2" name="Changes" comment="Add matchpdf django management command">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/documents/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/documents/views.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -104,7 +107,7 @@
       <workItem from="1725113735191" duration="9000" />
       <workItem from="1725113804835" duration="35000" />
       <workItem from="1725113855321" duration="13058000" />
-      <workItem from="1725391823486" duration="14916000" />
+      <workItem from="1725391823486" duration="16260000" />
     </task>
     <task id="LOCAL-00001" summary="Change DB default of execution to executed">
       <option name="closed" value="true" />

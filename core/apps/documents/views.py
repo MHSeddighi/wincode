@@ -1,5 +1,4 @@
 import io
-from datetime import datetime
 
 import jdatetime
 import pandas as pd
@@ -7,12 +6,13 @@ from django.db import models
 from django.http import HttpResponse, JsonResponse
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, mixins, views
+from rest_framework.exceptions import ValidationError
+
 from utils.normalizers import persian_normalize
 from utils.office import generate_document_file
-
-from ..prefixes.models import MatchCase, MatchStatus, Prefix
 from . import serializers
 from .models import Document
+from ..prefixes.models import MatchCase, MatchStatus, Prefix
 
 
 class ParseDocument(views.APIView):
@@ -57,7 +57,7 @@ class ParseDocument(views.APIView):
             status__in=[Document.Status.PENDING]
         ).first()
         if existing_document:
-            raise serializers.ValidationError(
+            raise ValidationError(
                 "ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است."
             )
 
@@ -209,7 +209,7 @@ class CreateDocument(generics.CreateAPIView):
             status__in=[Document.Status.PENDING]
         ).first()
         if existing_document:
-            raise serializers.ValidationError(
+            raise ValidationError(
                 "ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است."
             )
 
@@ -229,14 +229,14 @@ class UpdateDocument(generics.UpdateAPIView):
     def perform_update(self, serializer):
         instance = self.get_object()
         if instance.status != Document.Status.INITIATED:
-            raise serializers.ValidationError(
+            raise ValidationError(
                 "امکان ویرایش سند فقط در وضعیت ابتدایی وجود دارد."
             )
         existing_document = Document.objects.filter(
             status__in=[Document.Status.PENDING]
         ).first()
         if existing_document:
-            raise serializers.ValidationError(
+            raise ValidationError(
                 "ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است."
             )
 
@@ -282,10 +282,44 @@ class ComparePrefixes(views.APIView):
                 "matched_parent": None,
             }
 
+    def compare_prefix_parent(self, prefix_data):
+        parent_id = (prefix_data.get("matched_parent", None) or {"id": None}).get(
+            "id"
+        )
+        status = prefix_data.get("matched_status", None)
+        if parent_id:
+            parent = Prefix.objects.get(id=parent_id)
+            parent_serializer = serializers.PrefixParentSerializer()
+
+            if not status:
+                oc = parent.operator != prefix_data.get("operator")
+                rc = parent.range_min != prefix_data.get(
+                    "range_min"
+                ) or parent.range_max != prefix_data.get("range_max")
+
+                if oc and rc:
+                    status = MatchStatus.NEW_PREFIX
+                elif oc:
+                    status = MatchStatus.OPERATOR_CHANGE
+                elif rc:
+                    status = MatchStatus.LENGTH_FIX
+                else:
+                    status = MatchStatus.NO_ACTION
+
+            return {
+                "matched_status": status,
+                "matched_parent": parent_serializer.to_representation(instance=parent),
+            }
+        else:
+            raise ValidationError("Parent not found.")
+
     def post(self, request):
         prefixes = []
         for prefix in request.data["prefixes"]:
-            prefixes.append({**prefix, **self.compare_prefix(prefix)})
+            if prefix.get('matched_parent', None):
+                prefixes.append({**prefix, **self.compare_prefix_parent(prefix)})
+            else:
+                prefixes.append({**prefix, **self.compare_prefix(prefix)})
         return JsonResponse({"prefixes": prefixes})
 
 
@@ -298,7 +332,7 @@ class ConfirmDocumentView(generics.UpdateAPIView):
     def perform_update(self, serializer):
         instance = self.get_object()
         if instance.status != Document.Status.PENDING:
-            raise serializers.ValidationError(
+            raise ValidationError(
                 "امکان تایید سند فقط در وضعیت انتظار وجود دارد."
             )
         serializer.save(instance=instance)
@@ -313,7 +347,7 @@ class ExecDocumentView(generics.UpdateAPIView):
     def perform_update(self, serializer):
         instance = self.get_object()
         if instance.status != Document.Status.CONFIRMED:
-            raise serializers.ValidationError(
+            raise ValidationError(
                 "امکان اجرای سند فقط در وضعیت تایید شده وجود دارد."
             )
         serializer.save(instance=instance)
@@ -327,7 +361,7 @@ class DeleteDocument(generics.DestroyAPIView):
 
     def perform_destroy(self, instance):
         if instance.number != Document.objects.max_number():
-            raise serializers.ValidationError(
+            raise ValidationError(
                 "امکان حذف سند فقط برای آخرین سند وجود دارد."
             )
 
