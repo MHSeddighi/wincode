@@ -7,9 +7,8 @@
     <list default="true" id="e4b3ac80-e16b-4191-8c40-30fcd2921ca2" name="Changes" comment="Add matchpdf django management command">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/prefixes/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/prefixes/filters.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web/src/utils/request.js" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/utils/request.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../web/src/views/apps/prefix/edit/EditPrefixDialog.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/prefix/edit/EditPrefixDialog.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/prefix/list/PrefixCard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/prefix/list/PrefixCard.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../web/src/views/pages/home/index.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/pages/home/index.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -110,7 +109,7 @@
       <workItem from="1725113735191" duration="9000" />
       <workItem from="1725113804835" duration="35000" />
       <workItem from="1725113855321" duration="13058000" />
-      <workItem from="1725391823486" duration="12961000" />
+      <workItem from="1725391823486" duration="14590000" />
     </task>
     <task id="LOCAL-00001" summary="Change DB default of execution to executed">
       <option name="closed" value="true" />
@@ -172,6 +171,7 @@
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_CLEANUP_BEFORE_PROJECT_COMMIT" value="true" />
     <MESSAGE value="Change DB default of execution to executed" />
+    <MESSAGE value="Fix search query in edit prefix dialog" />
     <MESSAGE value="Add matchpdf django management command" />
     <option name="LAST_COMMIT_MESSAGE" value="Add matchpdf django management command" />
     <option name="OPTIMIZE_IMPORTS_BEFORE_PROJECT_COMMIT" value="true" />

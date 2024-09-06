@@ -15,7 +15,6 @@ import Typography from '@mui/material/Typography'
 import { DialogContentText, useTheme } from '@mui/material'
 
 // Component Imports
-
 import { toast } from 'react-toastify'
 
 import DialogCloseButton from '@/components/DialogCloseButton'
@@ -84,9 +83,6 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     let newData = data
 
     if (data?.state) {
-      // if (!data?.region) {
-        newData = { ...newData, region: cities.filter(city => city.state === data.state)[0].region }
-      // }
 
       const myCities = getCities(data.state)[0]
 
@@ -136,61 +132,61 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
         id: prevData.id,
         operator: prevData.operator,
         range_min: prevData.range_min,
-        range_max: prevData.range_max,
+        range_max: prevData.range_max
       }
 
       newData = {
         ...newData,
-        matched_parent,
+        matched_parent
       }
     }
 
-    newData.matched_status = undefined;
+    newData.matched_status = undefined
 
-    console.log({newData});
+    console.log({ newData })
 
     return newData
   }
 
   const handleSubmit = async (e, { callFrom = 'submit' }) => {
-    e.preventDefault();
-    e.stopPropagation();
+    e.preventDefault()
+    e.stopPropagation()
 
     switch (callFrom) {
       case 'submit':
-        onSubmitForm();
-        break;
+        onSubmitForm()
+        break
       case 'search':
-        onSearchClicked();
-        break;
+        onSearchClicked()
+        break
     }
   }
 
-  const handleReset = (e) => {
-    e.preventDefault();
+  const handleReset = e => {
+    e.preventDefault()
     setData(data => ({
-      "id": data.id,
-      "document": {},
-      "code": "",
-      "region": "",
-      "state": "",
-      "city": "",
-      "operator": "",
-      "system_type": "",
-      "center_type": "",
-      "center_name": "",
-      "scpc": "",
-      "range_min": 0,
-      "range_max": 0,
-      "description": "",
-      "prefixFound": false
+      id: data.id,
+      document: {},
+      code: '',
+      region: '',
+      state: '',
+      city: '',
+      operator: '',
+      system_type: '',
+      center_type: '',
+      center_name: '',
+      scpc: '',
+      range_min: 0,
+      range_max: 0,
+      description: '',
+      prefixFound: false
     }))
     setParams({})
     setChecked(false)
   }
 
   const onSubmitForm = async () => {
-    var p = getParams();
+    var p = getParams()
 
     if (checked) {
       onSubmit(getNewData())
@@ -198,16 +194,17 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     } else if (p?.code || p?.region) {
       setSubmitLoading(true)
 
-      const res = await client.get('/prefixes', {
-        params: {
-          page: 1,
-          size: 1,
-          ...getParams()
-        }
-      }).finally(() => {
-        setSubmitLoading(false)
-      });
-
+      const res = await client
+        .get('/prefixes', {
+          params: {
+            page: 1,
+            size: 1,
+            ...getParams()
+          }
+        })
+        .finally(() => {
+          setSubmitLoading(false)
+        })
 
       const results = res.data?.results ?? []
 
@@ -218,14 +215,13 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
         onSubmit(getNewData({ ...results[0], prefixFound: true }))
       } else {
         onSubmit(getNewData({ ...data, prefixFound: false }))
-        setData((d) => ({ ...d, prefixFound: false }))
+        setData(d => ({ ...d, prefixFound: false }))
         setOpen(false)
       }
     } else {
       onSubmit(getNewData())
       setOpen(false)
     }
-
   }
 
   const onSearchClicked = async () => {
@@ -235,7 +231,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
         size: 1,
         ...getParams()
       }
-    });
+    })
 
     const results = res.data?.results ?? []
 
@@ -244,9 +240,20 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
       setChecked(true)
       setAlertOpen(true)
     } else {
-      setData((d) => ({ ...d, prefixFound: false }))
+      setData(d => ({ ...d, prefixFound: false }))
       toast.error('پیش شماره ای با این کد وجود ندارد')
     }
+  }
+
+  const onStateChange = newState => {
+    const newData = { ...data, state: newState }
+    const region = cities.filter(city => city.state === newState)[0]?.region
+
+    if (region) {
+      newData.region = region
+    }
+
+    setData(newData)
   }
 
   return (
@@ -331,7 +338,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 label='استان'
                 disabled={data?.prefixFound || false}
                 value={data?.state || ''}
-                onChange={e => setData({ ...data, state: e.target.value })}
+                onChange={e => onStateChange(e.target.value)}
               >
                 {cities
                   .map(city => city.state)

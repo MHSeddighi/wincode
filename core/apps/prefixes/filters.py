@@ -6,6 +6,7 @@ from .models import Prefix
 
 class PrefixFilter(django_filters.FilterSet):
     full_code__contains = django_filters.CharFilter(method="filter_full_code_contains")
+    full_code__startswith = django_filters.CharFilter(method="filter_full_code_startswith")
     full_code__in = django_filters.CharFilter(method="filter_full_code_in")
     full_code = django_filters.CharFilter(method="filter_full_code")
 
@@ -24,6 +25,11 @@ class PrefixFilter(django_filters.FilterSet):
             full_code=value
         )
 
+    def filter_full_code_startswith(self, queryset, name, value):
+        return queryset.annotate(full_code=Concat("region", "code")).filter(
+            full_code__startswith=value
+        )
+
     class Meta:
         model = Prefix
         fields = {
@@ -33,8 +39,8 @@ class PrefixFilter(django_filters.FilterSet):
             "range_min": ["exact"],
             "range_max": ["exact"],
             "is_active": ["exact"],
-            "region": ["exact", "in", "contains"],
-            "code": ["exact", "in", "contains"],
+            "region": ["exact", "in", "contains", "startswith"],
+            "code": ["exact", "in", "contains", "startswith"],
             "state": ["exact", "in", "contains"],
             "city": ["exact", "in", "contains"],
             "scpc": ["exact", "in", "contains"],

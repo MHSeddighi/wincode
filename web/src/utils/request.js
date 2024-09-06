@@ -1,3 +1,5 @@
+const STARTSWITH_FIELDS = ['code', 'region', 'full_code']
+
 export function transformObject(input) {
   const output = {}
 
@@ -5,7 +7,11 @@ export function transformObject(input) {
     if (input.hasOwnProperty(key)) {
       if (Array.isArray(input[key])) {
         if (input[key].length === 1) {
-          output[`${key}__contains`] = input[key][0]
+          if (STARTSWITH_FIELDS.includes(key)) {
+            output[`${key}__startswith`] = input[key][0]
+          } else {
+            output[`${key}__contains`] = input[key][0]
+          }
         } else {
           output[`${key}__in`] = input[key].join(',')
         }
@@ -18,7 +24,6 @@ export function transformObject(input) {
   return output
 }
 
-
 export function parseObject(input) {
   const output = {}
 
@@ -26,6 +31,8 @@ export function parseObject(input) {
     if (input.hasOwnProperty(key)) {
       if (key.endsWith('__contains')) {
         output[key.replace(/__contains$/gm, '')] = [input[key]]
+      } else if (key.endsWith('__startswith')) {
+        output[key.replace(/__startswith$/gm, '')] = [input[key]]
       } else if (key.endsWith('__in')) {
         output[key.replace(/__in$/gm, '')] = input[key].split(',')
       } else {
@@ -37,13 +44,11 @@ export function parseObject(input) {
   return output
 }
 
-
 export function paramsToString(obj) {
   return Object.entries(obj)
     .map(([key, val]) => `${key}=${val}`)
     .join('&')
 }
-
 
 export function createParams(pagination, sorting, filters) {
   return {
@@ -54,17 +59,18 @@ export function createParams(pagination, sorting, filters) {
   }
 }
 
-
 export function parseParams(params) {
   return {
     pagination: {
       pageIndex: params.page - 1,
       pageSize: params.size
     },
-    sorting: (params.ordering).split(',').map(order => ({
+    sorting: params.ordering.split(',').map(order => ({
       id: order.replace(/^-/, ''),
       desc: order.startsWith('-')
     })),
-    filters: parseObject(Object.fromEntries(Object.entries(params).filter(([key]) => !['page', 'size', 'ordering'].includes(key))))
+    filters: parseObject(
+      Object.fromEntries(Object.entries(params).filter(([key]) => !['page', 'size', 'ordering'].includes(key)))
+    )
   }
 }
