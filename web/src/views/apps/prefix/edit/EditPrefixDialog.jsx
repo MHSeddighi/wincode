@@ -12,11 +12,9 @@ import DialogContent from '@mui/material/DialogContent'
 import DialogActions from '@mui/material/DialogActions'
 import MenuItem from '@mui/material/MenuItem'
 import Typography from '@mui/material/Typography'
-import LinearProgress from '@mui/material/LinearProgress'
 import { DialogContentText, useTheme } from '@mui/material'
 
 // Component Imports
-import { useQuery } from '@tanstack/react-query'
 
 import { toast } from 'react-toastify'
 
@@ -82,24 +80,6 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     setErrors(newErrors)
   }, [data])
 
-  const query = useQuery({
-    enabled: false,
-    queryKey: ['editCurrentPrefix', params],
-    queryFn: async () => {
-      const res = await client.get('/prefixes', {
-        params: {
-          page: 1,
-          size: 1,
-          ...params
-        }
-      })
-
-      return res.data
-    },
-
-    // placeholderData: keepPreviousData
-  })
-
   useEffect(() => {
     let newData = data
 
@@ -129,13 +109,15 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   const getParams = () => {
     var paramData = {}
 
-    if (data?.code) {
-      paramData = { ...paramData, code: data?.code }
-    }
+    // if (data?.code) {
+    //   paramData = { ...paramData, code: data?.code }
+    // }
+    //
+    // if (data?.region) {
+    //   paramData = { ...paramData, region: data?.region }
+    // }
 
-    if (data?.region) {
-      paramData = { ...paramData, region: data?.region }
-    }
+    paramData = { full_code: `${data?.region || ''}${data?.code || ''}` }
 
     setParams(paramData)
 
@@ -284,7 +266,12 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           برای ذخیره روی دکمه تایید کلیک کنید
         </Typography>
       </DialogTitle>
-      <form onSubmit={e => { e.preventDefault(); e.stopPropagation(); }}>
+      <form
+        onSubmit={e => {
+          e.preventDefault()
+          e.stopPropagation()
+        }}
+      >
         <DialogContent className='overflow-visible pbs-0 sm:pli-16'>
           <Grid container spacing={5}>
             <Grid item xs={12}>
@@ -331,7 +318,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 color='primary'
                 type='button'
                 disabled={checked || !data?.code || data?.prefixFound}
-                onClick={(e) => handleSubmit(e, { callFrom: 'search' })}
+                onClick={e => handleSubmit(e, { callFrom: 'search' })}
               >
                 جستجو
               </Button>
@@ -365,15 +352,19 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                   value={data?.city || ''}
                   onChange={e => setData({ ...data, city: e.target.value })}
                 >
-                  {(data?.city && data?.city != '') && <MenuItem key={0} value={data?.city}>
-                    {data?.city}
-                  </MenuItem>}
-                  {getCities(data?.state).map((city, index) => (
-                    data?.city != city && <MenuItem key={index + 1} value={city}>
-                      {city}
+                  {data?.city && data?.city != '' && (
+                    <MenuItem key={0} value={data?.city}>
+                      {data?.city}
                     </MenuItem>
-                  ))}
-
+                  )}
+                  {getCities(data?.state).map(
+                    (city, index) =>
+                      data?.city != city && (
+                        <MenuItem key={index + 1} value={city}>
+                          {city}
+                        </MenuItem>
+                      )
+                  )}
                 </CustomTextField>
               </Grid>
             )}
@@ -428,7 +419,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 value={data?.center_type || ''}
                 onChange={e => setData({ ...data, center_type: e.target.value })}
               >
-                {["LX", "MOBILE", "IN", "CALL CENTER", "FCP", "SERVCO", "MVNO"].map((type, index) => (
+                {['LX', 'MOBILE', 'IN', 'CALL CENTER', 'FCP', 'SERVCO', 'MVNO'].map((type, index) => (
                   <MenuItem key={index} value={type}>
                     {type}
                   </MenuItem>
@@ -437,15 +428,21 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
             </Grid>
           </Grid>
         </DialogContent>
-        {query.isFetching && <LinearProgress />}
+        {/*{query.isFetching && <LinearProgress />}*/}
         <DialogActions className='justify-start pbs-0 sm:pbe-16 sm:pli-16'>
-          <Button className="ml-auto" variant='outlined' color='primary' type='button' onClick={handleReset}>
+          <Button className='ml-auto' variant='outlined' color='primary' type='button' onClick={handleReset}>
             بازگردانی
           </Button>
           <Button variant='tonal' color='secondary' type='reset' onClick={handleClose}>
             انصراف
           </Button>
-          <Button variant='tonal' color='success' type='submit' disabled={!isEmpty(errors) || submitLoading} onClick={(e) => handleSubmit(e, { callFrom: 'submit' })}>
+          <Button
+            variant='tonal'
+            color='success'
+            type='submit'
+            disabled={!isEmpty(errors) || submitLoading}
+            onClick={e => handleSubmit(e, { callFrom: 'submit' })}
+          >
             تایید
           </Button>
         </DialogActions>
@@ -478,7 +475,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
           <Button onClick={() => setAlertOpen(false)}>متوجه شدم</Button>
         </DialogActions>
       </Dialog>
-    </Dialog >
+    </Dialog>
   )
 }
 

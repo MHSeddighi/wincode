@@ -15,8 +15,8 @@ import AsyncAutocomplete from '@/components/AsyncAutocomplete'
 
 import CustomTextField from '@core/components/mui/TextField'
 
-const PrefixFiltersCard = ({ filters, onFiltersChange, title }) => {
-  const [collapse, setCollapse] = useState(false)
+const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
+  const [collapse, setCollapse] = useState(open || false)
 
   return (
     <Card>
@@ -152,7 +152,9 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title }) => {
                 freeSolo
                 value={filters.full_code}
                 onChange={(e, value) => onFiltersChange({ ...filters, full_code: value })}
-                renderInput={params => <CustomTextField {...params} label='کد + پیش شماره' placeholder='کد + پیش شماره' />}
+                renderInput={params => (
+                  <CustomTextField {...params} label='کد + پیش شماره' placeholder='کد + پیش شماره' />
+                )}
               />
             </Grid>
 
