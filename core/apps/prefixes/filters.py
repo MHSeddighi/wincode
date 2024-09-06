@@ -6,7 +6,9 @@ from .models import Prefix
 
 class PrefixFilter(django_filters.FilterSet):
     full_code__contains = django_filters.CharFilter(method="filter_full_code_contains")
-    full_code__startswith = django_filters.CharFilter(method="filter_full_code_startswith")
+    full_code__startswith = django_filters.CharFilter(
+        method="filter_full_code_startswith"
+    )
     full_code__in = django_filters.CharFilter(method="filter_full_code_in")
     full_code = django_filters.CharFilter(method="filter_full_code")
 
