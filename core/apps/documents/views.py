@@ -7,12 +7,12 @@ from django.http import HttpResponse, JsonResponse
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, mixins, views
 from rest_framework.exceptions import ValidationError
-
 from utils.normalizers import persian_normalize
 from utils.office import generate_document_file
+
+from ..prefixes.models import MatchCase, MatchStatus, Prefix
 from . import serializers
 from .models import Document
-from ..prefixes.models import MatchCase, MatchStatus, Prefix
 
 
 class ParseDocument(views.APIView):
@@ -50,9 +50,9 @@ class ParseDocument(views.APIView):
                 return "خواندن بیش از 10 سطر با مشکل مواجه شد."
             else:
                 return (
-                        "خواندن سطر های زیر با مشکل مواجه شد:"
-                        + "\n"
-                        + "\n".join(["- " + r for r in failed_rows])
+                    "خواندن سطر های زیر با مشکل مواجه شد:"
+                    + "\n"
+                    + "\n".join(["- " + r for r in failed_rows])
                 )
 
     def post(self, request):
@@ -60,9 +60,7 @@ class ParseDocument(views.APIView):
             status__in=[Document.Status.PENDING]
         ).first()
         if existing_document:
-            raise ValidationError(
-                "ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است."
-            )
+            raise ValidationError("ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است.")
 
         document = Document(
             creator=request.user,
@@ -83,7 +81,7 @@ class ParseDocument(views.APIView):
                 "document": doc.to_representation(instance=document),
                 "report": self.generate_report(failed_rows),
             },
-            status=200
+            status=200,
         )
 
 
@@ -106,9 +104,9 @@ class ImportISMN(views.APIView):
                 return "خواندن بیش از 10 سطر با مشکل مواجه شد."
             else:
                 return (
-                        "خواندن سطر های زیر با مشکل مواجه شد:"
-                        + "\n"
-                        + "\n".join(["- " + r for r in failed_rows])
+                    "خواندن سطر های زیر با مشکل مواجه شد:"
+                    + "\n"
+                    + "\n".join(["- " + r for r in failed_rows])
                 )
 
     # @transaction.atomic
@@ -154,20 +152,22 @@ class ImportISMN(views.APIView):
                     if not code:
                         raise Exception("Code is empty")
 
-                    prefixes.append(Prefix(
-                        document=document,
-                        is_active=True,
-                        code=code,
-                        region=region,
-                        city=persian_normalize(row[5]),
-                        state=persian_normalize(row[7]),
-                        operator=persian_normalize(row[4]),
-                        system_type=row[10],
-                        center_type=row[11],
-                        matched_status=MatchStatus.NEW_PREFIX,
-                        range_min=int((row[3] or "0-0").split("-")[0].strip()),
-                        range_max=int((row[3] or "0-0").split("-")[1].strip()),
-                    ))
+                    prefixes.append(
+                        Prefix(
+                            document=document,
+                            is_active=True,
+                            code=code,
+                            region=region,
+                            city=persian_normalize(row[5]),
+                            state=persian_normalize(row[7]),
+                            operator=persian_normalize(row[4]),
+                            system_type=row[10],
+                            center_type=row[11],
+                            matched_status=MatchStatus.NEW_PREFIX,
+                            range_min=int((row[3] or "0-0").split("-")[0].strip()),
+                            range_max=int((row[3] or "0-0").split("-")[1].strip()),
+                        )
+                    )
                 except Exception as e:
                     print(row, e)
                     failed_rows.append(f"{row[0] + 2}")
@@ -222,9 +222,7 @@ class CreateDocument(generics.CreateAPIView):
             status__in=[Document.Status.PENDING]
         ).first()
         if existing_document:
-            raise ValidationError(
-                "ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است."
-            )
+            raise ValidationError("ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است.")
 
         serializer.save(
             creator=self.request.user,
@@ -242,16 +240,12 @@ class UpdateDocument(generics.UpdateAPIView):
     def perform_update(self, serializer):
         instance = self.get_object()
         if instance.status != Document.Status.INITIATED:
-            raise ValidationError(
-                "امکان ویرایش سند فقط در وضعیت ابتدایی وجود دارد."
-            )
+            raise ValidationError("امکان ویرایش سند فقط در وضعیت ابتدایی وجود دارد.")
         existing_document = Document.objects.filter(
             status__in=[Document.Status.PENDING]
         ).first()
         if existing_document:
-            raise ValidationError(
-                "ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است."
-            )
+            raise ValidationError("ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است.")
 
         serializer.save(instance=instance)
 
@@ -271,12 +265,18 @@ class ComparePrefixes(views.APIView):
         return match_query.first() if match_query.exists() else None
 
     def compare_prefix(self, prefix):
-        parent_query = Prefix.objects.all_active().filter(code=prefix["code"], region=prefix["region"])
+        parent_query = Prefix.objects.all_active().filter(
+            code=prefix["code"], region=prefix["region"]
+        )
         if parent_query.exists():
             parent = parent_query.first()
             match = self.compare(
-                serializers.PrefixComparableFields(parent.range_min, parent.range_max, parent.operator),
-                serializers.PrefixComparableFields(prefix["range_min"], prefix["range_max"], prefix["operator"]),
+                serializers.PrefixComparableFields(
+                    parent.range_min, parent.range_max, parent.operator
+                ),
+                serializers.PrefixComparableFields(
+                    prefix["range_min"], prefix["range_max"], prefix["operator"]
+                ),
             )
 
             parent_serializer = serializers.PrefixParentSerializer()
@@ -292,7 +292,9 @@ class ComparePrefixes(views.APIView):
             else:
                 return {
                     "matched_status": MatchStatus.NO_ACTION,
-                    "matched_parent": parent_serializer.to_representation(instance=parent),
+                    "matched_parent": parent_serializer.to_representation(
+                        instance=parent
+                    ),
                 }
         else:
             return {
@@ -301,9 +303,7 @@ class ComparePrefixes(views.APIView):
             }
 
     def compare_prefix_parent(self, prefix_data):
-        parent_id = (prefix_data.get("matched_parent", None) or {"id": None}).get(
-            "id"
-        )
+        parent_id = (prefix_data.get("matched_parent", None) or {"id": None}).get("id")
         status = prefix_data.get("matched_status", None)
         if parent_id:
             parent = Prefix.objects.get(id=parent_id)
@@ -335,15 +335,23 @@ class ComparePrefixes(views.APIView):
         prefixes_by_full_code = dict()
         for prefix in prefixes:
             full_code = (prefix["region"], prefix["code"])
-            prefixes_by_full_code[full_code] = [*prefixes_by_full_code.get(full_code, []), prefix]
+            prefixes_by_full_code[full_code] = [
+                *prefixes_by_full_code.get(full_code, []),
+                prefix,
+            ]
         unique_prefixes = []
         for prefix_group in prefixes_by_full_code.values():
             result_prefix = prefix_group[0]
             for prefix in prefix_group[1:]:
                 compare_result = self.compare(
-                    serializers.PrefixComparableFields(result_prefix["range_min"], result_prefix["range_max"],
-                                                       result_prefix["operator"]),
-                    serializers.PrefixComparableFields(prefix["range_min"], prefix["range_max"], prefix["operator"]),
+                    serializers.PrefixComparableFields(
+                        result_prefix["range_min"],
+                        result_prefix["range_max"],
+                        result_prefix["operator"],
+                    ),
+                    serializers.PrefixComparableFields(
+                        prefix["range_min"], prefix["range_max"], prefix["operator"]
+                    ),
                 )
                 if compare_result:
                     result_prefix = {
@@ -355,12 +363,22 @@ class ComparePrefixes(views.APIView):
         return unique_prefixes
 
     def post(self, request):
-        return JsonResponse({"prefixes": [
-            *[{**prefix, **self.compare_prefix(prefix)} for prefix in self.remove_duplicates(request.data['prefixes'])
-              if 'matched_parent' not in prefix],
-            *[{**prefix, **self.compare_prefix_parent(prefix)} for prefix in request.data['prefixes'] if
-              'matched_parent' in prefix],
-        ]})
+        return JsonResponse(
+            {
+                "prefixes": [
+                    *[
+                        {**prefix, **self.compare_prefix(prefix)}
+                        for prefix in self.remove_duplicates(request.data["prefixes"])
+                        if "matched_parent" not in prefix
+                    ],
+                    *[
+                        {**prefix, **self.compare_prefix_parent(prefix)}
+                        for prefix in request.data["prefixes"]
+                        if "matched_parent" in prefix
+                    ],
+                ]
+            }
+        )
 
 
 class ConfirmDocumentView(generics.UpdateAPIView):
@@ -372,9 +390,7 @@ class ConfirmDocumentView(generics.UpdateAPIView):
     def perform_update(self, serializer):
         instance = self.get_object()
         if instance.status != Document.Status.PENDING:
-            raise ValidationError(
-                "امکان تایید سند فقط در وضعیت انتظار وجود دارد."
-            )
+            raise ValidationError("امکان تایید سند فقط در وضعیت انتظار وجود دارد.")
         serializer.save(instance=instance)
 
 
@@ -387,9 +403,7 @@ class ExecDocumentView(generics.UpdateAPIView):
     def perform_update(self, serializer):
         instance = self.get_object()
         if instance.status != Document.Status.CONFIRMED:
-            raise ValidationError(
-                "امکان اجرای سند فقط در وضعیت تایید شده وجود دارد."
-            )
+            raise ValidationError("امکان اجرای سند فقط در وضعیت تایید شده وجود دارد.")
         serializer.save(instance=instance)
 
 
@@ -401,9 +415,7 @@ class DeleteDocument(generics.DestroyAPIView):
 
     def perform_destroy(self, instance):
         if instance.number != Document.objects.max_number():
-            raise ValidationError(
-                "امکان حذف سند فقط برای آخرین سند وجود دارد."
-            )
+            raise ValidationError("امکان حذف سند فقط برای آخرین سند وجود دارد.")
 
         for prefix in instance.prefixes.all():
             if prefix.matched_parent:
