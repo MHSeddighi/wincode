@@ -71,6 +71,8 @@ class ValueList(generics.ListAPIView):
 
         if query:
             base = base.annotate(sim=TrigramSimilarity(field, query)).order_by("-sim")
+        else:
+            base = base.order_by(field)
 
         return (
             base.values(field=models.F(field))

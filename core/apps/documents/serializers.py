@@ -1,14 +1,14 @@
 from django.utils import timezone
 from rest_framework import serializers
+
 from utils.helpdest import get_dest
 from utils.serializers import (
     JalaliDateField,
     JalaliDateTimeField,
     NormalizedCharField,
 )
-
-from ..prefixes.models import MatchStatus, Prefix
 from .models import Document
+from ..prefixes.models import MatchStatus, Prefix
 
 
 class PrefixRange(serializers.Serializer):
@@ -25,6 +25,13 @@ class PrefixParseResultSerializer(serializers.Serializer):
     center = serializers.CharField()
     operator = serializers.CharField()
     range = PrefixRange()
+
+
+class PrefixComparableFields:
+    def __init__(self, range_min, range_max, operator):
+        self.range_min = range_min
+        self.range_max = range_max
+        self.operator = operator
 
 
 class UserSerializer(serializers.Serializer):
@@ -80,7 +87,7 @@ class LastDocumentSerializer(serializers.Serializer):
     prefix_count = serializers.SerializerMethodField()
 
     def get_prefix_count(self, obj):
-        return obj.prefixes.count()
+        return Prefix.objects.filter(is_active=True).count()
 
 
 class DocumentCreateSerializer(serializers.Serializer):
@@ -218,10 +225,10 @@ class PrefixRemoveDocSerializer(serializers.Serializer):
         return "RMV"
 
     def get_code(self, obj):
-        return obj.region
+        return obj.region if obj.region else obj.code
 
     def get_prefix(self, obj):
-        return obj.code
+        return obj.code if obj.region else ""
 
     def get_range(self, obj):
         return f"{obj.range_min}-{obj.range_max}"

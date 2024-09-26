@@ -8,6 +8,7 @@ import { toast } from 'react-toastify'
 
 import CustomTextField from '@/@core/components/mui/TextField'
 import client from '@/libs/api'
+import Typography from '@mui/material/Typography'
 
 function ChangePassDialog({ showPassDialog, setShowPassDialog }) {
   const [password, setPassword] = useState({ new_password: '', old_password: '', confirm_new_password: '' })
@@ -23,10 +24,6 @@ function ChangePassDialog({ showPassDialog, setShowPassDialog }) {
           new_password: password.new_password
         })
 
-        // removeToken()
-        // queryClient.invalidateQueries({ queryKey: ['profile'] })
-        // router.push('/login')
-
         toast.success('رمز عبور با موفقیت تغییر کرد')
         setShowPassDialog(false)
 
@@ -37,7 +34,12 @@ function ChangePassDialog({ showPassDialog, setShowPassDialog }) {
     },
     onSuccess: () => {},
     onError: e => {
-      toast.error('لطفا دوباره تلاش کنید')
+      if (Array.isArray(e.response.data.new_password)) {
+        toast.error(e.response.data.new_password.join('\n'))
+      } else {
+        toast.error('مشکلی پیش امده است.')
+      }
+
       console.error(e)
     }
   })
@@ -45,7 +47,6 @@ function ChangePassDialog({ showPassDialog, setShowPassDialog }) {
   return (
     <Dialog
       open={showPassDialog}
-      disableEscapeKeyDown
       maxWidth='sm'
       aria-labelledby='alert-dialog-title'
       aria-describedby='alert-dialog-description'
@@ -55,70 +56,88 @@ function ChangePassDialog({ showPassDialog, setShowPassDialog }) {
         }
       }}
     >
-      <DialogTitle id='alert-dialog-title' fontWeight={'900'}>
-        تغییر رمز عبور
-      </DialogTitle>
-      <DialogContent>
-        <Grid container spacing={6}>
-          <Grid item xs={12} sm={12}>
-            <CustomTextField
-              name='old_password'
-              value={password.old_password || ''}
-              type='password'
-              size='medium'
-              fullWidth
-              label='رمز عبور فعلی'
-              onChange={e => setPassword(p => ({ ...p, old_password: e.target.value }))}
-            />
-            "{' '}
+      <form
+        onSubmit={e => {
+          e.preventDefault()
+          mutation.mutate()
+        }}
+      >
+        <DialogTitle id='alert-dialog-title' fontWeight={'900'}>
+          تغییر رمز عبور
+        </DialogTitle>
+        <DialogContent>
+          <Grid container spacing={6}>
+            <Grid item xs={12} sm={12}>
+              <CustomTextField
+                name='old_password'
+                value={password.old_password || ''}
+                type='password'
+                size='medium'
+                fullWidth
+                label='رمز عبور فعلی'
+                onChange={e => setPassword(p => ({ ...p, old_password: e.target.value }))}
+              />{' '}
+            </Grid>
+            <Grid item xs={12} sm={12}>
+              <CustomTextField
+                name='new_password'
+                value={password.new_password || ''}
+                type='password'
+                size='medium'
+                fullWidth
+                label='رمز عبور جدید'
+                onChange={e => setPassword(p => ({ ...p, new_password: e.target.value }))}
+              />
+            </Grid>
+            <Grid item xs={12} sm={12}>
+              <CustomTextField
+                name='confirm_new_password'
+                value={password.confirm_new_password || ''}
+                type='password'
+                fullWidth
+                size='medium'
+                label='تکرار رمز عبور جدید'
+                onChange={e => setPassword(p => ({ ...p, confirm_new_password: e.target.value }))}
+              />
+            </Grid>
+            <Grid item xs={12} className='flex flex-col gap-4'>
+              <Typography variant='h6'>نیازمندی های رمز عبور:</Typography>
+              <div className='flex flex-col gap-4'>
+                <div className='flex items-center gap-2.5'>
+                  <i className='tabler-circle-filled text-[8px]' />
+                  نمیتواند شبیه به نام کاربری باید
+                </div>
+                <div className='flex items-center gap-2.5'>
+                  <i className='tabler-circle-filled text-[8px]' />
+                  باید حداقل شامل ۸ کاراکتر باشد
+                </div>
+                <div className='flex items-center gap-2.5'>
+                  <i className='tabler-circle-filled text-[8px]' />
+                  نباید رایج یا به راحتی قابل حدس باشد
+                </div>
+                <div className='flex items-center gap-2.5'>
+                  <i className='tabler-circle-filled text-[8px]' />
+                  باید حداقل شامل یک حرف باشد
+                </div>
+              </div>
+            </Grid>
           </Grid>
-          "{' '}
-          <Grid item xs={12} sm={12}>
-            <CustomTextField
-              name='new_password'
-              value={password.new_password || ''}
-              type='password'
-              size='medium'
-              fullWidth
-              label='رمز عبور جدید'
-              onChange={e => setPassword(p => ({ ...p, new_password: e.target.value }))}
-            />
-          </Grid>
-          <Grid item xs={12} sm={12}>
-            <CustomTextField
-              name='confirm_new_password'
-              value={password.confirm_new_password || ''}
-              type='password'
-              fullWidth
-              size='medium'
-              label='تکرار رمز عبور جدید'
-              onChange={e => setPassword(p => ({ ...p, confirm_new_password: e.target.value }))}
-            />
-          </Grid>
-        </Grid>
-      </DialogContent>
-      <DialogActions className=''>
-        <Button
-          variant='outlined'
-          color='secondary'
-          fontWeight='bold'
-          disabled={mutation.isPending}
-          onClick={() => setShowPassDialog(false)}
-        >
-          انصراف
-        </Button>
-        <Button
-          variant='outlined'
-          color='primary'
-          fontWeight='bold'
-          disabled={mutation.isPending}
-          onClick={() => {
-            mutation.mutate()
-          }}
-        >
-          تایید
-        </Button>
-      </DialogActions>
+        </DialogContent>
+        <DialogActions className=''>
+          <Button
+            variant='outlined'
+            color='secondary'
+            fontWeight='bold'
+            disabled={mutation.isPending}
+            onClick={() => setShowPassDialog(false)}
+          >
+            انصراف
+          </Button>
+          <Button variant='outlined' color='primary' fontWeight='bold' disabled={mutation.isPending} type='submit'>
+            تایید
+          </Button>
+        </DialogActions>
+      </form>
       {mutation.isPending && <LinearProgress />}
     </Dialog>
   )

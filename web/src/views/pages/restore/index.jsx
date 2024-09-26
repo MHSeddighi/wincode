@@ -74,7 +74,7 @@ const RestoreInput = () => {
                 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
                 'application/vnd.ms-excel': ['.xls']
               }}
-              title='فایل ISMN را اینجا رها کنید'
+              title='پایگاه داده نامبرینگ را اینجا رها کنید'
               multiple={false}
               onSelect={onSelectFiles}
             />

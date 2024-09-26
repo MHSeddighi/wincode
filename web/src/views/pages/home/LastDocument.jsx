@@ -157,7 +157,7 @@ const LastDocument = ({ }) => {
                   {data?.prefix_count}
                 </Typography>
               )}
-              <Typography variant='body2'>پیش شماره</Typography>
+              <Typography variant='body2'>پیش شماره موجود در سامانه</Typography>
             </div>
           </Grid>
         </Grid>

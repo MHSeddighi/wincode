@@ -46,11 +46,14 @@ class ParseDocument(views.APIView):
         if not failed_rows:
             return ".تمام سطر ها با موفقیت خوانده شدند"
         else:
-            return (
-                "خواندن سطر های زیر با مشکل مواجه شد:"
-                + "\n"
-                + "\n".join(["- " + r for r in failed_rows])
-            )
+            if len(failed_rows) > 10:
+                return "خواندن بیش از 10 سطر با مشکل مواجه شد."
+            else:
+                return (
+                        "خواندن سطر های زیر با مشکل مواجه شد:"
+                        + "\n"
+                        + "\n".join(["- " + r for r in failed_rows])
+                )
 
     def post(self, request):
         existing_document = Document.objects.filter(
@@ -80,7 +83,7 @@ class ParseDocument(views.APIView):
                 "document": doc.to_representation(instance=document),
                 "report": self.generate_report(failed_rows),
             },
-            status=200,
+            status=200
         )
 
 
@@ -97,13 +100,16 @@ class ImportISMN(views.APIView):
 
     def generate_report(self, failed_rows):
         if not failed_rows:
-            return ".تمام سطر ها با موفقیت بازیابی شدند"
+            return ".تمام سطر ها با موفقیت خوانده شدند"
         else:
-            return (
-                "بازیابی سطر های زیر با مشکل مواجه شد:"
-                + "\n"
-                + "\n".join(["- " + r for r in failed_rows])
-            )
+            if len(failed_rows) > 10:
+                return "خواندن بیش از 10 سطر با مشکل مواجه شد."
+            else:
+                return (
+                        "خواندن سطر های زیر با مشکل مواجه شد:"
+                        + "\n"
+                        + "\n".join(["- " + r for r in failed_rows])
+                )
 
     # @transaction.atomic
     def post(self, request):
@@ -126,13 +132,16 @@ class ImportISMN(views.APIView):
                     creator=request.user,
                     status=Document.Status.CONFIRMED,
                     source=Document.Source.INITIAL,
+                    execution=Document.Execution.EXECUTED,
                     number=doc_number,
                     signed_at=self.parse_date(date_str),
+                    exec_at=self.parse_date(date_str),
                 )
                 documents[doc_number] = document
             else:
                 document = documents[doc_number]
 
+            prefixes = []
             for row in frame.itertuples():
                 try:
                     if not row[1] or not row[2]:
@@ -142,7 +151,10 @@ class ImportISMN(views.APIView):
                         region = row[1]
                         code = row[2]
 
-                    Prefix.objects.create(
+                    if not code:
+                        raise Exception("Code is empty")
+
+                    prefixes.append(Prefix(
                         document=document,
                         is_active=True,
                         code=code,
@@ -155,10 +167,11 @@ class ImportISMN(views.APIView):
                         matched_status=MatchStatus.NEW_PREFIX,
                         range_min=int((row[3] or "0-0").split("-")[0].strip()),
                         range_max=int((row[3] or "0-0").split("-")[1].strip()),
-                    )
+                    ))
                 except Exception as e:
                     print(row, e)
                     failed_rows.append(f"{row[0] + 2}")
+            Prefix.objects.bulk_create(prefixes)
 
         return JsonResponse({"report": self.generate_report(failed_rows)}, status=200)
 
@@ -247,35 +260,40 @@ class ComparePrefixes(views.APIView):
     def match_name(self, name1, name2):
         return name1 == name2
 
-    def compare_prefix(self, prefix):
-        parent = Prefix.objects.all_active().filter(
-            code=prefix["code"], region=prefix["region"]
+    def compare(self, old, new):
+        match_query = MatchCase.objects.filter(
+            old_range_min=old.range_min,
+            old_range_max=old.range_max,
+            new_range_min=new.range_min,
+            new_range_max=new.range_max,
+            match_operator=self.match_name(old.operator, new.operator),
         )
-        if parent.exists():
-            parent = parent.first()
-            parent_serializer = serializers.PrefixParentSerializer()
+        return match_query.first() if match_query.exists() else None
 
-            for match in MatchCase.objects.all():
-                if (
-                    parent.range_min == match.old_range_min
-                    and parent.range_max == match.old_range_max
-                    and prefix["range_min"] == match.new_range_min
-                    and prefix["range_max"] == match.new_range_max
-                    and match.match_operator
-                    == self.match_name(prefix["operator"], parent.operator)
-                ):
-                    return {
-                        "range_min": match.result_range_min,
-                        "range_max": match.result_range_max,
-                        "matched_status": match.result_status,
-                        "matched_parent": parent_serializer.to_representation(
-                            instance=parent
-                        ),
-                    }
-            return {
-                "matched_status": MatchStatus.NO_ACTION,
-                "matched_parent": parent_serializer.to_representation(instance=parent),
-            }
+    def compare_prefix(self, prefix):
+        parent_query = Prefix.objects.all_active().filter(code=prefix["code"], region=prefix["region"])
+        if parent_query.exists():
+            parent = parent_query.first()
+            match = self.compare(
+                serializers.PrefixComparableFields(parent.range_min, parent.range_max, parent.operator),
+                serializers.PrefixComparableFields(prefix["range_min"], prefix["range_max"], prefix["operator"]),
+            )
+
+            parent_serializer = serializers.PrefixParentSerializer()
+            if match:
+                return {
+                    "range_min": match.result_range_min,
+                    "range_max": match.result_range_max,
+                    "matched_status": match.result_status,
+                    "matched_parent": parent_serializer.to_representation(
+                        instance=parent
+                    ),
+                }
+            else:
+                return {
+                    "matched_status": MatchStatus.NO_ACTION,
+                    "matched_parent": parent_serializer.to_representation(instance=parent),
+                }
         else:
             return {
                 "matched_status": MatchStatus.NEW_PREFIX,
@@ -313,14 +331,36 @@ class ComparePrefixes(views.APIView):
         else:
             raise ValidationError("Parent not found.")
 
+    def remove_duplicates(self, prefixes):
+        prefixes_by_full_code = dict()
+        for prefix in prefixes:
+            full_code = (prefix["region"], prefix["code"])
+            prefixes_by_full_code[full_code] = [*prefixes_by_full_code.get(full_code, []), prefix]
+        unique_prefixes = []
+        for prefix_group in prefixes_by_full_code.values():
+            result_prefix = prefix_group[0]
+            for prefix in prefix_group[1:]:
+                compare_result = self.compare(
+                    serializers.PrefixComparableFields(result_prefix["range_min"], result_prefix["range_max"],
+                                                       result_prefix["operator"]),
+                    serializers.PrefixComparableFields(prefix["range_min"], prefix["range_max"], prefix["operator"]),
+                )
+                if compare_result:
+                    result_prefix = {
+                        **result_prefix,
+                        "range_min": compare_result.result_range_min,
+                        "range_max": compare_result.result_range_max,
+                    }
+            unique_prefixes.append(result_prefix)
+        return unique_prefixes
+
     def post(self, request):
-        prefixes = []
-        for prefix in request.data["prefixes"]:
-            if prefix.get('matched_parent', None):
-                prefixes.append({**prefix, **self.compare_prefix_parent(prefix)})
-            else:
-                prefixes.append({**prefix, **self.compare_prefix(prefix)})
-        return JsonResponse({"prefixes": prefixes})
+        return JsonResponse({"prefixes": [
+            *[{**prefix, **self.compare_prefix(prefix)} for prefix in self.remove_duplicates(request.data['prefixes'])
+              if 'matched_parent' not in prefix],
+            *[{**prefix, **self.compare_prefix_parent(prefix)} for prefix in request.data['prefixes'] if
+              'matched_parent' in prefix],
+        ]})
 
 
 class ConfirmDocumentView(generics.UpdateAPIView):

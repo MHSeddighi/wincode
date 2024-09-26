@@ -135,7 +135,7 @@ const PreviewActions = ({ number }) => {
               variant='tonal'
               className='capitalize'
             >
-              فایل تایید
+              مشاهده فایل PDF
             </Button>
           )}
 

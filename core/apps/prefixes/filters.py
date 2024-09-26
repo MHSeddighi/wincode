@@ -35,18 +35,18 @@ class PrefixFilter(django_filters.FilterSet):
     class Meta:
         model = Prefix
         fields = {
-            "document__number": ["exact", "in", "contains"],
+            "document__number": ["exact", "in", "contains", "isnull"],
             "document__status": ["exact", "in", "contains"],
-            "operator": ["exact", "in", "contains"],
+            "operator": ["exact", "in", "contains", "isnull"],
             "range_min": ["exact"],
             "range_max": ["exact"],
             "is_active": ["exact"],
-            "region": ["exact", "in", "contains", "startswith"],
-            "code": ["exact", "in", "contains", "startswith"],
-            "state": ["exact", "in", "contains"],
-            "city": ["exact", "in", "contains"],
-            "scpc": ["exact", "in", "contains"],
-            "center_name": ["exact", "in", "contains"],
-            "center_type": ["exact", "in", "contains"],
+            "region": ["exact", "in", "contains", "startswith", "isnull"],
+            "code": ["exact", "in", "contains", "startswith", "isnull"],
+            "state": ["exact", "in", "contains", "isnull"],
+            "city": ["exact", "in", "contains", "isnull"],
+            "scpc": ["exact", "in", "contains", "isnull"],
+            "center_name": ["exact", "in", "contains", "isnull"],
+            "center_type": ["exact", "in", "contains", "isnull"],
             "matched_status": ["exact", "in", "contains"],
         }

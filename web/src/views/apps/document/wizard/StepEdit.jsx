@@ -26,7 +26,7 @@ const StepEdit = ({ state, setState, showActions = true, hint }) => {
   const [currentRow, setCurrentRow] = useState(null)
   const [open, setOpen] = useState(false)
   const theme = useTheme()
-  const [data, setData] = useState(state?.raw?.map(r => ({ ...r, id: `${r.region}${r.code}` })) ?? [])
+  const [data, setData] = useState(state?.raw?.map(r => ({ ...r, id: `${r.region || ''}${r.code || ''}` })) ?? [])
   const [isFullScreen, setFullScreen] = useState(false)
 
 

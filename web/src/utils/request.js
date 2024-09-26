@@ -1,4 +1,5 @@
 const STARTSWITH_FIELDS = ['code', 'region', 'full_code']
+const NULL_CHAR = '-'
 
 export function transformObject(input) {
   const output = {}
@@ -7,7 +8,9 @@ export function transformObject(input) {
     if (input.hasOwnProperty(key)) {
       if (Array.isArray(input[key])) {
         if (input[key].length === 1) {
-          if (STARTSWITH_FIELDS.includes(key)) {
+          if (NULL_CHAR === input[key][0]) {
+            output[`${key}__isnull`] = 'true'
+          } else if (STARTSWITH_FIELDS.includes(key)) {
             output[`${key}__startswith`] = input[key][0]
           } else {
             output[`${key}__contains`] = input[key][0]
@@ -29,7 +32,9 @@ export function parseObject(input) {
 
   for (const key in input) {
     if (input.hasOwnProperty(key)) {
-      if (key.endsWith('__contains')) {
+      if (key.endsWith('__isnull')) {
+        output[key.replace(/__isnull$/gm, '')] = ['-']
+      } else if (key.endsWith('__contains')) {
         output[key.replace(/__contains$/gm, '')] = [input[key]]
       } else if (key.endsWith('__startswith')) {
         output[key.replace(/__startswith$/gm, '')] = [input[key]]

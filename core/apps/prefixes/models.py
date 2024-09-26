@@ -57,6 +57,9 @@ class MatchCase(models.Model):
         verbose_name = "مورد مطابقت"
         verbose_name_plural = "موارد مطابقت"
 
+    def __str__(self):
+        return f"{self.old_range_min}-{self.old_range_max} + {self.new_range_min}-{self.new_range_max} -> {self.result_range_min}-{self.result_range_max}"
+
 
 class PrefixManager(models.Manager):
     def all_active(self):
