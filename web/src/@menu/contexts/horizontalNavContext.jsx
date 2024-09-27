@@ -1,6 +1,5 @@
 'use client'
 
-// React Imports
 import { createContext, useMemo, useState } from 'react'
 
 const HorizontalNavContext = createContext({})

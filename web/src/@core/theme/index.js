@@ -1,7 +1,5 @@
-// Next Imports
 import { Public_Sans } from 'next/font/google'
 
-// Theme Options Imports
 import overrides from './overrides'
 import colorSchemes from './colorSchemes'
 import spacing from './spacing'

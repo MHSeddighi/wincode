@@ -1,9 +1,9 @@
 'use client'
 
-// React Imports
+
 import { useRef, useState } from 'react'
 
-// Next Imports
+
 import { useRouter } from 'next/navigation'
 
 import Avatar from '@mui/material/Avatar'
@@ -17,7 +17,7 @@ import Divider from '@mui/material/Divider'
 import MenuItem from '@mui/material/MenuItem'
 import Button from '@mui/material/Button'
 
-// Hook Imports
+
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { useSettings } from '@core/hooks/useSettings'

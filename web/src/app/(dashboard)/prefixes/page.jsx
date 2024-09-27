@@ -1,7 +1,5 @@
-// MUI Imports
 import Grid from '@mui/material/Grid'
 
-// Component Imports
 import PrefixList from '@/views/apps/prefix/list'
 
 const PrefixApp = async () => {

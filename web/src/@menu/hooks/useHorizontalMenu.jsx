@@ -1,7 +1,7 @@
-// React Imports
+
 import { useContext } from 'react'
 
-// Context Imports
+
 import { HorizontalMenuContext } from '../components/horizontal-menu/Menu'
 
 const useHorizontalMenu = () => {

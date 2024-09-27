@@ -1,13 +1,9 @@
-// Third-party Imports
 import classnames from 'classnames'
 
-// Context Imports
 import { HorizontalNavProvider } from '@menu/contexts/horizontalNavContext'
 
-// Component Imports
 import LayoutContent from './components/horizontal/LayoutContent'
 
-// Util Imports
 import { horizontalLayoutClasses } from './utils/layoutClasses'
 
 const HorizontalLayout = props => {

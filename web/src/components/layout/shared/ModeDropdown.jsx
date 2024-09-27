@@ -1,9 +1,7 @@
 'use client'
 
-// React Imports
 import { useRef, useState } from 'react'
 
-// MUI Imports
 import Tooltip from '@mui/material/Tooltip'
 import IconButton from '@mui/material/IconButton'
 import Popper from '@mui/material/Popper'
@@ -13,7 +11,6 @@ import ClickAwayListener from '@mui/material/ClickAwayListener'
 import MenuList from '@mui/material/MenuList'
 import MenuItem from '@mui/material/MenuItem'
 
-// Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 
 const modeOptions = {

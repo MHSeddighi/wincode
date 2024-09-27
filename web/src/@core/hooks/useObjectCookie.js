@@ -1,7 +1,7 @@
-// React Imports
+
 import { useMemo } from 'react'
 
-// Third-party Imports
+
 import { useCookie } from 'react-use'
 
 export const useObjectCookie = (key, fallback) => {

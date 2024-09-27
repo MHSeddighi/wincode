@@ -1,6 +1,5 @@
 'use client'
 
-// MUI Imports
 import { styled } from '@mui/material/styles'
 
 // Styled Component

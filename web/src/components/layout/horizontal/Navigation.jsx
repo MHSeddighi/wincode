@@ -1,20 +1,15 @@
 'use client'
 
-// Third-party Imports
 import styled from '@emotion/styled'
 import classnames from 'classnames'
 
-// Component Imports
 import HorizontalMenu from './HorizontalMenu'
 
-// Config Imports
 import themeConfig from '@configs/themeConfig'
 
-// Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 import useHorizontalNav from '@menu/hooks/useHorizontalNav'
 
-// Util Imports
 import { horizontalLayoutClasses } from '@layouts/utils/layoutClasses'
 
 const StyledDiv = styled.div`

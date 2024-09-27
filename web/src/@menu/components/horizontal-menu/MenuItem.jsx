@@ -1,37 +1,28 @@
 'use client'
 
-// React Imports
 import { forwardRef, useContext, useEffect, useState } from 'react'
 
-// Next Imports
 import { usePathname } from 'next/navigation'
 
-// Third-party Imports
 import classnames from 'classnames'
 import { useUpdateEffect } from 'react-use'
 import { useFloatingTree } from '@floating-ui/react'
 
-// Context Imports
 import { HorizontalSubMenuContext } from './SubMenu'
 
-// Component Imports
 import MenuButton from './MenuButton'
 
-// Hook Imports
 import useHorizontalMenu from '../../hooks/useHorizontalMenu'
 import useVerticalNav from '../../hooks/useVerticalNav'
 
-// Util Imports
 import { renderMenuIcon } from '../../utils/menuUtils'
 import { menuClasses } from '../../utils/menuClasses'
 
-// Styled Component Imports
 import StyledMenuLabel from '../../styles/StyledMenuLabel'
 import StyledMenuPrefix from '../../styles/StyledMenuPrefix'
 import StyledMenuSuffix from '../../styles/StyledMenuSuffix'
 import StyledHorizontalMenuItem from '../../styles/horizontal/StyledHorizontalMenuItem'
 
-// Style Imports
 import styles from '../../styles/horizontal/horizontalUl.module.css'
 
 const MenuItem = (props, ref) => {

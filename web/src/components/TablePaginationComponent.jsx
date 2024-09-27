@@ -1,4 +1,4 @@
-// MUI Imports
+
 import { Skeleton } from '@mui/material'
 import Pagination from '@mui/material/Pagination'
 import Typography from '@mui/material/Typography'

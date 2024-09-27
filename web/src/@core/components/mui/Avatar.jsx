@@ -1,9 +1,7 @@
 'use client'
 
-// React Imports
 import React, { forwardRef } from 'react'
 
-// MUI Imports
 import MuiAvatar from '@mui/material/Avatar'
 import { lighten, styled } from '@mui/material/styles'
 

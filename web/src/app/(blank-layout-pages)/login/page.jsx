@@ -1,4 +1,3 @@
-// Server Action Imports
 import { getServerMode } from '@core/utils/serverHelpers'
 import LoginV1 from '../../../views/pages/auth/LoginV1'
 

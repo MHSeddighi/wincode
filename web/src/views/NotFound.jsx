@@ -1,18 +1,14 @@
 'use client'
 
-// Next Imports
 import Link from 'next/link'
 
-// MUI Imports
 import useMediaQuery from '@mui/material/useMediaQuery'
 import { styled, useTheme } from '@mui/material/styles'
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
 
-// Third-party Imports
 import classnames from 'classnames'
 
-// Hook Imports
 import { useImageVariant } from '@core/hooks/useImageVariant'
 
 // Styled Components

@@ -1,25 +1,18 @@
 'use client'
 
-// React Imports
 import { useEffect, useRef } from 'react'
 
-// Third-party Imports
 import classnames from 'classnames'
 
-// Component Imports
 import VerticalNavInHorizontal from './VerticalNavInHorizontal'
 
-// Hook Imports
 import useMediaQuery from '../../hooks/useMediaQuery'
 import useHorizontalNav from '../../hooks/useHorizontalNav'
 
-// Util Imports
 import { horizontalNavClasses } from '../../utils/menuClasses'
 
-// Styled Component Imports
 import StyledHorizontalNav from '../../styles/horizontal/StyledHorizontalNav'
 
-// Default Config Imports
 import { defaultBreakpoints } from '../../defaultConfigs'
 
 const HorizontalNav = props => {

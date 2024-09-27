@@ -1,4 +1,4 @@
-// Component Imports
+
 import VerticalNav from '../../vertical-menu'
 
 const VerticalNavInHorizontal = props => {

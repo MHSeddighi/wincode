@@ -1,4 +1,3 @@
-// Config Imports
 import themeConfig from '@configs/themeConfig'
 
 const buttonGroup = {

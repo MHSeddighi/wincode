@@ -1,28 +1,20 @@
 'use client'
 
-// React Imports
 import { createContext, forwardRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-// Next Imports
 import { usePathname } from 'next/navigation'
 
-// Third-party Imports
 import classnames from 'classnames'
 import { FloatingTree } from '@floating-ui/react'
 
-// Hook Imports
 import useVerticalNav from '../../hooks/useVerticalNav'
 
-// Util Imports
 import { menuClasses } from '../../utils/menuClasses'
 
-// Styled Component Imports
 import StyledVerticalMenu from '../../styles/vertical/StyledVerticalMenu'
 
-// Style Imports
 import styles from '../../styles/styles.module.css'
 
-// Default Config Imports
 import { verticalSubMenuToggleDuration } from '../../defaultConfigs'
 
 export const VerticalMenuContext = createContext({})

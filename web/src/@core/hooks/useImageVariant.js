@@ -1,10 +1,10 @@
-// React Imports
+
 import { useMemo } from 'react'
 
-// Third-party imports
+
 import { useColorScheme } from '@mui/material'
 
-// Hook Imports
+
 import { useSettings } from './useSettings'
 
 export const useImageVariant = (mode, imgLight, imgDark, imgLightBordered, imgDarkBordered) => {

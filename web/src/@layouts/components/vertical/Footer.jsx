@@ -1,21 +1,15 @@
 'use client'
 
-// MUI Imports
 import { useTheme } from '@mui/material/styles'
 
-// Third-party Imports
 import classnames from 'classnames'
 
-// Config Imports
 import themeConfig from '@configs/themeConfig'
 
-// Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 
-// Util Imports
 import { verticalLayoutClasses } from '@layouts/utils/layoutClasses'
 
-// Styled Component Imports
 import StyledFooter from '@layouts/styles/vertical/StyledFooter'
 
 const Footer = props => {

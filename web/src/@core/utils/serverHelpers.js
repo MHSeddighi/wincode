@@ -1,9 +1,9 @@
 import 'server-only'
 
-// Next Imports
+
 import { cookies, headers } from 'next/headers'
 
-// Config Imports
+
 import themeConfig from '@configs/themeConfig'
 import demoConfigs from '@configs/demoConfigs'
 

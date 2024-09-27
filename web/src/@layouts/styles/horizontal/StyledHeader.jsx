@@ -1,10 +1,10 @@
-// Third-party Imports
+
 import styled from '@emotion/styled'
 
-// Config Imports
+
 import themeConfig from '@configs/themeConfig'
 
-// Util Imports
+
 import { horizontalLayoutClasses } from '@layouts/utils/layoutClasses'
 
 const StyledHeader = styled.header`

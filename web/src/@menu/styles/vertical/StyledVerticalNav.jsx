@@ -1,7 +1,7 @@
-// Third-party Imports
+
 import styled from '@emotion/styled'
 
-// Util Imports
+
 import { horizontalNavClasses, menuClasses, verticalNavClasses } from '../../utils/menuClasses'
 
 const StyledVerticalNav = styled.aside`

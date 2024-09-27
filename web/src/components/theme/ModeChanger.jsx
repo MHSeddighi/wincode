@@ -1,13 +1,9 @@
-// React Imports
 import { useEffect } from 'react'
 
-// MUI Imports
 import { useColorScheme } from '@mui/material/styles'
 
-// Third-party Imports
 import { useMedia } from 'react-use'
 
-// Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 
 const ModeChanger = () => {

@@ -1,4 +1,3 @@
-// Util Imports
 import { menuClasses } from '@menu/utils/menuClasses'
 
 const menuSectionStyles = (verticalNavOptions, theme) => {

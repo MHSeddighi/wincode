@@ -1,11 +1,9 @@
 'use client'
 
-// MUI Imports
 import Chip from '@mui/material/Chip'
 
-// Component Imports
-import { SubMenu as HorizontalSubMenu, MenuItem as HorizontalMenuItem } from '@menu/horizontal-menu'
-import { SubMenu as VerticalSubMenu, MenuItem as VerticalMenuItem, MenuSection } from '@menu/vertical-menu'
+import { MenuItem as HorizontalMenuItem, SubMenu as HorizontalSubMenu } from '@menu/horizontal-menu'
+import { MenuItem as VerticalMenuItem, MenuSection, SubMenu as VerticalSubMenu } from '@menu/vertical-menu'
 
 // Generate a menu from the menu data array
 export const GenerateVerticalMenu = ({ menuData }) => {

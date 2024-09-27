@@ -1,6 +1,5 @@
 'use client'
 
-// Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 import useLayoutInit from '@core/hooks/useLayoutInit'
 

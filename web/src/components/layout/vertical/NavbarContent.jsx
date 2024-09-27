@@ -1,16 +1,13 @@
 'use client'
 
-// Third-party Imports
 import classnames from 'classnames'
 
-// Component Imports
 import { Typography } from '@mui/material'
 
 import NavToggle from './NavToggle'
 import ModeDropdown from '@components/layout/shared/ModeDropdown'
 import UserDropdown from '@components/layout/shared/UserDropdown'
 
-// Util Imports
 import { verticalLayoutClasses } from '@layouts/utils/layoutClasses'
 
 const NavbarContent = () => {
@@ -21,7 +18,9 @@ const NavbarContent = () => {
         <ModeDropdown />
       </div>
       <div className='flex items-center gap-4'>
-        <Typography className='text-md sm:text-2xl' fontFamily={"Iran Sans"} fontWeight={"900"}>سامانه نامبرینگ شرکت ارتباطات زیرساخت</Typography>
+        <Typography className='text-md sm:text-2xl' fontFamily={'Iran Sans'} fontWeight={'900'}>
+          سامانه نامبرینگ شرکت ارتباطات زیرساخت
+        </Typography>
       </div>
       <div className='flex items-center'>
         <UserDropdown />

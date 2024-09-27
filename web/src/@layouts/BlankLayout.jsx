@@ -1,13 +1,10 @@
 'use client'
 
-// Third-party Imports
 import classnames from 'classnames'
 
-// Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 import useLayoutInit from '@core/hooks/useLayoutInit'
 
-// Util Imports
 import { blankLayoutClasses } from './utils/layoutClasses'
 
 const BlankLayout = props => {

@@ -1,18 +1,14 @@
-// React Imports
 import { Children, isValidElement } from 'react'
 
-// Component Imports
 import {
-  SubMenu as HorizontalSubMenu,
+  Menu as HorizontalMenu,
   MenuItem as HorizontalMenuItem,
-  Menu as HorizontalMenu
+  SubMenu as HorizontalSubMenu
 } from '../horizontal-menu'
-import { SubMenu as VerticalSubMenu, MenuItem as VerticalMenuItem, Menu as VerticalMenu } from '../vertical-menu'
+import { Menu as VerticalMenu, MenuItem as VerticalMenuItem, SubMenu as VerticalSubMenu } from '../vertical-menu'
 
-// Util Imports
 import { menuClasses } from './menuClasses'
 
-// Styled Component Imports
 import StyledMenuIcon from '../styles/StyledMenuIcon'
 
 export const confirmUrlInChildren = (children, url) => {

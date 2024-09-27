@@ -1,13 +1,9 @@
 'use client'
 
-// React Imports
 import { useState } from 'react'
 
-// Next Imports
 import Link from 'next/link'
-import { useParams } from 'next/navigation'
 
-// MUI Imports
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Button from '@mui/material/Button'
@@ -18,7 +14,6 @@ import DeleteDocumentDialog from './DeleteDocumentDialog'
 import { useProfile } from '@/hooks/auth'
 import client from '@/libs/api'
 import { toast } from 'react-toastify'
-
 
 const PreviewActions = ({ number }) => {
   const [confirmation, setConfirmation] = useState(false)
@@ -37,12 +32,11 @@ const PreviewActions = ({ number }) => {
     }
   })
 
-
   const mutation = useMutation({
     mutationFn: async () => {
       const res = await client.patch(`/documents/${data?.uuid}/exec`, {
-        "execution": "executed"
-      });
+        execution: 'executed'
+      })
 
       return res.data
     },
@@ -60,7 +54,7 @@ const PreviewActions = ({ number }) => {
     <>
       <Card>
         <CardContent className='flex flex-col gap-4'>
-          {can('change', 'document') && (data?.source !== 'initial') && (
+          {can('change', 'document') && data?.source !== 'initial' && (
             <Button
               fullWidth
               variant='contained'
@@ -86,7 +80,7 @@ const PreviewActions = ({ number }) => {
             </Button>
           )}
           <div className='flex items-center gap-4'>
-            {can('change', 'document') && (data?.source !== 'initial') && (
+            {can('change', 'document') && data?.source !== 'initial' && (
               <Button
                 fullWidth
                 target='_blank'
@@ -99,7 +93,7 @@ const PreviewActions = ({ number }) => {
                 فایل اجرا-افزودن
               </Button>
             )}
-            {can('change', 'document') && (data?.source !== 'initial') && (
+            {can('change', 'document') && data?.source !== 'initial' && (
               <Button
                 fullWidth
                 component={Link}
@@ -139,7 +133,7 @@ const PreviewActions = ({ number }) => {
             </Button>
           )}
 
-          {can('change', 'document') && data?.execution != "executed" && data?.status == 'confirmed' && (
+          {can('change', 'document') && data?.execution != 'executed' && data?.status == 'confirmed' && (
             <Button
               fullWidth
               color='success'

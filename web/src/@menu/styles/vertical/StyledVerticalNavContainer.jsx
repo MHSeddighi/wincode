@@ -1,7 +1,7 @@
-// Third-party Imports
+
 import styled from '@emotion/styled'
 
-// Util Imports
+
 import { verticalNavClasses } from '../../utils/menuClasses'
 
 const StyledVerticalNavContainer = styled.div`

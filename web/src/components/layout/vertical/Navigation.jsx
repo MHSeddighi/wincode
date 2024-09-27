@@ -1,21 +1,16 @@
 'use client'
 
-// React Imports
 import { useEffect, useRef } from 'react'
 
-// MUI Imports
 import { styled, useColorScheme, useTheme } from '@mui/material/styles'
 
-// Component Imports
-import VerticalNav, { NavHeader, NavCollapseIcons } from '@menu/vertical-menu'
+import VerticalNav, { NavCollapseIcons, NavHeader } from '@menu/vertical-menu'
 import VerticalMenu from './VerticalMenu'
 import Logo from '@components/layout/shared/Logo'
 
-// Hook Imports
 import useVerticalNav from '@menu/hooks/useVerticalNav'
 import { useSettings } from '@core/hooks/useSettings'
 
-// Style Imports
 import navigationCustomStyles from '@core/styles/vertical/navigationCustomStyles'
 
 const StyledBoxForShadow = styled('div')(({ theme }) => ({

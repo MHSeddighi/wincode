@@ -1,13 +1,13 @@
 'use client'
 
-// MUI Imports
+
 import Grid from '@mui/material/Grid'
 import Radio from '@mui/material/Radio'
 import Checkbox from '@mui/material/Checkbox'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
 
-// Third-party Imports
+
 import classnames from 'classnames'
 
 const Root = styled('div', {

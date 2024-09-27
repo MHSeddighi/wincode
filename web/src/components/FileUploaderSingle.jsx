@@ -1,14 +1,9 @@
 'use client'
 
-// React Imports
-import { useState } from 'react'
-
-// MUI Imports
 import Box from '@mui/material/Box'
 import Avatar from '@mui/material/Avatar'
 import Typography from '@mui/material/Typography'
 
-// Third-party Imports
 import { useDropzone } from 'react-dropzone'
 
 const FileUploaderSingle = ({ title, accept, onSelect, multiple = false }) => {

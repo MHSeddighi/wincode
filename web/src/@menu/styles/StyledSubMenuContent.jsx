@@ -1,4 +1,4 @@
-// Third-party Imports
+
 import styled from '@emotion/styled'
 
 const StyledSubMenuContent = styled.div`

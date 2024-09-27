@@ -1,9 +1,7 @@
 'use client'
 
-// React Imports
 import { useState } from 'react'
 
-// MUI Imports
 import { useRouter } from 'next/navigation'
 
 import Card from '@mui/material/Card'
@@ -14,7 +12,6 @@ import InputAdornment from '@mui/material/InputAdornment'
 import Button from '@mui/material/Button'
 import CircularProgress from '@mui/material/CircularProgress'
 
-// Component Imports
 import { useForm } from 'react-hook-form'
 
 import axios from 'axios'
@@ -28,7 +25,6 @@ import CustomTextField from '@core/components/mui/TextField'
 
 import { storeToken } from '@/libs/auth'
 
-// Styled Component Imports
 import AuthIllustrationWrapper from './AuthIllustrationWrapper'
 
 const LoginV1 = () => {
@@ -58,7 +54,7 @@ const LoginV1 = () => {
       toast.success('با موفقیت وارد شدید')
       router.replace('/home')
     } catch (error) {
-      console.error(error);
+      console.error(error)
 
       if (error.response?.status === 401) {
         toast.error('نام کاربری یا رمز عبور اشتباه است')

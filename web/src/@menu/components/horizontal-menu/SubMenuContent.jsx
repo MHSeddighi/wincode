@@ -1,13 +1,13 @@
-// React Imports
+
 import { forwardRef } from 'react'
 
-// Third-party Imports
+
 import PerfectScrollbar from 'react-perfect-scrollbar'
 
-// Styled Component Imports
+
 import StyledHorizontalSubMenuContent from '../../styles/horizontal/StyledHorizontalSubMenuContent'
 
-// Style Imports
+
 import styles from '../../styles/styles.module.css'
 
 const SubMenuContent = (props, ref) => {

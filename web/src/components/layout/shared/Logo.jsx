@@ -1,24 +1,16 @@
 'use client'
 
-// React Imports
 import { useEffect, useRef } from 'react'
 
-// Next Imports
 // import Img from 'next/image'
 import Link from 'next/link'
 
-// Third-party Imports
 import styled from '@emotion/styled'
 
-// Component Imports
 import { useTheme } from '@mui/material/styles'
 
-import VuexyLogo from '@core/svg/Logo'
-
-// Config Imports
 import themeConfig from '@configs/themeConfig'
 
-// Hook Imports
 import useVerticalNav from '@menu/hooks/useVerticalNav'
 import { useSettings } from '@core/hooks/useSettings'
 

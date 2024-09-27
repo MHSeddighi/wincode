@@ -1,7 +1,7 @@
-// Third-party Imports
+
 import styled from '@emotion/styled'
 
-// Util Imports
+
 import { menuClasses } from '../../utils/menuClasses'
 
 const StyledVerticalMenuSection = styled.li`

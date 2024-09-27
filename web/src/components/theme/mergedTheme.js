@@ -5,10 +5,10 @@
  * The userTheme object is merged with the coreTheme object within this file.
  * Export this file and import it in the `@components/theme/index.tsx` file to use the merged theme.
  */
-// MUI Imports
+
 import { deepmerge } from '@mui/utils'
 
-// Core Theme Imports
+
 import coreTheme from '@core/theme'
 
 const mergedTheme = (settings, mode, direction) => {

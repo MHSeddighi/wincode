@@ -1,14 +1,11 @@
 'use client'
 
-// MUI Imports
 import Box from '@mui/material/Box'
 import { styled } from '@mui/material/styles'
 
-// Third-party Imports
 import 'react-toastify/dist/ReactToastify.css'
 import { ToastContainer } from 'react-toastify'
 
-// Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 
 // Styled Components

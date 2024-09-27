@@ -1,10 +1,7 @@
-// Third-party Imports
 import styled from '@emotion/styled'
 
-// Hook Imports
 import useVerticalNav from '../../hooks/useVerticalNav'
 
-// Util Imports
 import { verticalNavClasses } from '../../utils/menuClasses'
 
 const StyledNavHeader = styled.div`

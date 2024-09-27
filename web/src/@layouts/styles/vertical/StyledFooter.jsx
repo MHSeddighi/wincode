@@ -1,10 +1,10 @@
-// Third-party Imports
+
 import styled from '@emotion/styled'
 
-// Config Imports
+
 import themeConfig from '@configs/themeConfig'
 
-// Util Imports
+
 import { verticalLayoutClasses } from '@layouts/utils/layoutClasses'
 
 const StyledFooter = styled.footer`

@@ -1,7 +1,5 @@
-// MUI Imports
 import Grid from '@mui/material/Grid'
 
-// Component Imports
 import RestoreInput from '@/views/pages/restore'
 
 const RestorePage = async () => {

@@ -1,35 +1,21 @@
 'use client'
 
-// React Imports
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
-// MUI Imports
 import { useRouter } from 'next/navigation'
-
-import Grid from '@mui/material/Grid'
 import Dialog from '@mui/material/Dialog'
 import Button from '@mui/material/Button'
 import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
 import DialogActions from '@mui/material/DialogActions'
-import Chip from '@mui/material/Chip'
-import MenuItem from '@mui/material/MenuItem'
-import Typography from '@mui/material/Typography'
 import LinearProgress from '@mui/material/LinearProgress'
+import { DialogContentText } from '@mui/material'
 
-import Switch from '@mui/material/Switch'
-import { DialogContentText, FormControlLabel, IconButton, List, ListItem } from '@mui/material'
-
-// Component Imports
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { toast } from 'react-toastify'
 
-import DialogCloseButton from '@/components/DialogCloseButton'
-import CustomTextField from '@core/components/mui/TextField'
-
 import client from '@/libs/api'
-import FileUploaderSingle from '@/components/FileUploaderSingle'
 
 const DeleteDocumentDialog = ({ open, setOpen, id }) => {
   const [files, setFiles] = useState([])

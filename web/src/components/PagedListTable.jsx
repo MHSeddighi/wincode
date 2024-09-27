@@ -1,24 +1,15 @@
 'use client'
 
-// React Imports
-import { Children } from 'react'
-
-// MUI Imports
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
 import Typography from '@mui/material/Typography'
 import TablePagination from '@mui/material/TablePagination'
 
-// Third-party Imports
 import classnames from 'classnames'
 import { flexRender } from '@tanstack/react-table'
 
-// Component Imports
 import { Skeleton } from '@mui/material'
 
 import TablePaginationComponent from '@/components/TablePaginationComponent'
 
-// Style Imports
 import tableStyles from '@core/styles/table.module.css'
 
 const PagedListTable = ({ query, table }) => {

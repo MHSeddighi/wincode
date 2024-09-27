@@ -1,10 +1,10 @@
-// Third-party Imports
+
 import styled from '@emotion/styled'
 
-// Util Imports
+
 import { menuClasses } from '../../utils/menuClasses'
 
-// Style Imports
+
 import { menuButtonStyles } from '../../components/horizontal-menu/MenuButton'
 
 const StyledHorizontalMenuItem = styled.li`

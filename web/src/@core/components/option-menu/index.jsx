@@ -1,12 +1,9 @@
 'use client'
 
-// React Imports
 import { useRef, useState } from 'react'
 
-// Next Imports
 import Link from 'next/link'
 
-// MUI Imports
 import Box from '@mui/material/Box'
 import Popper from '@mui/material/Popper'
 import MenuItem from '@mui/material/MenuItem'
@@ -17,10 +14,8 @@ import Paper from '@mui/material/Paper'
 import IconButton from '@mui/material/IconButton'
 import Divider from '@mui/material/Divider'
 
-// Third-party Imports
 import classnames from 'classnames'
 
-// Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 
 const MenuItemWrapper = ({ children, option }) => {

@@ -1,7 +1,5 @@
-// Third-party Imports
 import classnames from 'classnames'
 
-// Util Imports
 import { horizontalLayoutClasses } from '@layouts/utils/layoutClasses'
 
 const Navbar = ({ children }) => {

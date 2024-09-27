@@ -1,12 +1,8 @@
 'use client'
 
-// MUI Imports
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo } from 'react'
 
 import Grid from '@mui/material/Grid'
-
-// Component Imports
-import { Typography } from '@mui/material'
 
 import PrefixListTable from './PrefixListTable'
 import PrefixCard from './PrefixCard'
@@ -86,7 +82,7 @@ const PrefixList = () => {
     <Grid container spacing={6}>
       <Grid item xs={12}>
         <PrefixCard
-          title="فیلترها"
+          title='فیلترها'
           filters={filters}
           onFiltersChange={newFilters => {
             setFilters(newFilters)

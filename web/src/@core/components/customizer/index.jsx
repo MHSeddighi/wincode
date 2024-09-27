@@ -1,13 +1,10 @@
 'use client'
 
-// React Imports
 import { useRef, useState } from 'react'
 
-// Next Imports
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 
-// MUI Imports
 import Chip from '@mui/material/Chip'
 import Fade from '@mui/material/Fade'
 import Paper from '@mui/material/Paper'
@@ -16,13 +13,11 @@ import { useTheme } from '@mui/material/styles'
 import ClickAwayListener from '@mui/material/ClickAwayListener'
 import Switch from '@mui/material/Switch'
 
-// Third-party Imports
 import classnames from 'classnames'
 import { useDebounce, useMedia } from 'react-use'
-import { HexColorPicker, HexColorInput } from 'react-colorful'
+import { HexColorInput, HexColorPicker } from 'react-colorful'
 import PerfectScrollbar from 'react-perfect-scrollbar'
 
-// Icon Imports
 import SkinDefault from '@core/svg/SkinDefault'
 import SkinBordered from '@core/svg/SkinBordered'
 import LayoutVertical from '@core/svg/LayoutVertical'
@@ -33,13 +28,10 @@ import ContentWide from '@core/svg/ContentWide'
 import DirectionLtr from '@core/svg/DirectionLtr'
 import DirectionRtl from '@core/svg/DirectionRtl'
 
-// Config Imports
 import primaryColorConfig from '@configs/primaryColorConfig'
 
-// Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 
-// Style Imports
 import styles from './styles.module.css'
 
 const getLocalePath = (pathName, locale) => {

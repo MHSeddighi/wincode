@@ -1,7 +1,7 @@
-// React Imports
+
 import { useContext } from 'react'
 
-// Context Imports
+
 import { SettingsContext } from '@core/contexts/settingsContext'
 
 export const useSettings = () => {

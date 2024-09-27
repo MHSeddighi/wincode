@@ -1,7 +1,6 @@
 'use client'
 
-// MUI Imports
-import { useState, useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import Link from 'next/link'
 
@@ -9,42 +8,23 @@ import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Typography from '@mui/material/Typography'
 import Grid from '@mui/material/Grid'
-import Divider from '@mui/material/Divider'
 
-// Next Imports
-
-// MUI Imports
 import Checkbox from '@mui/material/Checkbox'
-import IconButton from '@mui/material/IconButton'
 import Chip from '@mui/material/Chip'
 
 import { createColumnHelper, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
-import { useQuery, keepPreviousData } from '@tanstack/react-query'
-
-// Third-party Imports
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 
 import { digitsEnToFa } from '@persian-tools/persian-tools'
 
-// Component Imports
 import { toast } from 'react-toastify'
-
-import { Avatar } from '@mui/material'
 
 import PagedListTable from '@/components/PagedListTable'
 
-// Util Imports
-
-// Style Imports
 import client from '@/libs/api'
 
-// Component Imports
 import Logo from '@components/layout/shared/Logo'
-
-// Style Imports
-import tableStyles from '@core/styles/table.module.css'
-import { getFullName } from '@/utils/name'
-import { getInitials } from '@/utils/getInitials'
 import CustomAvatar from '@/@core/components/mui/Avatar'
 
 const columnHelper = createColumnHelper()

@@ -1,9 +1,5 @@
-// Next Imports
-import { redirect } from 'next/navigation'
-
 import Grid from '@mui/material/Grid'
 
-// Component Imports
 import PreviewCard from '@/views/apps/document/preview/PreviewCard'
 import PreviewActions from '@/views/apps/document/preview/PreviewActions'
 

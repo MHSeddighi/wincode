@@ -1,9 +1,7 @@
 'use client'
 
-// MUI Imports
 import { useTheme } from '@mui/material/styles'
 
-// Third-party Imports
 import classnames from 'classnames'
 
 const DirectionalIcon = props => {

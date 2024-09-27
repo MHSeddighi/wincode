@@ -1,9 +1,5 @@
-// Next Imports
-import { redirect } from 'next/navigation'
-
 import Grid from '@mui/material/Grid'
 
-// Component Imports
 import PreviewCard from '@/views/apps/prefix/preview/PreviewCard'
 
 const PreviewPage = async ({ params }) => {

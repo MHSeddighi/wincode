@@ -1,12 +1,12 @@
 'use client'
 
-// React Imports
+
 import { useEffect } from 'react'
 
-// Hook Imports
+
 import { useCookie, useMedia } from 'react-use'
 
-// Type Imports
+
 import { useColorScheme } from '@mui/material'
 
 import { useSettings } from '@core/hooks/useSettings'

@@ -1,12 +1,12 @@
 'use client'
 import { createContext, useMemo, useState } from 'react'
 
-// Config Imports
+
 import themeConfig from '@configs/themeConfig'
 import demoConfigs from '@configs/demoConfigs'
 import primaryColorConfig from '@configs/primaryColorConfig'
 
-// Hook Imports
+
 import { useObjectCookie } from '@core/hooks/useObjectCookie'
 
 // Initial Settings Context

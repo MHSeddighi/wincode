@@ -1,9 +1,7 @@
 'use client'
 
-// React Imports
 import { useEffect, useState } from 'react'
 
-// MUI Imports
 import Grid from '@mui/material/Grid'
 import Dialog from '@mui/material/Dialog'
 import Button from '@mui/material/Button'
@@ -14,7 +12,6 @@ import MenuItem from '@mui/material/MenuItem'
 import Typography from '@mui/material/Typography'
 import { DialogContentText, useTheme } from '@mui/material'
 
-// Component Imports
 import { toast } from 'react-toastify'
 
 import DialogCloseButton from '@/components/DialogCloseButton'

@@ -1,10 +1,8 @@
 'use client'
 
-// MUI Imports
 import Grid from '@mui/material/Grid'
 
-// Component Imports
-import { Typography, useTheme } from '@mui/material'
+import { useTheme } from '@mui/material'
 
 import DocumentListTable from './DocumentListTable'
 import DocumentCard from './DocumentCard'

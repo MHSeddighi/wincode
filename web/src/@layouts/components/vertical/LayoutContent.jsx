@@ -1,15 +1,11 @@
 'use client'
 
-// Third-party Imports
 import classnames from 'classnames'
 
-// Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 
-// Util Imports
 import { verticalLayoutClasses } from '@layouts/utils/layoutClasses'
 
-// Styled Component Imports
 import StyledMain from '@layouts/styles/shared/StyledMain'
 
 const LayoutContent = ({ children }) => {

@@ -1,24 +1,24 @@
 'use client'
 
-// MUI Imports
+
 import { useTheme } from '@mui/material/styles'
 
-// Third-party Imports
+
 import PerfectScrollbar from 'react-perfect-scrollbar'
 
-// Component Imports
+
 import { Typography } from '@mui/material'
 
 import { Menu, MenuItem, SubMenu } from '@menu/vertical-menu'
 
-// Hook Imports
+
 import { useSettings } from '@core/hooks/useSettings'
 import useVerticalNav from '@menu/hooks/useVerticalNav'
 
-// Styled Component Imports
+
 import StyledVerticalNavExpandIcon from '@menu/styles/vertical/StyledVerticalNavExpandIcon'
 
-// Style Imports
+
 import menuItemStyles from '@core/styles/vertical/menuItemStyles'
 import menuSectionStyles from '@core/styles/vertical/menuSectionStyles'
 import { useProfile } from '@/hooks/auth'

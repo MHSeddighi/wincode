@@ -1,33 +1,26 @@
 'use client'
 
-// React Imports
 import { useMemo } from 'react'
 
-// MUI Imports
 import { deepmerge } from '@mui/utils'
 import {
+  darken,
   Experimental_CssVarsProvider as CssVarsProvider,
   experimental_extendTheme as extendTheme,
-  lighten,
-  darken
+  lighten
 } from '@mui/material/styles'
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter'
 import CssBaseline from '@mui/material/CssBaseline'
 
-// Third-party Imports
 import { useMedia } from 'react-use'
 import stylisRTLPlugin from 'stylis-plugin-rtl'
 
-// Component Imports
 import ModeChanger from './ModeChanger'
 
-// Config Imports
 import themeConfig from '@configs/themeConfig'
 
-// Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 
-// Core Theme Imports
 import mergedTheme from './mergedTheme'
 
 const ThemeProvider = props => {

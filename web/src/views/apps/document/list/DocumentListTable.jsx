@@ -1,12 +1,9 @@
 'use client'
 
-// React Imports
-import { useState, useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
-// Next Imports
 import Link from 'next/link'
 
-// MUI Imports
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Button from '@mui/material/Button'
@@ -16,15 +13,13 @@ import IconButton from '@mui/material/IconButton'
 import MenuItem from '@mui/material/MenuItem'
 import Tooltip from '@mui/material/Tooltip'
 
-// Third-party Imports
 import classnames from 'classnames'
 import { createColumnHelper, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
-import { useQuery, keepPreviousData, useMutation, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { digitsEnToFa } from '@persian-tools/persian-tools'
 
-// Component Imports
 import { toast } from 'react-toastify'
 
 import StepEdit from '../wizard/StepEdit'
@@ -35,10 +30,8 @@ import PagedListTable from '@/components/PagedListTable'
 import CustomAvatar from '@core/components/mui/Avatar'
 import CustomTextField from '@core/components/mui/TextField'
 
-// Util Imports
 import { getInitials } from '@/utils/getInitials'
 
-// Style Imports
 import client from '@/libs/api'
 import { getFullName } from '@/utils/name'
 import { useProfile } from '@/hooks/auth'

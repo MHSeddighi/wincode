@@ -1,9 +1,9 @@
 'use client'
 
-// React Imports
+
 import { useState } from 'react'
 
-// MUI Imports
+
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Step from '@mui/material/Step'
@@ -26,7 +26,6 @@ import CustomAvatar from '@core/components/mui/Avatar'
 import DirectionalIcon from '@components/DirectionalIcon'
 
 
-// Styled Component Imports
 import StepperWrapper from '@core/styles/stepper'
 
 

@@ -1,9 +1,7 @@
 'use client'
 
-// Hook Imports
 import useVerticalNav from '../../hooks/useVerticalNav'
 
-// Icon Imports
 import CloseIcon from '../../svg/Close'
 import RadioCircleIcon from '../../svg/RadioCircle'
 import RadioCircleMarkedIcon from '../../svg/RadioCircleMarked'

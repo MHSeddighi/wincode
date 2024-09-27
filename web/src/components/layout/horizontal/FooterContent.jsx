@@ -1,17 +1,13 @@
 'use client'
 
-// Next Imports
 import Link from 'next/link'
 
-// Third-party Imports
 import classnames from 'classnames'
 
-// Hook Imports
 import useVerticalNav from '@menu/hooks/useVerticalNav'
 import useHorizontalNav from '@menu/hooks/useHorizontalNav'
 import { useSettings } from '@core/hooks/useSettings'
 
-// Util Imports
 import { horizontalLayoutClasses } from '@layouts/utils/layoutClasses'
 
 const FooterContent = () => {

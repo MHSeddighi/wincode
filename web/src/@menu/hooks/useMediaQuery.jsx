@@ -1,6 +1,6 @@
 'use client'
 
-// React Imports
+
 import { useEffect, useState } from 'react'
 
 const useMediaQuery = breakpoint => {

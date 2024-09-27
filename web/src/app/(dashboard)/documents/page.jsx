@@ -1,7 +1,5 @@
-// MUI Imports
 import Grid from '@mui/material/Grid'
 
-// Component Imports
 import DocumentList from '@/views/apps/document/list'
 
 const DocumentApp = async () => {

@@ -1,7 +1,5 @@
-// React imports
 import { forwardRef } from 'react'
 
-// MUI imports
 import Paper from '@mui/material/Paper'
 import Autocomplete from '@mui/material/Autocomplete'
 

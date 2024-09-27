@@ -1,4 +1,4 @@
-// Third-party Imports
+
 import styled from '@emotion/styled'
 
 export const StyledHorizontalNavExpandIconWrapper = styled.span`

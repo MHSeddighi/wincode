@@ -1,15 +1,15 @@
-// Third-party Imports
+
 import PerfectScrollbar from 'react-perfect-scrollbar'
 
-// Component Imports
+
 import NavHeader from '@menu/components/vertical-menu/NavHeader'
 import Logo from '@components/layout/shared/Logo'
 import NavCollapseIcons from '@menu/components/vertical-menu/NavCollapseIcons'
 
-// Hook Imports
+
 import useHorizontalNav from '@menu/hooks/useHorizontalNav'
 
-// Util Imports
+
 import { mapHorizontalToVerticalMenu } from '@menu/utils/menuUtils'
 
 const VerticalNavContent = ({ children }) => {

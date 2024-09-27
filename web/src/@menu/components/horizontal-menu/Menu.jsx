@@ -1,22 +1,16 @@
 'use client'
 
-// React Imports
 import { createContext, forwardRef, useMemo } from 'react'
 
-// Third-party Imports
 import classnames from 'classnames'
 import { FloatingTree } from '@floating-ui/react'
 
-// Util Imports
 import { menuClasses } from '../../utils/menuClasses'
 
-// Styled Component Imports
 import StyledHorizontalMenu from '../../styles/horizontal/StyledHorizontalMenu'
 
-// Style Imports
 import styles from '../../styles/horizontal/horizontalUl.module.css'
 
-// Default Config Imports
 import { horizontalSubMenuToggleDuration } from '../../defaultConfigs'
 
 export const HorizontalMenuContext = createContext({})

@@ -1,17 +1,13 @@
-// Context Imports
 import { VerticalNavProvider } from '@menu/contexts/verticalNavContext'
 import { SettingsProvider } from '@core/contexts/settingsContext'
 import ThemeProvider from '@components/theme'
 
-// Styled Component Imports
 import AppReactToastify from '@/libs/styles/AppReactToastify'
 
 import CustomQueryClientProvider from './providers/CustomQueryClientProvider'
 
-// Config Imports
 import themeConfig from '@configs/themeConfig'
 
-// Util Imports
 import { getDemoName, getMode, getSettingsFromCookie, getSystemMode } from '@core/utils/serverHelpers'
 
 const Providers = props => {

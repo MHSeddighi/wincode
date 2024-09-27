@@ -1,9 +1,7 @@
 'use client'
 
-// React Imports
 import React from 'react'
 
-// Mui Imports
 import MuiChip from '@mui/material/Chip'
 import { styled } from '@mui/material'
 

@@ -1,30 +1,23 @@
 'use client'
 
-// Next Imports
 import Link from 'next/link'
 
-// MUI Imports
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
 import CardContent from '@mui/material/CardContent'
 import Typography from '@mui/material/Typography'
 
-// Third Party Imports
 import classnames from 'classnames'
 
-// Components Imports
 import { Grid, IconButton, Skeleton } from '@mui/material'
 import { digitsEnToFa } from '@persian-tools/persian-tools'
 
-// Util Imports
 import { useQuery } from '@tanstack/react-query'
 
 import CustomAvatar from '@core/components/mui/Avatar'
 import { getFullName } from '@/utils/name'
 import { getInitials } from '@/utils/getInitials'
 import client from '@/libs/api'
-
-// Styled Component Imports
 
 const getAvatar = params => {
   const { avatar, name } = params

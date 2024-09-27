@@ -6,7 +6,7 @@
  ! MUI CSS Variables: https://mui.com/material-ui/experimental-api/css-theme-variables/overview/
  ! Export this file and import it in the `@components/theme/index.tsx` file to use only this theme.
  */
-// Type Imports
+
 /* Enable following line and the `settings` parameter in the below `userTheme`
    function in order to access `settings` context value in your custom theme object
  */

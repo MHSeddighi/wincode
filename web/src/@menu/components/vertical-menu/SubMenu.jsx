@@ -1,12 +1,12 @@
 'use client'
 
-// React Imports
+
 import { Children, cloneElement, forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 
-// Next Imports
+
 import { usePathname } from 'next/navigation'
 
-// Third-party Imports
+
 import classnames from 'classnames'
 import styled from '@emotion/styled'
 import {
@@ -26,22 +26,22 @@ import {
   FloatingPortal
 } from '@floating-ui/react'
 
-// Component Imports
+
 import SubMenuContent from './SubMenuContent'
 import MenuButton, { menuButtonStyles } from './MenuButton'
 
-// Icon Imports
+
 import ChevronRight from '../../svg/ChevronRight'
 
-// Hook Imports
+
 import useVerticalNav from '../../hooks/useVerticalNav'
 import useVerticalMenu from '../../hooks/useVerticalMenu'
 
-// Util Imports
+
 import { menuClasses } from '../../utils/menuClasses'
 import { confirmUrlInChildren, renderMenuIcon } from '../../utils/menuUtils'
 
-// Styled Component Imports
+
 import StyledMenuLabel from '../../styles/StyledMenuLabel'
 import StyledMenuPrefix from '../../styles/StyledMenuPrefix'
 import StyledMenuSuffix from '../../styles/StyledMenuSuffix'

@@ -1,27 +1,20 @@
 'use client'
 
-// React Imports
 import { forwardRef, useEffect, useState } from 'react'
 
-// Next Imports
 import { usePathname } from 'next/navigation'
 
-// Third-party Imports
 import classnames from 'classnames'
 import { useUpdateEffect } from 'react-use'
 
-// Component Imports
 import MenuButton from './MenuButton'
 
-// Hook Imports
 import useVerticalNav from '../../hooks/useVerticalNav'
 import useVerticalMenu from '../../hooks/useVerticalMenu'
 
-// Util Imports
 import { renderMenuIcon } from '../../utils/menuUtils'
 import { menuClasses } from '../../utils/menuClasses'
 
-// Styled Component Imports
 import StyledMenuLabel from '../../styles/StyledMenuLabel'
 import StyledMenuPrefix from '../../styles/StyledMenuPrefix'
 import StyledMenuSuffix from '../../styles/StyledMenuSuffix'

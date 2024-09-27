@@ -1,6 +1,5 @@
 'use client'
 
-// Next Imports
 import NextLink from 'next/link'
 
 const Link = props => {
