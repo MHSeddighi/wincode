@@ -39,7 +39,8 @@
     "react-toastify": "10.0.4",
     "react-use": "17.5.0",
     "server-only": "0.0.1",
-    "universal-cookie": "^7.1.4"
+    "universal-cookie": "^7.1.4",
+    "uuid": "^10.0.0"
   },
   "devDependencies": {
     "@iconify/tools": "4.0.2",

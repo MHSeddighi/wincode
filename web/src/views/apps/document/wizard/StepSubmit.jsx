@@ -1,16 +1,10 @@
-
-import { useEffect, useMemo, useState } from 'react'
-
-
-import Link from 'next/link'
-
+import { useEffect, useMemo } from 'react'
 
 import Grid from '@mui/material/Grid'
 import Typography from '@mui/material/Typography'
 import Chip from '@mui/material/Chip'
 import Divider from '@mui/material/Divider'
-import Button from '@mui/material/Button'
-import { createColumnHelper, useReactTable, getCoreRowModel, flexRender } from '@tanstack/react-table'
+import { createColumnHelper, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
 import IconButton from '@mui/material/IconButton'
 
@@ -19,8 +13,6 @@ import { digitsEnToFa } from '@persian-tools/persian-tools'
 import { useQuery } from '@tanstack/react-query'
 
 import { Tooltip } from '@mui/material'
-
-import EditPrefixDialog from '../../prefix/edit/EditPrefixDialog'
 
 import tableStyles from '@core/styles/table.module.css'
 
@@ -120,7 +112,7 @@ const StepSubmit = ({ state, setState, hint }) => {
   const handleExchange = row => {
     const newResult = state.result
 
-    newResult.find(r => r.id === row.id).matched_status = 'no_action'
+    newResult.find(r => r.uuid === row.original.uuid).matched_status = 'no_action'
     setState({ ...state, result: newResult })
   }
 
@@ -146,17 +138,20 @@ const StepSubmit = ({ state, setState, hint }) => {
 
   return (
     <Grid>
-      {hint && <Typography variant='body'>
-        {hint}
-      </Typography>}
+      {hint && <Typography variant='body'>{hint}</Typography>}
       {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'new_prefix').length && (
         <>
           <Divider className='my-4'>پیش شماره های جدید</Divider>
           <div className='overflow-x-auto' style={{ overflowY: 'auto', maxHeight: '600px' }}>
             <table className={tableStyles.table}>
-              <thead className="transition-all backdrop-blur-xl" style={{
-                position: 'sticky', top: 0, zIndex: 10
-              }}>
+              <thead
+                className='transition-all backdrop-blur-xl'
+                style={{
+                  position: 'sticky',
+                  top: 0,
+                  zIndex: 10
+                }}
+              >
                 {table.getHeaderGroups().map(headerGroup => (
                   <tr key={headerGroup.id}>
                     {headerGroup.headers.map(header => (
@@ -201,9 +196,14 @@ const StepSubmit = ({ state, setState, hint }) => {
           <Divider className='my-4'>اصلاح طول ارقام مشترکین</Divider>
           <div className='overflow-x-auto' style={{ overflowY: 'auto', maxHeight: '600px' }}>
             <table className={tableStyles.table}>
-              <thead className="transition-all backdrop-blur-xl" style={{
-                position: 'sticky', top: 0, zIndex: 10
-              }}>
+              <thead
+                className='transition-all backdrop-blur-xl'
+                style={{
+                  position: 'sticky',
+                  top: 0,
+                  zIndex: 10
+                }}
+              >
                 {table.getHeaderGroups().map(headerGroup => (
                   <tr key={headerGroup.id}>
                     {headerGroup.headers.map(header => (
@@ -247,10 +247,15 @@ const StepSubmit = ({ state, setState, hint }) => {
         <>
           <Divider className='my-4'>تغییر بهره بردار</Divider>
           <div className='overflow-x-auto' style={{ overflowY: 'auto', maxHeight: '600px' }}>
-            <table className={tableStyles.table} >
-              <thead className="transition-all backdrop-blur-xl" style={{
-                position: 'sticky', top: 0, zIndex: 10
-              }}>
+            <table className={tableStyles.table}>
+              <thead
+                className='transition-all backdrop-blur-xl'
+                style={{
+                  position: 'sticky',
+                  top: 0,
+                  zIndex: 10
+                }}
+              >
                 {table.getHeaderGroups().map(headerGroup => (
                   <tr key={headerGroup.id}>
                     {headerGroup.headers.map(header => (
@@ -294,10 +299,15 @@ const StepSubmit = ({ state, setState, hint }) => {
         <>
           <Divider className='my-4'>بدون اقدام</Divider>
           <div className='overflow-x-auto bg-red-100' style={{ overflowY: 'auto', maxHeight: '600px' }}>
-            <table className={tableStyles.table} >
-              <thead className="transition-all backdrop-blur-xl" style={{
-                position: 'sticky', top: 0, zIndex: 10
-              }}>
+            <table className={tableStyles.table}>
+              <thead
+                className='transition-all backdrop-blur-xl'
+                style={{
+                  position: 'sticky',
+                  top: 0,
+                  zIndex: 10
+                }}
+              >
                 {table.getHeaderGroups().map(headerGroup => (
                   <tr key={headerGroup.id}>
                     {headerGroup.headers.map(header => (

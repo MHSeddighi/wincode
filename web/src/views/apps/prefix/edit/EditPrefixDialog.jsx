@@ -10,7 +10,7 @@ import DialogContent from '@mui/material/DialogContent'
 import DialogActions from '@mui/material/DialogActions'
 import MenuItem from '@mui/material/MenuItem'
 import Typography from '@mui/material/Typography'
-import { DialogContentText, useTheme } from '@mui/material'
+import { DialogContentText } from '@mui/material'
 
 import { toast } from 'react-toastify'
 
@@ -41,7 +41,6 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   const [checked, setChecked] = useState(false)
   const [errors, setErrors] = useState({})
   const [submitLoading, setSubmitLoading] = useState(false)
-  const theme = useTheme()
 
   useEffect(() => {
     const newErrors = {}
