@@ -37,6 +37,7 @@ import { getFullName } from '@/utils/name'
 import { useProfile } from '@/hooks/auth'
 
 import { transformObject } from '@/utils/request'
+import StepDelete from '@views/apps/document/wizard/StepDelete'
 
 // Vars
 const documentStatusObj = {
@@ -220,10 +221,10 @@ const DocumentListTable = () => {
   )
 
   const createDocumentMutation = useMutation({
-    mutationFn: async prefixes => {
+    mutationFn: async data => {
       await client.put(`/documents/${documentId}/update`, {
         status: 'pending',
-        prefixes
+        ...data
       })
     },
     onSuccess: () => {
@@ -234,7 +235,10 @@ const DocumentListTable = () => {
   const handleCreateDocument = state => {
     toast.promise(
       async () => {
-        await createDocumentMutation.mutateAsync(state.raw)
+        await createDocumentMutation.mutateAsync({
+          prefixes: state.raw,
+          deleted_prefixes: state.deleted
+        })
         setDialogOpen(false)
       },
       {
@@ -333,6 +337,17 @@ const DocumentListTable = () => {
             title: 'ورود اطلاعات',
             icon: 'tabler-transfer-in',
             render: ({ state, setState }) => <StepEdit state={state} setState={setState} />
+          },
+          {
+            title: 'حذف اطلاعات',
+            icon: 'tabler-trash',
+            render: ({ state, setState }) => (
+              <StepDelete
+                state={state}
+                setState={setState}
+                hint='برای حذف پیش شماره های موجود در سامانه آن ها را انتخاب کنید.'
+              />
+            )
           }
         ]}
         onSubmit={handleCreateDocument}

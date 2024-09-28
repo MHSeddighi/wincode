@@ -81,6 +81,10 @@ def generate_document_file(document_data):
         if prefix["matched_status"] == "new_prefix"
         and prefix.get("matched_parent", None)
     ]
+    context["deleted_prefixes"] = [
+        generate_record(prefix)
+        for prefix in document_data["deleted_prefixes"]
+    ]
 
     doc = DocxTemplate("template.docx")
     doc.render(context)

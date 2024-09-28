@@ -32,7 +32,9 @@ const StepSubmit = ({ state, setState, hint }) => {
 
   useEffect(() => {
     if (query.data) {
-      setState({ ...state, result: query.data.prefixes })
+      const deleted = (state?.deleted ?? []).map(prefix => ({ ...prefix, matched_status: 'deleted_temp' }))
+
+      setState({ ...state, result: [...query.data.prefixes, ...deleted] })
     }
   }, [query.data])
 
@@ -131,10 +133,6 @@ const StepSubmit = ({ state, setState, hint }) => {
     columns,
     getCoreRowModel: getCoreRowModel()
   })
-
-  const calculateTableHeight = () => {
-
-  }
 
   return (
     <Grid>
@@ -332,6 +330,58 @@ const StepSubmit = ({ state, setState, hint }) => {
                 {table
                   .getRowModel()
                   .rows.filter(row => row.original?.matched_status === 'no_action')
+                  .map(row => {
+                    return (
+                      <tr key={row.id}>
+                        {row.getVisibleCells().map(cell => (
+                          <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+                        ))}
+                      </tr>
+                    )
+                  })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      {!!table.getRowModel().rows.filter(row => row.original?.matched_status === 'deleted_temp').length && (
+        <>
+          <Divider className='my-4'>پیش شماره های حذف شده</Divider>
+          <div className='overflow-x-auto' style={{ overflowY: 'auto', maxHeight: '600px' }}>
+            <table className={tableStyles.table}>
+              <thead
+                className='transition-all backdrop-blur-xl'
+                style={{
+                  position: 'sticky',
+                  top: 0,
+                  zIndex: 10
+                }}
+              >
+                {table.getHeaderGroups().map(headerGroup => (
+                  <tr key={headerGroup.id}>
+                    {headerGroup.headers.map(header => (
+                      <th key={header.id}>
+                        {header.isPlaceholder ? null : (
+                          <>
+                            <div className='flex items-center'>
+                              {flexRender(header.column.columnDef.header, header.getContext())}
+                              {{
+                                asc: <i className='tabler-chevron-up text-xl' />,
+                                desc: <i className='tabler-chevron-down text-xl' />
+                              }[header.column.getIsSorted()] ?? null}
+                            </div>
+                          </>
+                        )}
+                      </th>
+                    ))}
+                  </tr>
+                ))}
+              </thead>
+              <tbody>
+                {table
+                  .getRowModel()
+                  .rows.filter(row => row.original?.matched_status === 'deleted_temp')
                   .map(row => {
                     return (
                       <tr key={row.id}>

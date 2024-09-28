@@ -50,9 +50,9 @@ class ParseDocument(views.APIView):
                 return "خواندن بیش از 10 سطر با مشکل مواجه شد."
             else:
                 return (
-                    "خواندن سطر های زیر با مشکل مواجه شد:"
-                    + "\n"
-                    + "\n".join(["- " + r for r in failed_rows])
+                        "خواندن سطر های زیر با مشکل مواجه شد:"
+                        + "\n"
+                        + "\n".join(["- " + r for r in failed_rows])
                 )
 
     def post(self, request):
@@ -104,9 +104,9 @@ class ImportISMN(views.APIView):
                 return "خواندن بیش از 10 سطر با مشکل مواجه شد."
             else:
                 return (
-                    "خواندن سطر های زیر با مشکل مواجه شد:"
-                    + "\n"
-                    + "\n".join(["- " + r for r in failed_rows])
+                        "خواندن سطر های زیر با مشکل مواجه شد:"
+                        + "\n"
+                        + "\n".join(["- " + r for r in failed_rows])
                 )
 
     # @transaction.atomic
@@ -457,11 +457,14 @@ class DocumentRemoveDoc(generics.GenericAPIView):
     def retrieve(self, request, *args, **kwargs):
         instance = self.get_object()
         prefixes = [
-            prefix.matched_parent
-            for prefix in instance.prefixes.all()
-            if prefix.matched_status
-            in [MatchStatus.LENGTH_FIX, MatchStatus.EDIT_PREFIX, MatchStatus.NEW_PREFIX]
-            if prefix.matched_parent
+            *[
+                prefix.matched_parent
+                for prefix in instance.prefixes.all()
+                if prefix.matched_status
+                   in [MatchStatus.LENGTH_FIX, MatchStatus.EDIT_PREFIX, MatchStatus.NEW_PREFIX]
+                if prefix.matched_parent
+            ],
+            *[prefix for prefix in instance.deleted_prefixes.all()],
         ]
         serializer = self.get_serializer(prefixes, many=True)
         return serializer.data
@@ -502,7 +505,7 @@ class DocumentRunDoc(generics.GenericAPIView):
             prefix
             for prefix in instance.prefixes.all()
             if prefix.matched_status
-            in [MatchStatus.LENGTH_FIX, MatchStatus.NEW_PREFIX, MatchStatus.EDIT_PREFIX]
+               in [MatchStatus.LENGTH_FIX, MatchStatus.NEW_PREFIX, MatchStatus.EDIT_PREFIX]
         ]
         serializer = self.get_serializer(prefixes, many=True)
         return serializer.data

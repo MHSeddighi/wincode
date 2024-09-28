@@ -107,6 +107,10 @@ class PrefixParentSerializer(serializers.Serializer):
     description = serializers.CharField(required=False, allow_blank=True)
 
 
+class PrefixIdentifierSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+
+
 class PrefixSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
     code = serializers.SerializerMethodField()
@@ -209,6 +213,7 @@ class DocumentSerializer(serializers.Serializer):
     data_file = serializers.FileField()
     signed_file = serializers.FileField()
     prefixes = PrefixDocSerializer(many=True)
+    deleted_prefixes = PrefixDocSerializer(many=True)
 
     class Meta:
         ref_name = "DocumentDocumentSerializer"
@@ -271,6 +276,7 @@ class DocumentRemoveDocSerializer(serializers.Serializer):
 class DocumentUpdateSerializer(serializers.Serializer):
     status = serializers.CharField()
     prefixes = PrefixUpdateSerializer(many=True)
+    deleted_prefixes = PrefixIdentifierSerializer(many=True)
     number = serializers.HiddenField(default=Document.objects.next_number)
 
     def update(self, instance, validated_data):
@@ -307,6 +313,11 @@ class DocumentUpdateSerializer(serializers.Serializer):
                 **{**prefix_data, "matched_parent": parent, "matched_status": status},
             )
 
+        for prefix_data in validated_data.get("deleted_prefixes", []):
+            prefix = Prefix.objects.get(id=prefix_data.get("id"))
+            prefix.document_delete = instance
+            prefix.save()
+
         return instance
 
 
@@ -325,6 +336,10 @@ class DocumentConfirmSerializer(serializers.Serializer):
             if prefix.matched_parent:
                 prefix.matched_parent.is_active = False
                 prefix.matched_parent.save()
+            prefix.save()
+
+        for prefix in instance.deleted_prefixes.all():
+            prefix.is_active = False
             prefix.save()
 
         return instance

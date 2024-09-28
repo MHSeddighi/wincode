@@ -20,6 +20,7 @@ import StepEdit from '../wizard/StepEdit'
 import StepSubmit from '../wizard/StepSubmit'
 import StepInit from '../wizard/StepInit'
 import { useProfile } from '@/hooks/auth'
+import StepDelete from '@views/apps/document/wizard/StepDelete'
 
 const DocumentCard = () => {
   const [dialogOpen, setDialogOpen] = useState(false)
@@ -29,10 +30,10 @@ const DocumentCard = () => {
   const { can } = useProfile()
 
   const createDocumentMutation = useMutation({
-    mutationFn: async prefixes => {
+    mutationFn: async data => {
       await client.put(`/documents/${documentId}/update`, {
         status: 'pending',
-        prefixes
+        ...data
       })
     },
     onSuccess: () => {
@@ -43,7 +44,10 @@ const DocumentCard = () => {
   const handleCreateDocument = state => {
     toast.promise(
       async () => {
-        await createDocumentMutation.mutateAsync(state.result)
+        await createDocumentMutation.mutateAsync({
+          prefixes: state.result.filter(r => r.matched_status !== 'deleted_temp'),
+          deleted_prefixes: state.deleted
+        })
         setDialogOpen(false)
       },
       {
@@ -122,6 +126,17 @@ const DocumentCard = () => {
                 state={state}
                 setState={setState}
                 hint='در صورتی که میخواهید پیش شماره هایی را به صورت دستی اضافه کنید، از این قسمت استفاده کنید.'
+              />
+            )
+          },
+          {
+            title: 'حذف اطلاعات',
+            icon: 'tabler-trash',
+            render: ({ state, setState }) => (
+              <StepDelete
+                state={state}
+                setState={setState}
+                hint='برای حذف پیش شماره های موجود در سامانه آن ها را انتخاب کنید.'
               />
             )
           },

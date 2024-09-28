@@ -6,7 +6,14 @@
   <component name="ChangeListManager">
     <list default="true" id="e4b3ac80-e16b-4191-8c40-30fcd2921ca2" name="Changes" comment="Fix compare API to consider extra prefixes">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/documents/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/documents/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/documents/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/documents/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/prefixes/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/prefixes/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/template.docx" beforeDir="false" afterPath="$PROJECT_DIR$/template.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/office.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/office.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../web/src/views/apps/document/list/DocumentCard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/document/list/DocumentCard.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/document/list/DocumentListTable.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/document/list/DocumentListTable.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/document/wizard/StepSubmit.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/document/wizard/StepSubmit.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
