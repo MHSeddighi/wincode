@@ -4,7 +4,6 @@ import { useState } from 'react'
 
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
-import CardHeader from '@mui/material/CardHeader'
 
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
@@ -83,7 +82,6 @@ const DocumentCard = () => {
         },
         error: {
           render({ data }) {
-            console.log(data)
             return Array.isArray(data.response.data) ? data.response.data.join('\n') : 'مشکلی پیش امده است.'
           }
         }
@@ -112,12 +110,20 @@ const DocumentCard = () => {
           {
             title: 'ورود اطلاعات',
             icon: 'tabler-transfer-in',
-            render: ({ state, setState }) => <StepInit state={state} setState={setState} hint="سطر های زیر با موفقیت خوانده شدند." />
+            render: ({ state, setState }) => (
+              <StepInit state={state} setState={setState} hint='سطر های زیر با موفقیت خوانده شدند.' />
+            )
           },
           {
             title: 'ویرایش اطلاعات',
             icon: 'tabler-transfer-in',
-            render: ({ state, setState }) => <StepEdit state={state} setState={setState} hint="در صورتی که میخواهید پیش شماره هایی را به صورت دستی اضافه کنید، از این قسمت استفاده کنید." />
+            render: ({ state, setState }) => (
+              <StepEdit
+                state={state}
+                setState={setState}
+                hint='در صورتی که میخواهید پیش شماره هایی را به صورت دستی اضافه کنید، از این قسمت استفاده کنید.'
+              />
+            )
           },
           {
             title: 'تایید اطلاعات',

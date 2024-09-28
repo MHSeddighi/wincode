@@ -59,8 +59,7 @@ const PreviewCard = ({ id }) => {
           page: pagination.pageIndex + 1,
           size: pagination.pageSize,
           ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
-          code: data.code,
-          region: data.region
+          full_code: `${data.region || ''}${data.code || ''}`
         }
       })
 

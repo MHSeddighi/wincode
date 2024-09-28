@@ -14,6 +14,8 @@ import { DialogContentText } from '@mui/material'
 
 import { toast } from 'react-toastify'
 
+import { LoadingButton } from '@mui/lab'
+
 import DialogCloseButton from '@/components/DialogCloseButton'
 import CustomTextField from '@core/components/mui/TextField'
 
@@ -35,12 +37,12 @@ function isEmpty(obj) {
 
 const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   // States
-  const [data, setData] = useState()
-  const [params, setParams] = useState({})
+  const [data, setData] = useState({})
   const [alertOpen, setAlertOpen] = useState(false)
-  const [checked, setChecked] = useState(false)
+  const [found, setFound] = useState(null)
   const [errors, setErrors] = useState({})
   const [submitLoading, setSubmitLoading] = useState(false)
+  const [checkedCode, setCheckedCode] = useState('.')
 
   useEffect(() => {
     const newErrors = {}
@@ -63,7 +65,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
       }
     }
 
-    if (data?.range_min && data?.range_max) {
+    if ((data?.range_min || data?.range_min === 0) && (data?.range_max || data?.range_max === 0)) {
       if (data.range_min > data.range_max) {
         newErrors.range_max = {
           error: true,
@@ -73,13 +75,12 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     }
 
     setErrors(newErrors)
-  }, [data])
+  }, [data?.range_min, data?.range_max])
 
   useEffect(() => {
     let newData = data
 
     if (data?.state) {
-
       const myCities = getCities(data.state)[0]
 
       if (myCities) {
@@ -96,66 +97,32 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
 
   useEffect(() => {
     setData({ ...initial })
+    setFound(initial.matched_parent)
+    setCheckedCode(getFullCode(initial))
   }, [initial])
 
+  const getFullCode = data => {
+    return `${data?.region || ''}${data?.code || ''}`
+  }
+
   const getParams = () => {
-    var paramData = {}
+    return { full_code: getFullCode(data) }
+  }
 
-    // if (data?.code) {
-    //   paramData = { ...paramData, code: data?.code }
-    // }
-    //
-    // if (data?.region) {
-    //   paramData = { ...paramData, region: data?.region }
-    // }
+  const isChecked = () => {
+    return checkedCode === getFullCode(data)
+  }
 
-    paramData = { full_code: `${data?.region || ''}${data?.code || ''}` }
-
-    setParams(paramData)
-
-    return paramData
+  const canSearch = () => {
+    return data?.code && !isChecked()
   }
 
   const handleClose = () => {
     setOpen(false)
   }
 
-  const getNewData = (prevData = data) => {
-    let newData = { ...prevData }
-
-    if (prevData.prefixFound) {
-      const matched_parent = {
-        id: prevData.id,
-        operator: prevData.operator,
-        range_min: prevData.range_min,
-        range_max: prevData.range_max
-      }
-
-      newData = {
-        ...newData,
-        matched_parent
-      }
-    }
-
-    newData.matched_status = undefined
-
-    console.log({ newData })
-
-    return newData
-  }
-
-  const handleSubmit = async (e, { callFrom = 'submit' }) => {
-    e.preventDefault()
-    e.stopPropagation()
-
-    switch (callFrom) {
-      case 'submit':
-        onSubmitForm()
-        break
-      case 'search':
-        onSearchClicked()
-        break
-    }
+  const getSubmitData = () => {
+    return found ? { ...data, matched_parent: found } : data
   }
 
   const handleReset = e => {
@@ -174,70 +141,73 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
       scpc: '',
       range_min: 0,
       range_max: 0,
-      description: '',
-      prefixFound: false
+      description: ''
     }))
-    setParams({})
-    setChecked(false)
+    setFound(null)
+    setCheckedCode('.')
+  }
+
+  const fetchPrefix = async params => {
+    setSubmitLoading(true)
+
+    const res = await client
+      .get('/prefixes', {
+        params: {
+          page: 1,
+          size: 1,
+          ...params
+        }
+      })
+      .finally(() => {
+        setSubmitLoading(false)
+      })
+
+    const results = res.data?.results ?? []
+
+    return results.length > 0 ? results[0] : null
+  }
+
+  const submitAndClose = () => {
+    onSubmit(getSubmitData())
+    setFound(null)
+    setCheckedCode('.')
+    setOpen(false)
   }
 
   const onSubmitForm = async () => {
-    var p = getParams()
-
-    if (checked) {
-      onSubmit(getNewData())
-      setOpen(false)
-    } else if (p?.code || p?.region) {
-      setSubmitLoading(true)
-
-      const res = await client
-        .get('/prefixes', {
-          params: {
-            page: 1,
-            size: 1,
-            ...getParams()
-          }
-        })
-        .finally(() => {
-          setSubmitLoading(false)
-        })
-
-      const results = res.data?.results ?? []
-
-      if (results.length > 0) {
-        setData({ ...results[0], prefixFound: true })
-        setChecked(true)
-        setAlertOpen(true)
-        onSubmit(getNewData({ ...results[0], prefixFound: true }))
-      } else {
-        onSubmit(getNewData({ ...data, prefixFound: false }))
-        setData(d => ({ ...d, prefixFound: false }))
-        setOpen(false)
-      }
+    if (isChecked() || !canSearch()) {
+      submitAndClose()
     } else {
-      onSubmit(getNewData())
-      setOpen(false)
+      const found = await onSearchClicked()
+
+      if (!found) {
+        submitAndClose()
+      }
     }
   }
 
   const onSearchClicked = async () => {
-    const res = await client.get('/prefixes', {
-      params: {
-        page: 1,
-        size: 1,
-        ...getParams()
-      }
-    })
+    const result = await fetchPrefix(getParams())
 
-    const results = res.data?.results ?? []
+    setCheckedCode(getFullCode(data))
 
-    if (results.length > 0) {
-      setData({ ...results[0], prefixFound: true })
-      setChecked(true)
+    if (result) {
+      setData(data => ({
+        ...result,
+        operator: data.operator || result.operator,
+        range_min: data.range_min || result.range_min,
+        range_max: data.range_max || result.range_max,
+        matched_status: null
+      }))
+      setFound(result)
       setAlertOpen(true)
+
+      return true
     } else {
-      setData(d => ({ ...d, prefixFound: false }))
-      toast.error('پیش شماره ای با این کد وجود ندارد')
+      setFound(null)
+      toast.info('پیش شماره ای با این کد وجود ندارد')
+
+      return false
     }
   }
 
@@ -292,11 +262,10 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 label='کد استان'
                 placeholder='کد استان بدون ۰ ابتدا'
                 type='number'
-                disabled={data?.prefixFound || false}
+                disabled={found}
                 value={data?.region}
                 onChange={e => {
                   setData({ ...data, region: e.target.value })
-                  setChecked(false)
                 }}
               />
             </Grid>
@@ -306,25 +275,25 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 label='کد'
                 placeholder='پیش شماره'
                 type='number'
-                disabled={data?.prefixFound || false}
+                disabled={found}
                 value={data?.code}
                 onChange={e => {
                   setData({ ...data, code: e.target.value })
-                  setChecked(false)
                 }}
               />
             </Grid>
 
             <Grid item xs={12} sm={2} className='justify-center items-end flex'>
-              <Button
+              <LoadingButton
+                loading={submitLoading}
                 variant='tonal'
                 color='primary'
                 type='button'
-                disabled={checked || !data?.code || data?.prefixFound}
-                onClick={e => handleSubmit(e, { callFrom: 'search' })}
+                disabled={!canSearch()}
+                onClick={() => onSearchClicked()}
               >
                 جستجو
-              </Button>
+              </LoadingButton>
             </Grid>
 
             <Grid item xs={12} sm={data?.state && data?.city ? 6 : 12}>
@@ -332,7 +301,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 select
                 fullWidth
                 label='استان'
-                disabled={data?.prefixFound || false}
+                disabled={found}
                 value={data?.state || ''}
                 onChange={e => onStateChange(e.target.value)}
               >
@@ -351,7 +320,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                   select
                   fullWidth
                   label='شهرستان'
-                  disabled={data?.prefixFound || false}
+                  disabled={found}
                   value={data?.city || ''}
                   onChange={e => setData({ ...data, city: e.target.value })}
                 >
@@ -399,7 +368,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
               <CustomTextField
                 fullWidth
                 label='SC/PC'
-                disabled={data?.prefixFound || false}
+                disabled={found}
                 value={data?.scpc}
                 onChange={e => setData({ ...data, scpc: e.target.value })}
               />
@@ -408,7 +377,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
               <CustomTextField
                 fullWidth
                 label='نام مرکز'
-                disabled={data?.prefixFound || false}
+                disabled={found}
                 value={data?.center_name}
                 onChange={e => setData({ ...data, center_name: e.target.value })}
               />
@@ -418,7 +387,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 select
                 fullWidth
                 label='نوع مرکز'
-                disabled={data?.prefixFound || false}
+                disabled={found}
                 value={data?.center_type || ''}
                 onChange={e => setData({ ...data, center_type: e.target.value })}
               >
@@ -429,9 +398,19 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 ))}
               </CustomTextField>
             </Grid>
+            <Grid item xs={12} sm={12}>
+              <CustomTextField
+                fullWidth
+                multiline
+                rows={3}
+                label='توضیحات'
+                disabled={found}
+                value={data?.description}
+                onChange={e => setData({ ...data, description: e.target.value })}
+              />
+            </Grid>
           </Grid>
         </DialogContent>
-        {/*{query.isFetching && <LinearProgress />}*/}
         <DialogActions className='justify-start pbs-0 sm:pbe-16 sm:pli-16'>
           <Button className='ml-auto' variant='outlined' color='primary' type='button' onClick={handleReset}>
             بازگردانی
@@ -444,7 +423,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
             color='success'
             type='submit'
             disabled={!isEmpty(errors) || submitLoading}
-            onClick={e => handleSubmit(e, { callFrom: 'submit' })}
+            onClick={() => onSubmitForm()}
           >
             تایید
           </Button>
@@ -464,12 +443,12 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
         <DialogTitle id='alert-dialog-title'>رونویسی پیش شماره؟</DialogTitle>
         <DialogContent>
           <DialogContentText id='alert-dialog-description'>
-            اطلاعات پیش شماره پیدا شد: <strong>{data?.operator}</strong> -{' '}
+            اطلاعات پیش شماره پیدا شد: <strong>{found?.operator}</strong> -{' '}
             <strong>
-              {data?.range_max || 0}-{data?.range_min || 0}
+              {found?.range_max || 0}-{found?.range_min || 0}
             </strong>{' '}
-            - <strong>{data?.center_name}</strong> - <strong>{data?.scpc}</strong> - <strong>{data?.state}</strong> -{' '}
-            <strong>{data?.city}</strong>
+            - <strong>{found?.center_name}</strong> - <strong>{found?.scpc}</strong> - <strong>{found?.state}</strong> -{' '}
+            <strong>{found?.city}</strong>
             <br />
             برای رونویسی اطلاعات، روی دکمه تایید کلیک کنید.
           </DialogContentText>
