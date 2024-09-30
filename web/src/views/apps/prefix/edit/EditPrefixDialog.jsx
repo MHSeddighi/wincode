@@ -35,7 +35,14 @@ function isEmpty(obj) {
   return true
 }
 
-const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
+const EditPrefixDialog = ({
+  open,
+  setOpen,
+  initial,
+  onSubmit,
+  queryFn,
+  filterFn = (fieldName, queryResult) => true
+}) => {
   // States
   const [data, setData] = useState({})
   const [alertOpen, setAlertOpen] = useState(false)
@@ -97,7 +104,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
 
   useEffect(() => {
     setData({ ...initial })
-    setFound(initial.matched_parent)
+    setFound(initial?.matched_parent)
     setCheckedCode(getFullCode(initial))
   }, [initial])
 
@@ -147,26 +154,6 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
     setCheckedCode('.')
   }
 
-  const fetchPrefix = async params => {
-    setSubmitLoading(true)
-
-    const res = await client
-      .get('/prefixes', {
-        params: {
-          page: 1,
-          size: 1,
-          ...params
-        }
-      })
-      .finally(() => {
-        setSubmitLoading(false)
-      })
-
-    const results = res.data?.results ?? []
-
-    return results.length > 0 ? results[0] : null
-  }
-
   const submitAndClose = () => {
     onSubmit(getSubmitData())
     setFound(null)
@@ -187,7 +174,14 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
   }
 
   const onSearchClicked = async () => {
-    const result = await fetchPrefix(getParams())
+    let result
+
+    try {
+      setSubmitLoading(true)
+      result = await queryFn(getParams())
+    } finally {
+      setSubmitLoading(false)
+    }
 
     setCheckedCode(getFullCode(data))
 
@@ -252,6 +246,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 fullWidth
                 label='بهره بردار'
                 placeholder='شرکت بهره بردار'
+                disabled={filterFn('operator', found)}
                 value={data?.operator}
                 onChange={e => setData({ ...data, operator: e.target.value })}
               />
@@ -262,7 +257,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 label='کد استان'
                 placeholder='کد استان بدون ۰ ابتدا'
                 type='number'
-                disabled={found}
+                disabled={filterFn('region', found)}
                 value={data?.region}
                 onChange={e => {
                   setData({ ...data, region: e.target.value })
@@ -275,7 +270,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 label='کد'
                 placeholder='پیش شماره'
                 type='number'
-                disabled={found}
+                disabled={filterFn('code', found)}
                 value={data?.code}
                 onChange={e => {
                   setData({ ...data, code: e.target.value })
@@ -301,7 +296,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 select
                 fullWidth
                 label='استان'
-                disabled={found}
+                disabled={filterFn('state', found)}
                 value={data?.state || ''}
                 onChange={e => onStateChange(e.target.value)}
               >
@@ -320,7 +315,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                   select
                   fullWidth
                   label='شهرستان'
-                  disabled={found}
+                  disabled={filterFn('city', found)}
                   value={data?.city || ''}
                   onChange={e => setData({ ...data, city: e.target.value })}
                 >
@@ -346,6 +341,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 label='کمینه طول ارقام'
                 type='number'
                 placeholder='0'
+                disabled={filterFn('range_min', found)}
                 value={data?.range_min}
                 onChange={e => setData({ ...data, range_min: parseInt(e.target.value) })}
                 InputProps={{ inputProps: { min: 0, max: 8 } }}
@@ -359,6 +355,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 type='number'
                 placeholder='0'
                 value={data?.range_max}
+                disabled={filterFn('range_max', found)}
                 onChange={e => setData({ ...data, range_max: parseInt(e.target.value) })}
                 InputProps={{ inputProps: { min: 0, max: 8 } }}
                 {...errors.range_max}
@@ -368,7 +365,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
               <CustomTextField
                 fullWidth
                 label='SC/PC'
-                disabled={found}
+                disabled={filterFn('scpc', found)}
                 value={data?.scpc}
                 onChange={e => setData({ ...data, scpc: e.target.value })}
               />
@@ -377,7 +374,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
               <CustomTextField
                 fullWidth
                 label='نام مرکز'
-                disabled={found}
+                disabled={filterFn('center_name', found)}
                 value={data?.center_name}
                 onChange={e => setData({ ...data, center_name: e.target.value })}
               />
@@ -387,7 +384,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 select
                 fullWidth
                 label='نوع مرکز'
-                disabled={found}
+                disabled={filterFn('center_type', found)}
                 value={data?.center_type || ''}
                 onChange={e => setData({ ...data, center_type: e.target.value })}
               >
@@ -404,7 +401,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
                 multiline
                 rows={3}
                 label='توضیحات'
-                disabled={found}
+                disabled={filterFn('description', found)}
                 value={data?.description}
                 onChange={e => setData({ ...data, description: e.target.value })}
               />
@@ -422,7 +419,7 @@ const EditPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
             variant='tonal'
             color='success'
             type='submit'
-            disabled={!isEmpty(errors) || submitLoading}
+            disabled={!isEmpty(errors) || submitLoading || filterFn('submit', found)}
             onClick={() => onSubmitForm()}
           >
             تایید

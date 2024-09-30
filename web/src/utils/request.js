@@ -32,7 +32,7 @@ export function parseObject(input) {
 
   for (const key in input) {
     if (input.hasOwnProperty(key)) {
-      if (key.endsWith('__isnull')) {
+      if (key.endsWith('__isnull') && input[key] === 'true') {
         output[key.replace(/__isnull$/gm, '')] = ['-']
       } else if (key.endsWith('__contains')) {
         output[key.replace(/__contains$/gm, '')] = [input[key]]

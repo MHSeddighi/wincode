@@ -24,7 +24,7 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
         title={title}
         action={
           <IconButton size='small' aria-label='collapse' onClick={() => setCollapse(!collapse)}>
-            <i className={classNames(collapse ? 'tabler-chevron-down' : 'tabler-chevron-up', 'text-xl')} />
+            <i className={classNames(collapse ? 'tabler-chevron-left' : 'tabler-chevron-down', 'text-xl')} />
           </IconButton>
         }
       />
@@ -157,16 +157,6 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
                 )}
               />
             </Grid>
-
-            {/* <Grid item xs={12} sm={12}>
-              <CustomTextField
-                value={filters.description || ''}
-                multiline
-                fullWidth
-                label='توضیحات'
-                onChange={e => onFiltersChange({ ...filters, description: e.target.value })}
-              />
-            </Grid> */}
           </Grid>
         </CardContent>
       </Collapse>

@@ -67,17 +67,19 @@ const VerticalMenu = ({ scrollMenu }) => {
         <MenuItem href='/home' icon={<i className='tabler-smart-home' />}>
           خانه
         </MenuItem>
-        <MenuItem href='/prefixes' icon={<i className='tabler-number-123' />}>
-          پیش شماره ها
-        </MenuItem>
+        <SubMenu label="پیش شماره ها" icon={<i className='tabler-number-123' />}>
+          <MenuItem href='/prefixes' icon={<i className='tabler-rubber-stamp' />}>
+            معتبر
+          </MenuItem>
+          <MenuItem href='/prefixes/drafts' icon={<i className='tabler-notes-off' />}>
+            فاقد سند
+          </MenuItem>
+        </SubMenu>
         <MenuItem href='/documents' icon={<i className='tabler-license' />}>
           اسناد
         </MenuItem>
         {can('change', 'setting') && (
           <SubMenu label='تنظیمات' icon={<i className='tabler-settings' />}>
-            {/* <MenuItem href='/users' icon={<i className='tabler-users' />}>
-            مدیریت کاربران
-          </MenuItem> */}
             <MenuItem href='/restore' icon={<i className='tabler-restore' />}>
               بازنشانی اطلاعات
             </MenuItem>

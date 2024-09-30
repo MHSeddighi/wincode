@@ -1,0 +1,243 @@
+'use client'
+
+import { useEffect, useMemo, useState } from 'react'
+
+import Link from 'next/link'
+
+import { usePathname, useRouter } from 'next/navigation'
+
+import Card from '@mui/material/Card'
+import CardContent from '@mui/material/CardContent'
+import Button from '@mui/material/Button'
+import Typography from '@mui/material/Typography'
+import Checkbox from '@mui/material/Checkbox'
+import IconButton from '@mui/material/IconButton'
+import MenuItem from '@mui/material/MenuItem'
+import Chip from '@mui/material/Chip'
+
+import { createColumnHelper, getCoreRowModel, useReactTable } from '@tanstack/react-table'
+
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+
+import { digitsEnToFa } from '@persian-tools/persian-tools'
+
+import { toast } from 'react-toastify'
+
+import PagedListTable from '@/components/PagedListTable'
+import LazyLink from '@/components/LazyLink'
+import CustomTextField from '@core/components/mui/TextField'
+
+import { createParams, paramsToString, transformObject } from '@/utils/request'
+
+import client from '@/libs/api'
+import EditPrefixDialog from '@views/apps/prefix/edit/EditPrefixDialog'
+
+
+// Column Definitions
+const columnHelper = createColumnHelper()
+
+
+const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorting }) => {
+  const [open, setOpen] = useState(false)
+
+  const query = useQuery({
+    queryKey: ['prefixes', pagination, sorting, filters],
+    queryFn: async () => {
+      const res = await client.get('/prefixes', {
+        params: createParams(pagination, sorting, filters)
+      })
+
+      return res.data
+    },
+    placeholderData: keepPreviousData
+  })
+
+  const [rowSelection, setRowSelection] = useState({})
+
+  useEffect(() => {
+    if (query.error) {
+      toast.error('خطا در دریافت اطلاعات')
+      console.log(query.error)
+    }
+  }, [query.error])
+
+  const columns = useMemo(
+    () => [
+      {
+        id: 'select',
+        header: ({ table }) => (
+          <Checkbox
+            {...{
+              checked: table.getIsAllRowsSelected(),
+              indeterminate: table.getIsSomeRowsSelected(),
+              onChange: table.getToggleAllRowsSelectedHandler()
+            }}
+          />
+        ),
+        cell: ({ row }) => (
+          <Checkbox
+            {...{
+              checked: row.getIsSelected(),
+              disabled: !row.getCanSelect(),
+              indeterminate: row.getIsSomeSelected(),
+              onChange: row.getToggleSelectedHandler()
+            }}
+          />
+        )
+      },
+      columnHelper.accessor('operator', {
+        header: 'بهره بردار',
+        cell: ({ row }) => <Typography>{row.original.operator}</Typography>
+      }),
+      columnHelper.accessor('range', {
+        header: 'ارقام مشترک',
+        enableSorting: false,
+        cell: ({ row }) => (
+          <Typography>
+            <Chip
+              label={`${row.original.range_max} - ${row.original.range_min}`}
+              color='primary'
+              size='small'
+              variant='tonal'
+            />
+          </Typography>
+        )
+      }),
+      columnHelper.accessor('center_name', {
+        header: 'مرکز',
+        cell: ({ row }) => <Typography>{row.original.center_name}</Typography>
+      }),
+      columnHelper.accessor('region', {
+        header: 'کد استان',
+        cell: ({ row }) => <Typography>{digitsEnToFa(row.original.region || '-')}</Typography>
+      }),
+      columnHelper.accessor('code', {
+        header: 'کد',
+        cell: ({ row }) => <Typography>{digitsEnToFa(row.original.code || '-')}</Typography>
+      }),
+      columnHelper.accessor('scpc', {
+        header: 'SC/PC',
+        cell: ({ row }) => <Typography>{row.original.scpc}</Typography>
+      }),
+      columnHelper.accessor('state', {
+        header: 'استان',
+        cell: ({ row }) => <Typography>{row.original.state}</Typography>
+      }),
+      columnHelper.accessor('city', {
+        header: 'شهرستان',
+        cell: ({ row }) => <Typography>{row.original.city}</Typography>
+      })
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  )
+
+  const table = useReactTable({
+    data: query.data?.results ?? [],
+    rowCount: query.data?.count,
+    columns,
+    state: {
+      rowSelection,
+      pagination,
+      sorting
+    },
+    initialState: {
+      pagination: {
+        pageSize: 10
+      }
+    },
+    manualPagination: true,
+    manualSorting: true,
+    enableRowSelection: true,
+    onPaginationChange: setPagination,
+    onSortingChange: setSorting,
+    onRowSelectionChange: setRowSelection,
+    getCoreRowModel: getCoreRowModel()
+  })
+
+  const fetchPrefix = async params => {
+    const res = await client
+      .get('/prefixes', {
+        params: {
+          page: 1,
+          size: 1,
+          ...params
+        }
+      })
+
+    const results = res.data?.results ?? []
+
+    return results.length > 0 ? results[0] : null
+  }
+
+  const queryClient = useQueryClient()
+
+  const createPrefixMutation = useMutation({
+    mutationFn: async data => {
+      await client.post(`/prefixes/create`, data)
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries('prefixes')
+      toast.success("پیش شماره با موفقیت ایجاد شد")
+    }
+  })
+
+
+
+  return (
+    <Card>
+      <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4'>
+        <div className='flex items-center justify-between gap-4'>
+          <div className='flex items-center gap-2'>
+            <Typography className='hidden sm:block'>نمایش</Typography>
+            <CustomTextField
+              select
+              value={table.getState().pagination.pageSize}
+              onChange={e => table.setPageSize(Number(e.target.value))}
+              className='is-[70px]'
+            >
+              <MenuItem value='10'>10</MenuItem>
+              <MenuItem value='25'>25</MenuItem>
+              <MenuItem value='50'>50</MenuItem>
+            </CustomTextField>
+          </div>
+          {/* <CustomTextField
+            // value={globalFilter ?? ''}
+            // onChange={value => setGlobalFilter(String(value))}
+            placeholder='فیلتر بر اساس شماره'
+            className='is-[250px]'
+          /> */}
+        </div>
+        <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
+          <Button
+            color='success'
+            variant='contained'
+            onClick={() => setOpen(true)}
+            startIcon={<i className='tabler-plus' />}
+            className='is-full sm:is-auto'
+          >
+            افزودن پیش شماره
+          </Button>
+
+          <Button
+            variant='contained'
+            component={LazyLink}
+            target='_blank'
+            startIcon={<i className='tabler-printer' />}
+            href={`/api/prefixes/export?${paramsToString({
+              ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
+              ...transformObject(filters)
+            })}`}
+            className='is-full sm:is-auto'
+          >
+            دریافت خروجی
+          </Button>
+        </div>
+      </CardContent>
+      <EditPrefixDialog open={open} setOpen={setOpen} onSubmit={createPrefixMutation.mutate} filterFn={(fieldName, queryResult) => !!queryResult} queryFn={fetchPrefix} />
+      <PagedListTable table={table} query={query} />
+    </Card>
+  )
+}
+
+export default PrefixListTable

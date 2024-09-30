@@ -1,4 +1,6 @@
 from rest_framework import serializers
+
+from apps.prefixes.models import Prefix
 from utils.serializers import JalaliDateField, JalaliDateTimeField
 
 
@@ -47,6 +49,32 @@ class PrefixSerializer(serializers.Serializer):
 
     def get_code(self, obj):
         return obj.code[0:4] if obj.region else obj.code
+
+
+class PrefixCreateSerializer(serializers.ModelSerializer):
+    code = serializers.CharField()
+    region = serializers.CharField()
+    state = serializers.CharField()
+    city = serializers.CharField()
+    operator = serializers.CharField()
+    center_type = serializers.CharField()
+    center_name = serializers.CharField()
+    scpc = serializers.CharField()
+
+    range_min = serializers.IntegerField()
+    range_max = serializers.IntegerField()
+
+    description = serializers.CharField()
+
+    def create(self, validated_data):
+        instance = super().create(validated_data)
+        instance.is_active = True
+        instance.save()
+        return instance
+
+    class Meta:
+        model = Prefix
+        fields = "__all__"
 
 
 class ISMNSerializer(serializers.Serializer):

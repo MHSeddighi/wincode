@@ -10,7 +10,7 @@ from rest_framework import filters, generics
 
 from .filters import PrefixFilter
 from .models import Prefix
-from .serializers import ISMNSerializer, PrefixSerializer, ValueSerializer
+from .serializers import ISMNSerializer, PrefixSerializer, ValueSerializer, PrefixCreateSerializer
 
 
 class PrefixList(generics.ListAPIView):
@@ -79,6 +79,11 @@ class ValueList(generics.ListAPIView):
             .filter(**{f"{field}__isnull": False})
             .distinct()
         )
+
+
+class PrefixCreate(generics.CreateAPIView):
+    queryset = Prefix.objects.all()
+    serializer_class = PrefixCreateSerializer
 
 
 class ExportPrefixes(generics.GenericAPIView):

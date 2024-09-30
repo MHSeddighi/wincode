@@ -12,6 +12,7 @@ import { v4 as uuidv4 } from 'uuid'
 import EditPrefixDialog from '../../prefix/edit/EditPrefixDialog'
 import ListTable from '@components/ListTable'
 import { columnHelper, commonHeaders } from '@/libs/table'
+import client from '@/libs/api'
 
 const StepEdit = ({ state, setState, hint }) => {
   const [currentRow, setCurrentRow] = useState(null)
@@ -86,6 +87,23 @@ const StepEdit = ({ state, setState, hint }) => {
     })
   }
 
+  const fetchPrefix = async params => {
+
+    const res = await client
+      .get('/prefixes', {
+        params: {
+          page: 1,
+          size: 1,
+          document__number__isnull: false,
+          ...params
+        }
+      })
+
+    const results = res.data?.results ?? []
+
+    return results.length > 0 ? results[0] : null
+  }
+
   const table = useReactTable({
     data: sortData(),
     columns,
@@ -107,7 +125,20 @@ const StepEdit = ({ state, setState, hint }) => {
       </div>
       <ListTable table={table} />
       {currentRow?.original && (
-        <EditPrefixDialog open={open} setOpen={setOpen} initial={currentRow?.original} onSubmit={handleUpdateRow} />
+        <EditPrefixDialog
+          open={open}
+          setOpen={setOpen}
+          initial={currentRow?.original}
+          onSubmit={handleUpdateRow}
+          filterFn={(fieldName, queryResult) => {
+            if (!queryResult) return false
+
+            return ['region', 'code', 'state', 'city', 'scpc', 'center_name', 'center_type', 'description'].includes(
+              fieldName
+            )
+          }}
+          queryFn={fetchPrefix}
+        />
       )}
     </Grid>
   )

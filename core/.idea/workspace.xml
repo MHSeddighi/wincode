@@ -6,14 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="e4b3ac80-e16b-4191-8c40-30fcd2921ca2" name="Changes" comment="Fix compare API to consider extra prefixes">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/documents/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/documents/serializers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/documents/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/documents/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/prefixes/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/prefixes/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/template.docx" beforeDir="false" afterPath="$PROJECT_DIR$/template.docx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/office.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/office.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/document/list/DocumentCard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/document/list/DocumentCard.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/document/list/DocumentListTable.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/document/list/DocumentListTable.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/document/wizard/StepSubmit.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/document/wizard/StepSubmit.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/prefixes/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/prefixes/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/prefixes/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/prefixes/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/prefixes/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/prefixes/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web/src/components/layout/vertical/VerticalMenu.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/components/layout/vertical/VerticalMenu.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web/src/views/apps/prefix/list/PrefixCard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../web/src/views/apps/prefix/list/PrefixCard.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -124,6 +121,8 @@
       <workItem from="1727165834029" duration="1212000" />
       <workItem from="1727206690432" duration="3332000" />
       <workItem from="1727296535187" duration="13085000" />
+      <workItem from="1727526210885" duration="2844000" />
+      <workItem from="1727708057799" duration="3455000" />
     </task>
     <task id="LOCAL-00001" summary="Change DB default of execution to executed">
       <option name="closed" value="true" />
