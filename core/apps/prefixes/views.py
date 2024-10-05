@@ -87,6 +87,11 @@ class PrefixCreate(generics.CreateAPIView):
     serializer_class = PrefixCreateSerializer
 
 
+class PrefixDelete(generics.DestroyAPIView):
+    queryset = Prefix.objects.all()
+    serializer_class = PrefixCreateSerializer
+
+
 class ExportPrefixes(generics.GenericAPIView):
     queryset = Prefix.objects.all().select_related("document")
     serializer_class = ISMNSerializer

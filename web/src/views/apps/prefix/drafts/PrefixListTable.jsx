@@ -2,10 +2,6 @@
 
 import { useEffect, useMemo, useState } from 'react'
 
-import Link from 'next/link'
-
-import { usePathname, useRouter } from 'next/navigation'
-
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Button from '@mui/material/Button'
@@ -23,6 +19,16 @@ import { digitsEnToFa } from '@persian-tools/persian-tools'
 
 import { toast } from 'react-toastify'
 
+import Dialog from '@mui/material/Dialog'
+
+import DialogTitle from '@mui/material/DialogTitle'
+
+import DialogContent from '@mui/material/DialogContent'
+
+import DialogContentText from '@mui/material/DialogContentText'
+
+import DialogActions from '@mui/material/DialogActions'
+
 import PagedListTable from '@/components/PagedListTable'
 import LazyLink from '@/components/LazyLink'
 import CustomTextField from '@core/components/mui/TextField'
@@ -32,13 +38,14 @@ import { createParams, paramsToString, transformObject } from '@/utils/request'
 import client from '@/libs/api'
 import EditPrefixDialog from '@views/apps/prefix/edit/EditPrefixDialog'
 
-
-// Column Definitions
 const columnHelper = createColumnHelper()
-
 
 const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorting }) => {
   const [open, setOpen] = useState(false)
+  const [descOpen, setDescOpen] = useState(false)
+  const [warnOpen, setWarnOpen] = useState(false)
+  const [description, setDescription] = useState('')
+  const [currentRowId, setCurrentRowId] = useState(null)
 
   const query = useQuery({
     queryKey: ['prefixes', pagination, sorting, filters],
@@ -126,6 +133,30 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
       columnHelper.accessor('city', {
         header: 'شهرستان',
         cell: ({ row }) => <Typography>{row.original.city}</Typography>
+      }),
+      columnHelper.accessor('action', {
+        header: 'عملیات',
+        cell: ({ row }) => (
+          <div className='flex items-center'>
+            <IconButton onClick={() => {
+              setCurrentRowId(row.original.id)
+              setWarnOpen(true)
+            }}>
+              <i className='tabler-trash text-[22px] text-error' />
+            </IconButton>
+            {row.original.description && (
+              <IconButton
+                onClick={() => {
+                  setDescription(row.original.description)
+                  setDescOpen(true)
+                }}
+              >
+                <i className='tabler-article text-[22px] text-textSecondary' />
+              </IconButton>
+            )}
+          </div>
+        ),
+        enableSorting: false
       })
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -156,14 +187,13 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
   })
 
   const fetchPrefix = async params => {
-    const res = await client
-      .get('/prefixes', {
-        params: {
-          page: 1,
-          size: 1,
-          ...params
-        }
-      })
+    const res = await client.get('/prefixes', {
+      params: {
+        page: 1,
+        size: 1,
+        ...params
+      }
+    })
 
     const results = res.data?.results ?? []
 
@@ -178,7 +208,7 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
     },
     onSuccess: () => {
       queryClient.invalidateQueries('prefixes')
-      toast.success("پیش شماره با موفقیت ایجاد شد")
+      toast.success('پیش شماره با موفقیت ایجاد شد')
     },
     onError: e => {
       if (Array.isArray(e.response.data.new_password)) {
@@ -191,7 +221,24 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
     }
   })
 
+  const deletePrefixMutation = useMutation({
+    mutationFn: async rowId => {
+      await client.delete(`/prefixes/${rowId}/delete`)
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries('prefixes')
+      toast.success('پیش شماره با موفقیت حذف شد')
+    },
+    onError: e => {
+      if (Array.isArray(e.response.data.new_password)) {
+        toast.error(e.response.data.new_password.join('\n'))
+      } else {
+        toast.error('مشکلی پیش امده است.')
+      }
 
+      console.error(e)
+    }
+  })
 
   return (
     <Card>
@@ -243,8 +290,76 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
           </Button>
         </div>
       </CardContent>
-      <EditPrefixDialog open={open} setOpen={setOpen} onSubmit={createPrefixMutation.mutate} filterFn={(fieldName, queryResult) => !!queryResult} queryFn={fetchPrefix} />
+      <EditPrefixDialog
+        open={open}
+        setOpen={setOpen}
+        onSubmit={createPrefixMutation.mutate}
+        filterFn={(fieldName, queryResult) => !!queryResult}
+        queryFn={fetchPrefix}
+        override={false}
+      />
       <PagedListTable table={table} query={query} />
+
+      <Dialog
+        open={descOpen}
+        aria-labelledby='alert-dialog-title'
+        aria-describedby='alert-dialog-description'
+        onClose={(event, reason) => {
+          if (reason !== 'backdropClick') {
+            setDescOpen(false)
+          }
+        }}
+      >
+        <DialogTitle id='alert-dialog-title'>توضیحات</DialogTitle>
+        <DialogContent>
+          <DialogContentText id='alert-dialog-description'>{description}</DialogContentText>
+        </DialogContent>
+        <DialogActions className='dialog-actions-dense'>
+          <Button
+            onClick={() => {
+              setDescOpen(false)
+              setDescription('')
+            }}
+          >
+            تایید
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Dialog
+        open={warnOpen}
+        aria-labelledby='alert-dialog-title'
+        aria-describedby='alert-dialog-description'
+        onClose={(event, reason) => {
+          if (reason !== 'backdropClick') {
+            setWarnOpen(false)
+          }
+        }}
+      >
+        <DialogTitle id='alert-dialog-title'>حذف پیش شماره؟</DialogTitle>
+        <DialogContent>
+          <DialogContentText id='alert-dialog-description'>
+            آیا از حذف پیش شماره اطمینان دارید؟
+            <br/>
+            <strong>
+            این عمل قابل بازگشت نیست.
+            </strong>
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions className='dialog-actions-dense'>
+            <Button onClick={() => setWarnOpen(false)}>
+              انصراف
+            </Button>
+            <Button
+              onClick={() => {
+                deletePrefixMutation.mutate(currentRowId)
+                setWarnOpen(false)
+              }}
+            >
+              تایید
+            </Button>
+        </DialogActions>
+      </Dialog>
     </Card>
   )
 }

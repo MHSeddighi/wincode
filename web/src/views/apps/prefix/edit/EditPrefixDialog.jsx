@@ -41,7 +41,8 @@ const EditPrefixDialog = ({
   initial,
   onSubmit,
   queryFn,
-  filterFn = (fieldName, queryResult) => true
+  filterFn = (fieldName, queryResult) => true,
+  override = true
 }) => {
   // States
   const [data, setData] = useState({})
@@ -437,7 +438,12 @@ const EditPrefixDialog = ({
           }
         }}
       >
-        <DialogTitle id='alert-dialog-title'>رونویسی پیش شماره؟</DialogTitle>
+        {override ? (
+          <DialogTitle id='alert-dialog-title'>رونویسی پیش شماره؟</DialogTitle>
+        ) : (
+          <DialogTitle id='alert-dialog-title'>پیش شماره از قبل وجود دارد!</DialogTitle>
+        )}
+
         <DialogContent>
           <DialogContentText id='alert-dialog-description'>
             اطلاعات پیش شماره پیدا شد: <strong>{found?.operator}</strong> -{' '}
@@ -447,11 +453,13 @@ const EditPrefixDialog = ({
             - <strong>{found?.center_name}</strong> - <strong>{found?.scpc}</strong> - <strong>{found?.state}</strong> -{' '}
             <strong>{found?.city}</strong>
             <br />
-            برای رونویسی اطلاعات، روی دکمه تایید کلیک کنید.
+            {override ? 'برای رونویسی اطلاعات، روی دکمه تایید کلیک کنید.' : 'امکان ویرایش پیش شماره وجود ندارد.'}
           </DialogContentText>
         </DialogContent>
         <DialogActions className='dialog-actions-dense'>
-          <Button onClick={() => setAlertOpen(false)}>متوجه شدم</Button>
+          <Button onClick={() => setAlertOpen(false)}>
+            {override ? 'تایید' : 'متوجه شدم'}
+          </Button>
         </DialogActions>
       </Dialog>
     </Dialog>
