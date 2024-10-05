@@ -57,7 +57,7 @@ class PrefixCreateSerializer(serializers.ModelSerializer):
     state = serializers.CharField(required=False, allow_null=True, allow_blank=True)
     city = serializers.CharField(required=False, allow_null=True, allow_blank=True)
     operator = serializers.CharField()
-    center_type = serializers.CharField()
+    center_type = serializers.CharField(required=False, allow_null=True, allow_blank=True)
     center_name = serializers.CharField(required=False, allow_null=True, allow_blank=True)
     scpc = serializers.CharField(required=False, allow_null=True, allow_blank=True)
 
