@@ -179,6 +179,15 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
     onSuccess: () => {
       queryClient.invalidateQueries('prefixes')
       toast.success("پیش شماره با موفقیت ایجاد شد")
+    },
+    onError: e => {
+      if (Array.isArray(e.response.data.new_password)) {
+        toast.error(e.response.data.new_password.join('\n'))
+      } else {
+        toast.error('مشکلی پیش امده است.')
+      }
+
+      console.error(e)
     }
   })
 

@@ -209,7 +209,7 @@ const EditPrefixDialog = ({
     const newData = { ...data, state: newState }
     const region = cities.filter(city => city.state === newState)[0]?.region
 
-    if (region) {
+    if (region && !data?.region) {
       newData.region = region
     }
 

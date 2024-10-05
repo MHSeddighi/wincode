@@ -19,7 +19,12 @@ const PrefixList = () => {
     pageSize: 10
   })
 
-  const [sorting, setSorting] = useState([])
+  const [sorting, setSorting] = useState([
+    {
+      id: 'created_at',
+      desc: true,
+    }
+  ])
 
   return (
     <Grid container spacing={6}>

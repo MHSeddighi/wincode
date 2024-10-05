@@ -27,6 +27,7 @@ class PrefixList(generics.ListAPIView):
         "scpc",
         "center_type",
         "center_name",
+        "created_at",
     ]
     ordering = ["-document__number", "region", "code"]
     filterset_class = PrefixFilter

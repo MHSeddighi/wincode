@@ -38,7 +38,8 @@ def generate_document_file(document_data):
     context["new_prefixes"] = [
         generate_record(prefix)
         for prefix in document_data["prefixes"]
-        if prefix["matched_status"] == "new_prefix"
+        if prefix["matched_status"] == "new_prefix" and not
+           prefix["center_type"] in ["CALL CENTER", "MOBILE", "MVNO", "FCP", "SERVCO", "IN"]
     ]
     context["length_fixes"] = [
         generate_record(prefix)

@@ -25,6 +25,7 @@ function ChangePassDialog({ showPassDialog, setShowPassDialog }) {
         })
 
         toast.success('رمز عبور با موفقیت تغییر کرد')
+        setPassword({ new_password: '', old_password: '', confirm_new_password: '' })
         setShowPassDialog(false)
 
         return res.data
@@ -105,7 +106,7 @@ function ChangePassDialog({ showPassDialog, setShowPassDialog }) {
               <div className='flex flex-col gap-4'>
                 <div className='flex items-center gap-2.5'>
                   <i className='tabler-circle-filled text-[8px]' />
-                  نمیتواند شبیه به نام کاربری باید
+                  نمیتواند شبیه به نام کاربری باشد
                 </div>
                 <div className='flex items-center gap-2.5'>
                   <i className='tabler-circle-filled text-[8px]' />
@@ -113,7 +114,7 @@ function ChangePassDialog({ showPassDialog, setShowPassDialog }) {
                 </div>
                 <div className='flex items-center gap-2.5'>
                   <i className='tabler-circle-filled text-[8px]' />
-                  نباید رایج یا به راحتی قابل حدس باشد
+                  نباید رایج یا از رمز عبور های متداول باشد (مثلا ۱۲۳۴۵۶۷۸)
                 </div>
                 <div className='flex items-center gap-2.5'>
                   <i className='tabler-circle-filled text-[8px]' />
