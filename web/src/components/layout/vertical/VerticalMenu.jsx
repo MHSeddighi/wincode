@@ -78,10 +78,16 @@ const VerticalMenu = ({ scrollMenu }) => {
         <MenuItem href='/documents' icon={<i className='tabler-license' />}>
           اسناد
         </MenuItem>
+        <MenuItem href='/international' icon={<i className='tabler-world' />}>
+          بین الملل
+        </MenuItem>
         {can('change', 'setting') && (
           <SubMenu label='تنظیمات' icon={<i className='tabler-settings' />}>
             <MenuItem href='/restore' icon={<i className='tabler-restore' />}>
               بازنشانی اطلاعات
+            </MenuItem>
+            <MenuItem href='/restore/international' icon={<i className='tabler-restore' />}>
+              بازنشانی پیش شماره های بین املل
             </MenuItem>
           </SubMenu>
         )}
