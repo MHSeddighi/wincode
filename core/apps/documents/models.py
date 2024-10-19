@@ -42,7 +42,7 @@ class Document(models.Model):
         unique=True, editable=False, default=uuid4, verbose_name="شناسه سند"
     )
     signed_at = models.DateTimeField(null=True, blank=True, verbose_name="تاریخ امضا")
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
+    created_at = models.DateTimeField(verbose_name="تاریخ ایجاد")
     creator = models.ForeignKey(
         "myauth.User",
         on_delete=models.SET_NULL,

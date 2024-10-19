@@ -1,4 +1,5 @@
 import io
+import gzip
 
 import jdatetime
 from django.core import management
@@ -13,12 +14,17 @@ class DumpDataView(View):
             datetime=timezone.make_naive(timezone.now())
         )
 
-        output = io.StringIO()
-        management.call_command("dumpdata", exclude=["management"], stdout=output)
+        data = io.StringIO()
+        management.call_command("dumpdata", exclude=["management"], stdout=data)
+        data.seek(0)
+
+        output = io.BytesIO()
+        with gzip.GzipFile(fileobj=output, mode='wb') as gzip_stream:
+            gzip_stream.write(data.getvalue().encode("utf-8"))
         output.seek(0)
 
-        response = HttpResponse(output, content_type="application/json")
+        response = HttpResponse(output, content_type="application/gzip")
         response["Content-Disposition"] = (
-            f'attachment; filename="wincode-{now.strftime("%Y%m%d%H%M%S")}.json"'
+            f'attachment; filename="wincode-{now.strftime("%Y%m%d%H%M%S")}.json.gz"'
         )
         return response

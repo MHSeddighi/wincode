@@ -1,10 +1,12 @@
 import io
+from datetime import datetime
 
 import jdatetime
 import pandas as pd
 from django.db import models
 from django.http import HttpResponse, JsonResponse
 from django_filters.rest_framework import DjangoFilterBackend
+from django.utils import timezone
 from rest_framework import generics, mixins, views
 from rest_framework.exceptions import ValidationError
 from utils.normalizers import persian_normalize
@@ -63,6 +65,7 @@ class ParseDocument(views.APIView):
             raise ValidationError("ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است.")
 
         document = Document(
+            created_at=timezone.now(),
             creator=request.user,
             status=Document.Status.INITIATED,
             source=Document.Source.IMPORT,
@@ -111,7 +114,7 @@ class ImportISMN(views.APIView):
 
     # @transaction.atomic
     def post(self, request):
-        Prefix.objects.all().delete()
+        Prefix.objects.filter(document__isnull=False).delete()
         Document.objects.all().delete()
 
         df = pd.read_excel(request.FILES["file"])
@@ -132,6 +135,7 @@ class ImportISMN(views.APIView):
                     source=Document.Source.INITIAL,
                     execution=Document.Execution.EXECUTED,
                     number=doc_number,
+                    created_at=self.parse_date(date_str),
                     signed_at=self.parse_date(date_str),
                     exec_at=self.parse_date(date_str),
                 )
@@ -225,6 +229,7 @@ class CreateDocument(generics.CreateAPIView):
             raise ValidationError("ثبت سند جدید ممکن نیست. یک سند در انتظار تایید است.")
 
         serializer.save(
+            created_at=timezone.now(),
             creator=self.request.user,
             status=Document.Status.INITIATED,
             source=Document.Source.MANUAL,

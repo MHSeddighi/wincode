@@ -83,6 +83,7 @@ const PrefixList = () => {
     <Grid container spacing={6}>
       <Grid item xs={12}>
         <PrefixCard
+          showReset={true}
           title='فیلترها'
           filters={filters}
           onFiltersChange={newFilters => {

@@ -2,12 +2,13 @@ import { useCallback, useMemo, useState } from 'react'
 
 import { createFilterOptions } from '@mui/material'
 
+import { v4 as uuidv4 } from 'uuid'
+
 import CustomAutocomplete from '@core/components/mui/Autocomplete'
 import CustomTextField from '@core/components/mui/TextField'
 import { useProfile } from '@/hooks/auth'
-import { v4 as uuidv4 } from 'uuid'
 
-export default function HistoryAutocomplete({ key, value, onChange, InputProps, ...props }) {
+export default function HistoryAutocomplete({ hkey, value, onChange, InputProps, ...props }) {
   const [lastOptions, setLastOptions] = useState([])
   const profile = useProfile()
 
@@ -19,11 +20,11 @@ export default function HistoryAutocomplete({ key, value, onChange, InputProps, 
 
   const userKey = useMemo(() => {
     if (profile.user?.id) {
-      return `${profile.user.id}-${key}`
+      return `${profile.user.id}-${hkey}`
     } else {
       return uuidv4()
     }
-  }, [key, profile])
+  }, [hkey, profile])
 
   const getHistory = useCallback(() => {
     return JSON.parse(localStorage.getItem(userKey) || '[]')

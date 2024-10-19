@@ -1,3 +1,4 @@
+import jdatetime
 from django.contrib.postgres.indexes import GinIndex
 from django.db import models
 
@@ -147,3 +148,9 @@ class Prefix(models.Model):
 
     def __str__(self):
         return f"{self.region}{'-' if self.region else ''}{self.code}"
+
+    def formatted_created_at(self):
+        jalali_date_time = jdatetime.datetime.fromgregorian(datetime=self.created_at)
+        return jalali_date_time.strftime("%Y/%m/%d %H:%M")
+
+    formatted_created_at.short_description = "زمان ایجاد"

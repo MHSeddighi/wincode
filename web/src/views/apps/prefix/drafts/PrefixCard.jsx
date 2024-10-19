@@ -11,13 +11,31 @@ import { Autocomplete, Collapse, IconButton } from '@mui/material'
 
 import classNames from 'classnames'
 
+import { v4 as uuidv4 } from 'uuid'
+
+import Button from '@mui/material/Button'
+
 import AsyncAutocomplete from '@/components/AsyncAutocomplete'
 
 import CustomTextField from '@core/components/mui/TextField'
 import HistoryAutocomplete from '@components/HistoryAutocomplete'
 
-const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
+const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title, open }) => {
   const [collapse, setCollapse] = useState(open || false)
+  const [rangeMin, setRangeMin] = useState(filters.range_min)
+  const [rangeMax, setRangeMax] = useState(filters.range_max)
+  const [searchId, setSearchId] = useState(uuidv4())
+
+  const onSubmit = e => {
+    if (e.keyCode !== 13) return
+
+    const newFilters = { ...filters }
+
+    if (rangeMin || rangeMin === 0) newFilters.range_min = rangeMin
+    if (rangeMax || rangeMax === 0) newFilters.range_max = rangeMax
+
+    onFiltersChange(newFilters)
+  }
 
   return (
     <Card>
@@ -34,7 +52,8 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
           <Grid container spacing={6}>
             <Grid item xs={12} sm={12}>
               <HistoryAutocomplete
-                key='full_code_history'
+                key={searchId}
+                hkey='full_code_history'
                 value={filters.full_code}
                 onChange={(e, value) => onFiltersChange({ ...filters, full_code: value })}
                 InputProps={{
@@ -46,6 +65,7 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={6} sm={3}>
               <CustomTextField
+                key={searchId}
                 value={filters.range_min || ''}
                 type='number'
                 fullWidth
@@ -55,6 +75,7 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
             </Grid>
             <Grid item xs={6} sm={3}>
               <CustomTextField
+                key={searchId}
                 value={filters.range_max || ''}
                 type='number'
                 fullWidth
@@ -65,6 +86,7 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
+                key={searchId}
                 entity='prefixes'
                 field='center_type'
                 value={filters.center_type}
@@ -75,6 +97,7 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={12} sm={12}>
               <AsyncAutocomplete
+                key={searchId}
                 entity='prefixes'
                 field='operator'
                 value={filters.operator}
@@ -85,6 +108,7 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
+                key={searchId}
                 entity='prefixes'
                 field='region'
                 value={filters.region}
@@ -95,6 +119,7 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
+                key={searchId}
                 entity='prefixes'
                 field='code'
                 value={filters.code}
@@ -105,6 +130,7 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
+                key={searchId}
                 entity='prefixes'
                 field='state'
                 value={filters.state}
@@ -115,6 +141,7 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
+                key={searchId}
                 entity='prefixes'
                 field='city'
                 value={filters.city}
@@ -125,6 +152,7 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={12} sm={6}>
               <Autocomplete
+                key={searchId}
                 multiple
                 limitTags={2}
                 options={[]}
@@ -137,6 +165,7 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
+                key={searchId}
                 entity='prefixes'
                 field='center_name'
                 value={filters.center_name}
@@ -145,6 +174,27 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
               />
             </Grid>
           </Grid>
+
+          {showReset && (
+            <Grid className='justify-center flex'>
+              <Button
+                className='mr-auto mt-5'
+                variant='outlined'
+                color='primary'
+                type='button'
+                onClick={() => {
+                  onFiltersChange({
+                    is_active: true,
+                    document__status: 'confirmed',
+                    document__number__isnull: false
+                  })
+                  setSearchId(uuidv4())
+                }}
+              >
+                بازگردانی
+              </Button>
+            </Grid>
+          )}
         </CardContent>
       </Collapse>
     </Card>

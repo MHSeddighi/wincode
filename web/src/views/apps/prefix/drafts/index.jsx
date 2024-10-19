@@ -1,12 +1,11 @@
 'use client'
 
-import { useCallback, useMemo, useState } from 'react'
+import { useState } from 'react'
 
 import Grid from '@mui/material/Grid'
 
 import PrefixListTable from './PrefixListTable'
 import PrefixCard from './PrefixCard'
-import { createParams, parseParams } from '@/utils/request'
 
 const PrefixList = () => {
   const [filters, setFilters] = useState({
@@ -22,7 +21,7 @@ const PrefixList = () => {
   const [sorting, setSorting] = useState([
     {
       id: 'created_at',
-      desc: true,
+      desc: true
     }
   ])
 
@@ -30,6 +29,7 @@ const PrefixList = () => {
     <Grid container spacing={6}>
       <Grid item xs={12}>
         <PrefixCard
+          showReset={true}
           title='فیلترها'
           filters={filters}
           onFiltersChange={newFilters => {
