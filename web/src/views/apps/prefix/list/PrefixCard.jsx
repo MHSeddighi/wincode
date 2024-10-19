@@ -14,6 +14,7 @@ import classNames from 'classnames'
 import AsyncAutocomplete from '@/components/AsyncAutocomplete'
 
 import CustomTextField from '@core/components/mui/TextField'
+import HistoryAutocomplete from '@components/HistoryAutocomplete'
 
 const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
   const [collapse, setCollapse] = useState(open || false)
@@ -31,6 +32,18 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
       <Collapse in={collapse}>
         <CardContent>
           <Grid container spacing={6}>
+            <Grid item xs={12} sm={12}>
+              <HistoryAutocomplete
+                key='full_code_history'
+                value={filters.full_code}
+                onChange={(e, value) => onFiltersChange({ ...filters, full_code: value })}
+                InputProps={{
+                  label: 'کد + پیش شماره',
+                  placeholder: 'کد + پیش شماره'
+                }}
+              />
+            </Grid>
+
             <Grid item xs={12} sm={6}>
               <Autocomplete
                 multiple
@@ -141,20 +154,6 @@ const PrefixFiltersCard = ({ filters, onFiltersChange, title, open }) => {
                 value={filters.center_type}
                 onChange={(e, value) => onFiltersChange({ ...filters, center_type: value })}
                 InputProps={{ label: 'نوع مرکز', placeholder: 'نوع مرکز' }}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={12}>
-              <Autocomplete
-                multiple
-                limitTags={4}
-                options={[]}
-                freeSolo
-                value={filters.full_code}
-                onChange={(e, value) => onFiltersChange({ ...filters, full_code: value })}
-                renderInput={params => (
-                  <CustomTextField {...params} label='کد + پیش شماره' placeholder='کد + پیش شماره' />
-                )}
               />
             </Grid>
           </Grid>
