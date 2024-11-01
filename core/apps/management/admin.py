@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.contrib.admin.models import LogEntry
+from django_celery_results.models import TaskResult, GroupResult
 from jalali_date.admin import ModelAdminJalaliMixin
 
 from .models import LoadDataRecord
@@ -56,5 +57,5 @@ class LogEntryAdmin(ModelAdminJalaliMixin, admin.ModelAdmin):
 admin.site.register(LoadDataRecord, LoadDataAdmin)
 admin.site.register(LogEntry, LogEntryAdmin)
 
-# admin.site.unregister(TaskResult)
-# admin.site.unregister(GroupResult)
+admin.site.unregister(TaskResult)
+admin.site.unregister(GroupResult)

@@ -173,6 +173,6 @@ EXTRA_SETTINGS_VERBOSE_NAME = "تنظیمات اضافی"
 
 SILENCED_SYSTEM_CHECKS = ["urls.W002", "security.W019"]
 
-CELERY_BROKER_URL = config('BROKER_URL', default='redis://localhost:6379/0')
+CELERY_BROKER_URL = config('BROKER_URL', default='amqp://localhost:5672')
 CELERY_RESULT_BACKEND = 'django-db'
 CELERY_RESULT_EXPIRES = timedelta(days=7)

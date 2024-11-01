@@ -42,7 +42,7 @@ services:
     env_file:
       - .env
     environment:
-      - BROKER_URL=redis://redis:6379/0
+      - BROKER_URL=amqp://rabbit:5672
       - DATABASE_URI=postgresql://postgres:5432/wincode
       - STATIC_ROOT=/var/www/static
       - MEDIA_ROOT=/var/media
@@ -58,7 +58,7 @@ services:
     env_file:
       - .env
     environment:
-      - BROKER_URL=redis://redis:6379/0
+      - BROKER_URL=amqp://rabbit:5672
       - DATABASE_URI=postgresql://postgres:5432/wincode
 
   postgres:
@@ -71,11 +71,13 @@ services:
     environment:
       - POSTGRES_DB=wincode
 
-  redis:
-    image: redis
-    volumes:
-      - "./.mount/var/lib/redis/data:/data"
+  rabbit:
+    image: rabbitmq
     restart: always
+    env_file:
+      - .env
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
 
 volumes:
   core-static:

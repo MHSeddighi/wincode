@@ -8,7 +8,7 @@ from apps.management.models import LoadDataRecord
 def restore_task(record_id):
     instance = LoadDataRecord.objects.get(id=record_id)
     try:
-        management.call_command("loaddata", instance.file.path, exclude=["management"])
+        management.call_command("loaddata", instance.file.path, exclude=["management", "django_celery_results"])
         instance.status = LoadDataRecord.Status.SUCCESS
     except management.CommandError as e:
         instance.status = LoadDataRecord.Status.FAILURE

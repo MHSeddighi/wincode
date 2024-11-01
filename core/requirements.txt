@@ -20,5 +20,5 @@ pillow==10.3.0
 python-docx==1.1.2
 docxtpl==0.17.0
 tqdm~=4.66.5
-celery[redis]==5.3.6
+celery==5.4.0
 django-celery-results==2.5.1
