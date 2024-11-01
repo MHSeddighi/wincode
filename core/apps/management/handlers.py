@@ -32,7 +32,11 @@ def logentry_handler(sender, instance, created, **kwargs):
     if sender == LogEntry:
         return
 
-    if not current_request() or not current_request().user or not current_request().user.id:
+    if (
+        not current_request()
+        or not current_request().user
+        or not current_request().user.id
+    ):
         return
 
     if current_request().path.startswith("/admin"):
@@ -49,7 +53,11 @@ def logentry_handler(sender, instance, **kwargs):
     if sender == LogEntry:
         return
 
-    if not current_request() or not current_request().user or not current_request().user.id:
+    if (
+        not current_request()
+        or not current_request().user
+        or not current_request().user.id
+    ):
         return
 
     if current_request().path.startswith("/admin"):

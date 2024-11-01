@@ -38,8 +38,9 @@ def generate_document_file(document_data):
     context["new_prefixes"] = [
         generate_record(prefix)
         for prefix in document_data["prefixes"]
-        if prefix["matched_status"] == "new_prefix" and not
-           prefix["center_type"] in ["CALL CENTER", "MOBILE", "MVNO", "FCP", "SERVCO", "IN"]
+        if prefix["matched_status"] == "new_prefix"
+        and not prefix["center_type"]
+        in ["CALL CENTER", "MOBILE", "MVNO", "FCP", "SERVCO", "IN"]
     ]
     context["length_fixes"] = [
         generate_record(prefix)
@@ -83,8 +84,7 @@ def generate_document_file(document_data):
         and prefix.get("matched_parent", None)
     ]
     context["deleted_prefixes"] = [
-        generate_record(prefix)
-        for prefix in document_data["deleted_prefixes"]
+        generate_record(prefix) for prefix in document_data["deleted_prefixes"]
     ]
 
     doc = DocxTemplate("template.docx")

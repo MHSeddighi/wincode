@@ -1,5 +1,5 @@
-import io
 import gzip
+import io
 
 import jdatetime
 from django.core import management
@@ -19,7 +19,7 @@ class DumpDataView(View):
         data.seek(0)
 
         output = io.BytesIO()
-        with gzip.GzipFile(fileobj=output, mode='wb') as gzip_stream:
+        with gzip.GzipFile(fileobj=output, mode="wb") as gzip_stream:
             gzip_stream.write(data.getvalue().encode("utf-8"))
         output.seek(0)
 

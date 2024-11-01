@@ -10,7 +10,12 @@ from rest_framework import filters, generics
 
 from .filters import PrefixFilter
 from .models import Prefix
-from .serializers import ISMNSerializer, PrefixSerializer, ValueSerializer, PrefixCreateSerializer
+from .serializers import (
+    ISMNSerializer,
+    PrefixCreateSerializer,
+    PrefixSerializer,
+    ValueSerializer,
+)
 
 
 class PrefixList(generics.ListAPIView):

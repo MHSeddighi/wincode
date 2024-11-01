@@ -1,7 +1,7 @@
 from rest_framework import serializers
+from utils.serializers import JalaliDateField, JalaliDateTimeField
 
 from apps.prefixes.models import Prefix
-from utils.serializers import JalaliDateField, JalaliDateTimeField
 
 
 class UserSerializer(serializers.Serializer):
@@ -57,14 +57,20 @@ class PrefixCreateSerializer(serializers.ModelSerializer):
     state = serializers.CharField(required=False, allow_null=True, allow_blank=True)
     city = serializers.CharField(required=False, allow_null=True, allow_blank=True)
     operator = serializers.CharField()
-    center_type = serializers.CharField(required=False, allow_null=True, allow_blank=True)
-    center_name = serializers.CharField(required=False, allow_null=True, allow_blank=True)
+    center_type = serializers.CharField(
+        required=False, allow_null=True, allow_blank=True
+    )
+    center_name = serializers.CharField(
+        required=False, allow_null=True, allow_blank=True
+    )
     scpc = serializers.CharField(required=False, allow_null=True, allow_blank=True)
 
     range_min = serializers.IntegerField()
     range_max = serializers.IntegerField()
 
-    description = serializers.CharField(required=False, allow_null=True, allow_blank=True)
+    description = serializers.CharField(
+        required=False, allow_null=True, allow_blank=True
+    )
 
     def create(self, validated_data):
         instance = super().create(validated_data)
@@ -74,7 +80,19 @@ class PrefixCreateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Prefix
-        fields = ("code", "region", "state", "city", "operator", "center_type", "center_name", "scpc", "range_min", "range_max", "description")
+        fields = (
+            "code",
+            "region",
+            "state",
+            "city",
+            "operator",
+            "center_type",
+            "center_name",
+            "scpc",
+            "range_min",
+            "range_max",
+            "description",
+        )
 
 
 class ISMNSerializer(serializers.Serializer):
@@ -96,7 +114,11 @@ class ISMNSerializer(serializers.Serializer):
         return f"{obj.range_min}-{obj.range_max}"
 
     def get_document_date(self, obj):
-        return JalaliDateField().to_representation(obj.document.signed_at) if obj.document else "-"
+        return (
+            JalaliDateField().to_representation(obj.document.signed_at)
+            if obj.document
+            else "-"
+        )
 
     def get_document_number(self, obj):
         return obj.document.number if obj.document else "-"

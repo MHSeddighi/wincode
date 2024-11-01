@@ -5,8 +5,8 @@ import jdatetime
 import pandas as pd
 from django.db import models
 from django.http import HttpResponse, JsonResponse
-from django_filters.rest_framework import DjangoFilterBackend
 from django.utils import timezone
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, mixins, views
 from rest_framework.exceptions import ValidationError
 from utils.normalizers import persian_normalize
@@ -52,9 +52,9 @@ class ParseDocument(views.APIView):
                 return "خواندن بیش از 10 سطر با مشکل مواجه شد."
             else:
                 return (
-                        "خواندن سطر های زیر با مشکل مواجه شد:"
-                        + "\n"
-                        + "\n".join(["- " + r for r in failed_rows])
+                    "خواندن سطر های زیر با مشکل مواجه شد:"
+                    + "\n"
+                    + "\n".join(["- " + r for r in failed_rows])
                 )
 
     def post(self, request):
@@ -107,9 +107,9 @@ class ImportISMN(views.APIView):
                 return "خواندن بیش از 10 سطر با مشکل مواجه شد."
             else:
                 return (
-                        "خواندن سطر های زیر با مشکل مواجه شد:"
-                        + "\n"
-                        + "\n".join(["- " + r for r in failed_rows])
+                    "خواندن سطر های زیر با مشکل مواجه شد:"
+                    + "\n"
+                    + "\n".join(["- " + r for r in failed_rows])
                 )
 
     # @transaction.atomic
@@ -466,7 +466,11 @@ class DocumentRemoveDoc(generics.GenericAPIView):
                 prefix.matched_parent
                 for prefix in instance.prefixes.all()
                 if prefix.matched_status
-                   in [MatchStatus.LENGTH_FIX, MatchStatus.EDIT_PREFIX, MatchStatus.NEW_PREFIX]
+                in [
+                    MatchStatus.LENGTH_FIX,
+                    MatchStatus.EDIT_PREFIX,
+                    MatchStatus.NEW_PREFIX,
+                ]
                 if prefix.matched_parent
             ],
             *[prefix for prefix in instance.deleted_prefixes.all()],
@@ -510,7 +514,7 @@ class DocumentRunDoc(generics.GenericAPIView):
             prefix
             for prefix in instance.prefixes.all()
             if prefix.matched_status
-               in [MatchStatus.LENGTH_FIX, MatchStatus.NEW_PREFIX, MatchStatus.EDIT_PREFIX]
+            in [MatchStatus.LENGTH_FIX, MatchStatus.NEW_PREFIX, MatchStatus.EDIT_PREFIX]
         ]
         serializer = self.get_serializer(prefixes, many=True)
         return serializer.data

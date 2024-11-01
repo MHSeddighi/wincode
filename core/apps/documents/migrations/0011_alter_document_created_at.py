@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('documents', '0010_document_execution_default'),
+        ("documents", "0010_document_execution_default"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='document',
-            name='created_at',
-            field=models.DateTimeField(verbose_name='تاریخ ایجاد'),
+            model_name="document",
+            name="created_at",
+            field=models.DateTimeField(verbose_name="تاریخ ایجاد"),
         ),
     ]

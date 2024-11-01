@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.admin.models import LogEntry
-from django_celery_results.models import TaskResult, GroupResult
+from django_celery_results.models import GroupResult, TaskResult
 from jalali_date.admin import ModelAdminJalaliMixin
 
 from .models import LoadDataRecord

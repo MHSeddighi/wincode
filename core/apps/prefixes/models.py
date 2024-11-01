@@ -81,14 +81,16 @@ class Prefix(models.Model):
         on_delete=models.CASCADE,
         related_name="prefixes",
         verbose_name="سند",
-        blank=True, null=True
+        blank=True,
+        null=True,
     )
     document_delete = models.ForeignKey(
         "documents.Document",
         on_delete=models.SET_NULL,
         related_name="deleted_prefixes",
         verbose_name="سند حذف",
-        blank=True, null=True
+        blank=True,
+        null=True,
     )
     is_active = models.BooleanField(default=False, verbose_name="فعال")
     code = models.CharField(max_length=15, verbose_name="کد")
