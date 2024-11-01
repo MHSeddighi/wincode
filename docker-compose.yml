@@ -38,12 +38,28 @@ services:
     restart: always
     depends_on:
       - postgres
+      - redis
     env_file:
       - .env
     environment:
+      - BROKER_URL=redis://redis:6379/0
       - DATABASE_URI=postgresql://postgres:5432/wincode
       - STATIC_ROOT=/var/www/static
       - MEDIA_ROOT=/var/media
+
+  worker:
+    build:
+      context: ./core
+      target: worker
+    restart: always
+    depends_on:
+      - postgres
+      - redis
+    env_file:
+      - .env
+    environment:
+      - BROKER_URL=redis://redis:6379/0
+      - DATABASE_URI=postgresql://postgres:5432/wincode
 
   postgres:
     image: postgres
@@ -54,6 +70,12 @@ services:
       - .env
     environment:
       - POSTGRES_DB=wincode
+
+  redis:
+    image: redis
+    volumes:
+      - "./.mount/var/lib/redis/data:/data"
+    restart: always
 
 volumes:
   core-static:

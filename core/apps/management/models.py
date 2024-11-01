@@ -9,7 +9,7 @@ class LoadDataRecord(models.Model):
         SUCCESS = "success", "موفق"
         FAILURE = "failure", "ناموفق"
 
-    file = models.FileField(upload_to="management/data", verbose_name="فایل بازیابی")
+    file = models.FileField(upload_to="management/data", verbose_name="فایل پشتیبان")
     created = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
     status = models.CharField(
         max_length=10,
@@ -20,8 +20,8 @@ class LoadDataRecord(models.Model):
     log = models.TextField(blank=True, null=True, verbose_name="گزارش")
 
     class Meta:
-        verbose_name = "فایل بازیابی"
-        verbose_name_plural = "فایل های بازیابی"
+        verbose_name = "درخواست بازیابی"
+        verbose_name_plural = "درخواست های بازیابی"
 
     def __str__(self):
         jcreated = jdatetime.datetime.fromgregorian(

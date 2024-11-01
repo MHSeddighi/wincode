@@ -22,3 +22,12 @@ COPY . /app
 EXPOSE 8000
 
 ENTRYPOINT "/app/scripts/start.sh"
+
+
+FROM builder AS worker
+
+WORKDIR /app
+
+COPY . /app
+
+ENTRYPOINT "/app/scripts/worker.sh"
