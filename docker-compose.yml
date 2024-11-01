@@ -77,7 +77,7 @@ services:
     env_file:
       - .env
     volumes:
-      - rabbitmq-data:/var/lib/rabbitmq
+      - "./.mount/var/lib/rabbitmq:/var/lib/rabbitmq"
 
 volumes:
   core-static:
