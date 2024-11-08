@@ -68,7 +68,7 @@ services:
     restart: always
     depends_on:
       - postgres
-      - redis
+      - rabbit
     env_file:
       - .env
     environment:
