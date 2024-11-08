@@ -31,3 +31,11 @@ WORKDIR /app
 COPY . /app
 
 ENTRYPOINT "/app/scripts/worker.sh"
+
+FROM builder AS scheduler
+
+WORKDIR /app
+
+COPY . /app
+
+ENTRYPOINT "/app/scripts/sched.sh"

@@ -61,6 +61,20 @@ services:
       - BROKER_URL=amqp://rabbit:5672
       - DATABASE_URI=postgresql://postgres:5432/wincode
 
+  scheduler:
+    build:
+      context: ./core
+      target: scheduler
+    restart: always
+    depends_on:
+      - postgres
+      - redis
+    env_file:
+      - .env
+    environment:
+      - BROKER_URL=amqp://rabbit:5672
+      - DATABASE_URI=postgresql://postgres:5432/wincode
+
   postgres:
     image: postgres
     volumes:

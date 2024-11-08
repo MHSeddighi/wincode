@@ -15,7 +15,7 @@ class DumpDataView(View):
         )
 
         data = io.StringIO()
-        management.call_command("dumpdata", exclude=["management"], stdout=data)
+        management.call_command("dumpdata", exclude=["management", "django_celery_results"], stdout=data)
         data.seek(0)
 
         output = io.BytesIO()
