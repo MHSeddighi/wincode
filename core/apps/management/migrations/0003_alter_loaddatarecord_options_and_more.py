@@ -7,17 +7,23 @@ import apps.management.models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ('management', '0002_loaddatarecord_log_loaddatarecord_status'),
+        ("management", "0002_loaddatarecord_log_loaddatarecord_status"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='loaddatarecord',
-            options={'verbose_name': 'درخواست بازیابی', 'verbose_name_plural': 'درخواست های بازیابی'},
+            name="loaddatarecord",
+            options={
+                "verbose_name": "درخواست بازیابی",
+                "verbose_name_plural": "درخواست های بازیابی",
+            },
         ),
         migrations.AlterField(
-            model_name='loaddatarecord',
-            name='file',
-            field=models.FileField(upload_to=apps.management.models.restore_path, verbose_name='فایل پشتیبان'),
+            model_name="loaddatarecord",
+            name="file",
+            field=models.FileField(
+                upload_to=apps.management.models.restore_path,
+                verbose_name="فایل پشتیبان",
+            ),
         ),
     ]
