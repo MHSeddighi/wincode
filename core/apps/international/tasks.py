@@ -36,7 +36,9 @@ def restore_i18n_task(path):
     prefixes = []
     zone = "zone 1"
     for id, row in enumerate(worksheet.iter_rows(values_only=True)):
-        print(row[:10])
+        if row[0].lower().startswith("zone"):
+            zone = row[0].lower()
+
         if (
             not row[1]
             or not num_pattern.match(str(row[1]))
@@ -44,9 +46,6 @@ def restore_i18n_task(path):
             or not num_pattern.match(str(row[2]))
         ):
             continue
-
-        if row[0].lower().startswith("zone"):
-            zone = row[0].lower()
 
         row = [e if e != "-" else None for e in row]
 
