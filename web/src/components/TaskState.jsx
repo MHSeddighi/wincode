@@ -38,7 +38,7 @@ const TaskState = ({ taskId, pageId, ...props }) => {
       setSuccess(false)
       setValue(0)
 
-      const id = setInterval(refresh, 3000)
+      const id = setInterval(refresh, 2500)
 
       return () => clearInterval(id)
     }

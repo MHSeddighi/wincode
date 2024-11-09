@@ -31,6 +31,17 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
       <Collapse in={collapse}>
         <CardContent>
           <Grid container spacing={6}>
+
+            <Grid item xs={12} sm={12}>
+              <AsyncAutocomplete
+                entity='international'
+                field='zone'
+                value={filters.zone}
+                onChange={(e, value) => onFiltersChange({ ...filters, zone: value })}
+                InputProps={{ label: 'ناحیه', placeholder: 'ناحیه' }}
+              />
+            </Grid>
+
             <Grid item xs={6} sm={3}>
               <CustomTextField
                 value={filters.range_min || ''}
