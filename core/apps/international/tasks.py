@@ -24,6 +24,7 @@ def parse_date(date_str):
 
 @shared_task()
 def restore_i18n_task(path):
+
     logger.info(f"Restoring data from file {path}")
 
     content = default_storage.open(path, "rb").read()
@@ -33,6 +34,9 @@ def restore_i18n_task(path):
     worksheet = workbook.active
 
     row_count = worksheet.max_row
+
+    I18nPrefix.objects.all().delete()
+
     prefixes = []
     zone = "zone 1"
     for id, row in enumerate(worksheet.iter_rows(values_only=True)):
@@ -71,7 +75,7 @@ def restore_i18n_task(path):
         if id % 400 == 399:
             I18nPrefix.objects.bulk_create(prefixes)
             current_task.update_state(
-                state="PROGRESS", meta={"current": int((id + 1) / row_count)}
+                state="PROGRESS", meta={"current": int(100 * (id + 1) / row_count)}
             )
             prefixes = []
 
