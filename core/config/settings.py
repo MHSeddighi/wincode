@@ -14,7 +14,6 @@ CSRF_TRUSTED_ORIGINS = ["http://*", "https://*"]
 SECRET_KEY = config("SECRET_KEY", "django-insecure-#&!@")
 
 # Application definition
-
 INSTALLED_APPS = [
     "jalali_date",
     "django.contrib.admin",
@@ -35,7 +34,9 @@ INSTALLED_APPS = [
     "apps.documents",
     "apps.prefixes",
     "apps.management",
+    "apps.international",
 ]
+
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

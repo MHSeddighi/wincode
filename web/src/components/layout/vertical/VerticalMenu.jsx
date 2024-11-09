@@ -87,7 +87,7 @@ const VerticalMenu = ({ scrollMenu }) => {
               بازنشانی اطلاعات
             </MenuItem>
             <MenuItem href='/restore/international' icon={<i className='tabler-restore' />}>
-              بازنشانی پیش شماره های بین املل
+              بازنشانی بین الملل
             </MenuItem>
           </SubMenu>
         )}

@@ -290,15 +290,6 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
           /> */}
         </div>
         <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
-          <Button
-            color='success'
-            variant='contained'
-            onClick={() => setOpen(true)}
-            startIcon={<i className='tabler-plus' />}
-            className='is-full sm:is-auto'
-          >
-            افزودن پیش شماره
-          </Button>
 
           <Button
             variant='contained'

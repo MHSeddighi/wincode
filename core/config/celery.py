@@ -18,6 +18,7 @@ app.conf.broker_connection_retry_on_startup = True
 # Load task modules from all registered Django apps.
 app.autodiscover_tasks()
 
+app.set_default()
 
 # Scheduled tasks
 

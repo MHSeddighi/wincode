@@ -6,7 +6,6 @@ import Grid from '@mui/material/Grid'
 
 import InternationalPrefixListTable from './InternationalPrefixListTable'
 import InternationalPrefixCard from './InternationalPrefixCard'
-import { createParams, parseParams } from '@/utils/request'
 
 const PrefixList = () => {
   const [filters, setFilters] = useState({

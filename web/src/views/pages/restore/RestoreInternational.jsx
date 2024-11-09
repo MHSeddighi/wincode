@@ -25,121 +25,101 @@ import Typography from '@mui/material/Typography'
 import FileUploaderSingle from '@/components/FileUploaderSingle'
 
 import client from '@/libs/api'
+import TaskState from '@components/TaskState'
 
 const RestoreInternational = () => {
-    const [showAlert, setShowAlert] = useState(false)
-    const [files, setFiles] = useState([])
+  const [showAlert, setShowAlert] = useState(false)
+  const [files, setFiles] = useState([])
+  const [taskId, setTaskId] = useState('')
 
-    const queryClient = useQueryClient()
+  const queryClient = useQueryClient()
 
-    const mutation = useMutation({
-        mutationFn: async file => {
-            const data = new FormData()
+  const mutation = useMutation({
+    mutationFn: async file => {
+      const data = new FormData()
 
-            data.append('file', file)
+      data.append('file', file)
 
-            /* EDIT THIS LINE: Change route */
-            const res = await client.post('/documents/restore', data)
+      const res = await client.post('/international/restore', data)
 
-            return res.data
-        },
-        onSuccess: () => {
-            toast.success('بازنشانی پیش شماره های بین الملل با موفقیت انجام شد')
-            queryClient.invalidateQueries({ queryKey: ['documents'] })
-        },
-        onError: e => {
-            toast.error('خطا در بازنشانی پیش شماره های بین الملل')
-            console.error(e)
-        }
-    })
-
-    const onSelectFiles = files => {
-        setFiles(files)
-        setShowAlert(true)
+      return res.data
+    },
+    onSuccess: data => {
+      toast.success('درخواست بازنشانی پیش شماره های بین الملل با موفقیت ایجاد شد')
+      console.log({ taskId })
+      setTaskId(data.id)
+      setShowAlert(false)
+    },
+    onError: e => {
+      toast.error('خطا در بازنشانی پیش شماره های بین الملل')
+      console.error(e)
     }
+  })
 
-    return (
-        <Grid container spacing={6} className='relative'>
-            <Grid item xs={12}>
-                <Card>
-                    <CardHeader
-                        title='بازنشانی پیش شماره های بین املل'
-                        avatar={<i className='tabler-reorder text-textSecondary' />}
-                        titleTypographyProps={{ variant: 'h5' }}
-                    />
-                    <CardContent>
-                        <FileUploaderSingle
-                            accept={{
-                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
-                                'application/vnd.ms-excel': ['.xls']
-                            }}
-                            title='پایگاه داده پیش شماره های بین الملل را اینجا رها کنید.'
-                            multiple={false}
-                            onSelect={onSelectFiles}
-                        />
-                    </CardContent>
-                </Card>
-                {/* <Dialog
-                    open={showAlert}
-                    disableEscapeKeyDown
-                    aria-labelledby='alert-dialog-title'
-                    aria-describedby='alert-dialog-description'
-                    onClose={(event, reason) => {
-                        if (reason !== 'backdropClick') {
-                            setShowAlert(false)
-                        }
-                    }}
-                >
-                    {/* <DialogTitle id='alert-dialog-title'>بازنشانی تمام اطلاعات؟</DialogTitle>
-                    <DialogContent>
-                        <DialogContentText id='alert-dialog-description'>
-                            با ادامه این عملیات، اطلاعات تمام <strong>اسناد، پیش شماره ها و بهره برداران</strong> موجود در سامانه حذف
-                            شده، و اطلاعات جدید جایگزین میشوند.
-                        </DialogContentText>
-                    </DialogContent>
-                 <DialogActions className='dialog-actions-dense'>
-                        {!mutation.isSuccess && (
-                            <Button disabled={mutation.isPending} onClick={() => setShowAlert(false)}>
-                                انصراف
-                            </Button>
-                        )}
-                        {mutation.isSuccess ? (
-                            <Button
-                                disabled={mutation.isPending}
-                                onClick={() => {
-                                    setShowAlert(false)
-                                    mutation.reset()
-                                }}
-                            >
-                                بستن
-                            </Button>
-                        ) : (
-                            <Button
-                                disabled={mutation.isPending}
-                                onClick={() => {
-                                    mutation.mutate(files[0])
-                                }}
-                            >
-                                تایید
-                            </Button>
-                        )}
-                    </DialogActions>
-                    {mutation.isPending && <LinearProgress />}
-                    {mutation.isSuccess && (
-                        <Accordion>
-                            <AccordionSummary id='panel-header-1' aria-controls='panel-content-1'>
-                                <Typography>مشاهده نتیجه</Typography>
-                            </AccordionSummary>
-                            <AccordionDetails>
-                                <Markdown>{mutation.data?.report}</Markdown>
-                            </AccordionDetails>
-                        </Accordion>
-                    )}
-                </Dialog> */}
-            </Grid>
-            {/* <Grid item xs={12}></Grid> */}
-        </Grid>
-    )
+  const onSelectFiles = files => {
+    setFiles(files)
+    setShowAlert(true)
+  }
+
+  return (
+    <Grid container spacing={6} className='relative'>
+      <Grid item xs={12}>
+        <Card>
+          <CardHeader
+            title='بازنشانی پیش شماره های بین الملل'
+            avatar={<i className='tabler-reorder text-textSecondary' />}
+            titleTypographyProps={{ variant: 'h5' }}
+          />
+          <CardContent>
+            <FileUploaderSingle
+              accept={{
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
+                'application/vnd.ms-excel': ['.xls']
+              }}
+              title='پایگاه داده پیش شماره های بین الملل را اینجا رها کنید.'
+              multiple={false}
+              onSelect={onSelectFiles}
+            />
+          </CardContent>
+        </Card>
+        <Dialog
+          open={showAlert}
+          disableEscapeKeyDown
+          aria-labelledby='alert-dialog-title'
+          aria-describedby='alert-dialog-description'
+          onClose={(event, reason) => {
+            if (reason !== 'backdropClick') {
+              setShowAlert(false)
+            }
+          }}
+        >
+          <DialogTitle id='alert-dialog-title'>بازنشانی تمام اطلاعات؟</DialogTitle>
+          <DialogContent>
+            <DialogContentText id='alert-dialog-description'>
+              با ادامه این عملیات، اطلاعات تمام <strong>پیش شماره های بین الملل</strong> موجود در سامانه حذف شده، و
+              اطلاعات جدید جایگزین میشوند.
+            </DialogContentText>
+          </DialogContent>
+          <DialogActions className='dialog-actions-dense'>
+            {!mutation.isSuccess && (
+              <Button disabled={mutation.isPending} onClick={() => setShowAlert(false)}>
+                انصراف
+              </Button>
+            )}
+            <Button
+              disabled={mutation.isPending}
+              onClick={() => {
+                mutation.mutate(files[0])
+              }}
+            >
+              تایید
+            </Button>
+          </DialogActions>
+        </Dialog>
+        <TaskState pageId='restore-international' taskId={taskId} />
+      </Grid>
+    </Grid>
+  )
 }
 
 export default RestoreInternational

@@ -1,7 +1,11 @@
+import json
+
 from django.http import HttpResponseNotFound, JsonResponse
 from drf_yasg import openapi
 from drf_yasg.views import get_schema_view
 from rest_framework import permissions
+
+from .celery import app
 
 schema_view = get_schema_view(
     openapi.Info(
@@ -22,3 +26,13 @@ def handle404(request, exception):
     if "application/json" in content_type:
         return JsonResponse(data={"message": "Route not found"}, status=404)
     return HttpResponseNotFound("Not found")
+
+
+def celery_state(request):
+    """ A view to report the progress to the user """
+    task_id = request.GET['task']
+    task = app.AsyncResult(task_id)
+    return JsonResponse({
+        "state": task.state,
+        "result": task.result
+    })
