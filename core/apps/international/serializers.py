@@ -10,6 +10,7 @@ class ValueSerializer(serializers.Serializer):
     def get_value(self, obj):
         return obj["field"]
 
+
 class PrefixSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     zone = serializers.CharField()

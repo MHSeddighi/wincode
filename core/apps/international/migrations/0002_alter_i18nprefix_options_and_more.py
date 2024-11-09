@@ -4,24 +4,28 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('international', '0001_initial'),
+        ("international", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='i18nprefix',
-            options={'verbose_name': 'پیش شماره', 'verbose_name_plural': 'پیش شماره ها'},
+            name="i18nprefix",
+            options={
+                "verbose_name": "پیش شماره",
+                "verbose_name_plural": "پیش شماره ها",
+            },
         ),
         migrations.AlterField(
-            model_name='i18nprefix',
-            name='description',
-            field=models.TextField(blank=True, null=True, verbose_name='توضیحات'),
+            model_name="i18nprefix",
+            name="description",
+            field=models.TextField(blank=True, null=True, verbose_name="توضیحات"),
         ),
         migrations.AlterField(
-            model_name='i18nprefix',
-            name='operator',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='بهره بردار'),
+            model_name="i18nprefix",
+            name="operator",
+            field=models.CharField(
+                blank=True, max_length=255, null=True, verbose_name="بهره بردار"
+            ),
         ),
     ]

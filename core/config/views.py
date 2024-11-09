@@ -29,10 +29,7 @@ def handle404(request, exception):
 
 
 def celery_state(request):
-    """ A view to report the progress to the user """
-    task_id = request.GET['task']
+    """A view to report the progress to the user"""
+    task_id = request.GET["task"]
     task = app.AsyncResult(task_id)
-    return JsonResponse({
-        "state": task.state,
-        "result": task.result
-    })
+    return JsonResponse({"state": task.state, "result": task.result})

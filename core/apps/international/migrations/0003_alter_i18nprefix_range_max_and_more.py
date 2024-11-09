@@ -4,20 +4,23 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('international', '0002_alter_i18nprefix_options_and_more'),
+        ("international", "0002_alter_i18nprefix_options_and_more"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='i18nprefix',
-            name='range_max',
-            field=models.PositiveSmallIntegerField(blank=True, null=True, verbose_name='بیشینه طول ارقام'),
+            model_name="i18nprefix",
+            name="range_max",
+            field=models.PositiveSmallIntegerField(
+                blank=True, null=True, verbose_name="بیشینه طول ارقام"
+            ),
         ),
         migrations.AlterField(
-            model_name='i18nprefix',
-            name='range_min',
-            field=models.PositiveSmallIntegerField(blank=True, null=True, verbose_name='کمینه طول ارقام'),
+            model_name="i18nprefix",
+            name="range_min",
+            field=models.PositiveSmallIntegerField(
+                blank=True, null=True, verbose_name="کمینه طول ارقام"
+            ),
         ),
     ]

@@ -3,7 +3,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path, re_path
 
-from config.views import handle404, schema_view, celery_state
+from config.views import celery_state, handle404, schema_view
 
 admin.site.site_title = "پنل مدیر کل سامانه جامع پیش شماره های ارتباطی"
 admin.site.site_header = "پنل مدیریتی"

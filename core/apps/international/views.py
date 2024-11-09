@@ -1,20 +1,18 @@
-from django.contrib.postgres.search import TrigramSimilarity
-from django.core.files.storage import default_storage
-from django.http import JsonResponse
-from rest_framework import views, generics
-from django_filters.rest_framework import DjangoFilterBackend
 import uuid
 
-from rest_framework import filters, generics
-from django.db import models
-
-
 from django.conf import settings
+from django.contrib.postgres.search import TrigramSimilarity
+from django.core.files.storage import default_storage
+from django.db import models
+from django.http import JsonResponse
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import filters, generics, views
 
 from apps.international.filters import PrefixFilter
+
 # from apps.international.filters import PrefixFilter
 from apps.international.models import I18nPrefix
-from apps.international.serializers import ValueSerializer, PrefixSerializer
+from apps.international.serializers import PrefixSerializer, ValueSerializer
 from apps.international.tasks import restore_i18n_task
 
 
@@ -30,7 +28,6 @@ class Import(views.APIView):
         async_state = restore_i18n_task.delay(path)
 
         return JsonResponse({"id": async_state.task_id}, status=200)
-
 
 
 class PrefixList(generics.ListAPIView):
