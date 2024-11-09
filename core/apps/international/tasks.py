@@ -36,7 +36,7 @@ def restore_i18n_task(path):
     prefixes = []
     zone = "zone 1"
     for id, row in enumerate(worksheet.iter_rows(values_only=True)):
-        if row[0].lower().startswith("zone"):
+        if row[0] and row[0].lower().startswith("zone"):
             zone = row[0].lower()
 
         if (
