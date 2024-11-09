@@ -52,7 +52,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
-                entity='prefixes'
+                entity='international'
                 field='operator'
                 value={filters.operator}
                 onChange={(e, value) => onFiltersChange({ ...filters, operator: value })}
@@ -62,21 +62,21 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
-                entity='prefixes'
+                entity='international'
                 field='type'
                 value={filters.type}
                 onChange={(e, value) => onFiltersChange({ ...filters, type: value })}
-                InputProps={{ label: 'مجموعه ', placeholder: 'مجموعه' }}
+                InputProps={{ label: 'نوع ', placeholder: 'نوع' }}
               />
             </Grid>
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
-                entity='prefixes'
+                entity='international'
                 field='sub_type'
                 value={filters.sub_type}
                 onChange={(e, value) => onFiltersChange({ ...filters, sub_type: value })}
-                InputProps={{ label: 'زیر مجموعه', placeholder: 'نام زیر مجموعه' }}
+                InputProps={{ label: 'زیر نوع', placeholder: 'نام زیر نوع' }}
               />
             </Grid>
 
@@ -84,27 +84,27 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
-                entity='prefixes'
-                field='area_code'
-                value={filters.area_code}
-                onChange={(e, value) => onFiltersChange({ ...filters, area_code: value })}
+                entity='international'
+                field='code'
+                value={filters.code}
+                onChange={(e, value) => onFiltersChange({ ...filters, code: value })}
                 InputProps={{ label: 'کد منطقه', placeholder: 'کد' }}
               />
             </Grid>
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
-                entity='prefixes'
-                field='code'
-                value={filters.code}
-                onChange={(e, value) => onFiltersChange({ ...filters, code: value })}
+                entity='international'
+                field='region'
+                value={filters.region}
+                onChange={(e, value) => onFiltersChange({ ...filters, region: value })}
                 InputProps={{ label: 'کد', placeholder: 'پیش شماره' }}
               />
             </Grid>
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
-                entity='prefixes'
+                entity='international'
                 field='country'
                 value={filters.country}
                 onChange={(e, value) => onFiltersChange({ ...filters, country: value })}
@@ -114,39 +114,27 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
-                entity='prefixes'
-                field='doc_no'
-                value={filters.doc_no}
-                onChange={(e, value) => onFiltersChange({ ...filters, doc_no: value })}
+                entity='international'
+                field='document_number'
+                value={filters.document_number}
+                onChange={(e, value) => onFiltersChange({ ...filters, document_number: value })}
                 InputProps={{ label: 'سند', placeholder: 'سند' }}
               />
             </Grid>
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
-                entity='prefixes'
-                field='update'
-                value={filters.update}
-                onChange={(e, value) => onFiltersChange({ ...filters, update: value })}
-                InputProps={{ label: 'بروزرسانی', placeholder: 'بروزرسانی' }}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={6}>
-              <AsyncAutocomplete
-                entity='prefixes'
-                field='ref_no'
-                value={filters.ref_no}
-                onChange={(e, value) => onFiltersChange({ ...filters, ref_no: value })}
+                entity='international'
+                field='reference_number'
+                value={filters.reference_number}
+                onChange={(e, value) => onFiltersChange({ ...filters, reference_number: value })}
                 InputProps={{ label: 'مرجع', placeholder: 'مرجع' }}
               />
             </Grid>
 
-
-
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
-                entity='prefixes'
+                entity='international'
                 field='location'
                 value={filters.location}
                 onChange={(e, value) => onFiltersChange({ ...filters, location: value })}
@@ -154,15 +142,6 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
-              <AsyncAutocomplete
-                entity='prefixes'
-                field='comment'
-                value={filters.comment}
-                onChange={(e, value) => onFiltersChange({ ...filters, comment: value })}
-                InputProps={{ label: 'توضیحات', placeholder: 'توضیحات' }}
-              />
-            </Grid>
           </Grid>
         </CardContent>
       </Collapse>

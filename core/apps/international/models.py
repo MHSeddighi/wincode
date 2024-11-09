@@ -13,7 +13,7 @@ class I18nPrefix(models.Model):
         max_length=255, blank=True, null=True, verbose_name="کشور"
     )
     location = models.CharField(max_length=255, blank=True, null=True, verbose_name="محل")
-    operator = models.CharField(max_length=255, verbose_name="بهره بردار")
+    operator = models.CharField(max_length=255, verbose_name="بهره بردار", blank=True, null=True)
     type = models.CharField(
         max_length=255, blank=True, null=True, verbose_name="نوع"
     )
@@ -21,10 +21,10 @@ class I18nPrefix(models.Model):
         max_length=255, blank=True, null=True, verbose_name="زیر نوع"
     )
 
-    range_min = models.PositiveSmallIntegerField(verbose_name="کمینه طول ارقام")
-    range_max = models.PositiveSmallIntegerField(verbose_name="بیشینه طول ارقام")
+    range_min = models.PositiveSmallIntegerField(verbose_name="کمینه طول ارقام", blank=True, null=True)
+    range_max = models.PositiveSmallIntegerField(verbose_name="بیشینه طول ارقام", blank=True, null=True)
 
-    description = models.TextField(blank=True, verbose_name="توضیحات")
+    description = models.TextField(null=True, blank=True, verbose_name="توضیحات")
     updated_at = models.DateTimeField(verbose_name="بروزرسانی")
 
     reference_number = models.CharField(

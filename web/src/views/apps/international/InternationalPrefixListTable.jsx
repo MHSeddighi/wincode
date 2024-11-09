@@ -37,6 +37,7 @@ import { createParams, paramsToString, transformObject } from '@/utils/request'
 
 import client from '@/libs/api'
 import EditInternationalPrefixDialog from '@views/apps/prefix/edit/EditInternationalPrefixDialog'
+import { enToFa } from '@/libs/format'
 
 const columnHelper = createColumnHelper()
 
@@ -48,9 +49,9 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
   const [currentRowId, setCurrentRowId] = useState(null)
 
   const query = useQuery({
-    queryKey: ['prefixes', pagination, sorting, filters],
+    queryKey: ['international', pagination, sorting, filters],
     queryFn: async () => {
-      const res = await client.get('/prefixes', {
+      const res = await client.get('/international/prefixes', {
         params: createParams(pagination, sorting, filters)
       })
 
@@ -92,9 +93,21 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
           />
         )
       },
-      columnHelper.accessor('operator', {
-        header: 'بهره بردار',
-        cell: ({ row }) => <Typography>{row.original.operator}</Typography>
+      columnHelper.accessor('zone', {
+        header: 'ناحیه',
+        cell: ({ row }) => <Typography>{row.original.zone}</Typography>
+      }),
+      columnHelper.accessor('country', {
+        header: 'کشور',
+        cell: ({ row }) => <Typography>{row.original.country}</Typography>
+      }),
+      columnHelper.accessor('region', {
+        header: 'کد',
+        cell: ({ row }) => <Typography>{digitsEnToFa(row.original.region || '-')}</Typography>
+      }),
+      columnHelper.accessor('code', {
+        header: 'کد منطقه',
+        cell: ({ row }) => <Typography>{digitsEnToFa(row.original.code || '-')}</Typography>
       }),
       columnHelper.accessor('range', {
         header: 'ارقام مشترک',
@@ -110,71 +123,59 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
           </Typography>
         )
       }),
-      columnHelper.accessor('country', {
-        header: 'کشور',
-        cell: ({ row }) => <Typography>{row.original.country}</Typography>
-      }),
-      columnHelper.accessor('area_code', {
-        header: 'کد منطقه',
-        cell: ({ row }) => <Typography>{digitsEnToFa(row.original.area_code || '-')}</Typography>
-      }),
-      columnHelper.accessor('code', {
-        header: 'کد',
-        cell: ({ row }) => <Typography>{digitsEnToFa(row.original.code || '-')}</Typography>
-      }),
       columnHelper.accessor('type', {
-        header: 'مجموعه',
+        header: 'نوع',
         cell: ({ row }) => <Typography>{row.original.type}</Typography>
       }),
       columnHelper.accessor('sub_type', {
-        header: 'زیر مجموعه',
-        cell: ({ row }) => <Typography>{row.original.sub_type}</Typography>
+        header: 'زیر نوع',
+        cell: ({ row }) => <Typography>{row.original.sub_type || '-'}</Typography>
       }),
       columnHelper.accessor('location', {
         header: 'مکان',
-        cell: ({ row }) => <Typography>{row.original.location}</Typography>
+        cell: ({ row }) => <Typography>{row.original.location || '-'}</Typography>
       }),
-      columnHelper.accessor('comment', {
-        header: 'توضیحات',
-        cell: ({ row }) => <Typography>{row.original.comment}</Typography>
-      }),
-      columnHelper.accessor('ref_no', {
-        header: 'مرجع',
-        cell: ({ row }) => <Typography>{row.original.ref_no}</Typography>
-      }),
-      columnHelper.accessor('doc_no', {
-        header: 'سند',
-        cell: ({ row }) => <Typography>{row.original.doc_no}</Typography>
+      columnHelper.accessor('operator', {
+        header: 'بهره بردار',
+        cell: ({ row }) => <Typography>{row.original.operator || '-'}</Typography>
       }),
       columnHelper.accessor('update', {
         header: 'بروزرسانی',
-        cell: ({ row }) => <Typography>{row.original.update}</Typography>
+        cell: ({ row }) => <Typography>{enToFa(row.original.updated_at)}</Typography>
+      }),
+      columnHelper.accessor('reference_number', {
+        header: 'مرجع',
+        cell: ({ row }) => <Typography>{enToFa(row.original.reference_number)}</Typography>
+      }),
+      columnHelper.accessor('document_number', {
+        header: 'سند',
+        cell: ({ row }) => <Typography>{enToFa(row.original.document_number)}</Typography>
       }),
 
-      columnHelper.accessor('action', {
-        header: 'عملیات',
-        cell: ({ row }) => (
-          <div className='flex items-center'>
-            <IconButton onClick={() => {
-              setCurrentRowId(row.original.id)
-              setWarnOpen(true)
-            }}>
-              <i className='tabler-trash text-[22px] text-error' />
-            </IconButton>
-            {row.original.description && (
-              <IconButton
-                onClick={() => {
-                  setDescription(row.original.description)
-                  setDescOpen(true)
-                }}
-              >
-                <i className='tabler-article text-[22px] text-textSecondary' />
-              </IconButton>
-            )}
-          </div>
-        ),
-        enableSorting: false
-      })
+      // columnHelper.accessor('action', {
+      //   header: 'عملیات',
+      //   cell: ({ row }) => (
+      //     <div className='flex items-center'>
+      //       <IconButton onClick={() => {
+      //         setCurrentRowId(row.original.id)
+      //         setWarnOpen(true)
+      //       }}>
+      //         <i className='tabler-trash text-[22px] text-error' />
+      //       </IconButton>
+      //       {row.original.description && (
+      //         <IconButton
+      //           onClick={() => {
+      //             setDescription(row.original.description)
+      //             setDescOpen(true)
+      //           }}
+      //         >
+      //           <i className='tabler-article text-[22px] text-textSecondary' />
+      //         </IconButton>
+      //       )}
+      //     </div>
+      //   ),
+      //   enableSorting: false
+      // })
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     []

@@ -1,27 +1,74 @@
+import io
+import re
 import logging
 
-import io
+import jdatetime
+import openpyxl
 from celery import shared_task, current_task
 from django.core.files.storage import default_storage
-import openpyxl
+from django.utils import timezone
+
+from apps.international.models import I18nPrefix
 
 logger = logging.getLogger(__name__)
+
+num_pattern = re.compile(r'^\d+$')
+
+
+def parse_date(date_str):
+    try:
+        return (
+            jdatetime.datetime.strptime(date_str, "%Y/%m/%d").date().togregorian()
+        )
+    except Exception:
+        return jdatetime.datetime.now().date().togregorian()
 
 
 @shared_task()
 def restore_i18n_task(path):
+    logger.info(f"Restoring data from file {path}")
+
     content = default_storage.open(path, 'rb').read()
     excel_file = io.BytesIO(content)
     workbook = openpyxl.load_workbook(excel_file, read_only=True)
 
     worksheet = workbook.active
 
-    print(worksheet.max_row)
+    row_count = worksheet.max_row
+    prefixes = []
+    zone = 'zone 1'
+    for id, row in enumerate(worksheet.iter_rows(values_only=True)):
+        print(row[:10])
+        if not row[1] or not num_pattern.match(str(row[1])) or not row[2] or not num_pattern.match(str(row[2])):
+            continue
 
-    import time
-    for i in range(21):
-        time.sleep(1)
-        current_task.update_state(state="PROGRESS", meta={"current": i * 5, "total": 100})
-    logger.info(f"Restoring data from file {path}")
+        if row[0].lower().startswith('zone'):
+            zone = row[0].lower()
+
+        row = [e if e != '-' else None for e in row]
+
+        prefixes.append(
+            I18nPrefix(
+                zone=zone,
+                code=row[2],
+                region=row[1],
+                country=row[0],
+                location=row[7],
+                operator=row[8],
+                type=row[5],
+                sub_type=row[6],
+                range_min=int(row[3]) if row[3] else None,
+                range_max=int(row[4]) if row[4] else None,
+                description=row[12] or '',
+                updated_at=parse_date(row[9]),
+                reference_number=row[10],
+                document_number=row[11],
+            )
+        )
+
+        if id % 400 == 399:
+            I18nPrefix.objects.bulk_create(prefixes)
+            current_task.update_state(state="PROGRESS", meta={"current": int((id + 1) / row_count)})
+            prefixes = []
 
     return {"done": True}
