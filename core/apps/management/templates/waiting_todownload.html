@@ -1,0 +1,87 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrahead %}
+    <style>
+        .loader {
+            width: 24px;
+            height: 24px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            margin: 20px auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .status {
+            margin-bottom: 15px;
+            color: #888;
+        }
+    </style>
+
+    <script>
+        let attempts = 0;
+        const maxAttempts = 60; // 5 minutes maximum (60 * 5 seconds)
+
+        function checkFile() {
+            const trackingId = document.getElementById("trackingId").value
+            const checkUrl = `/api/state?task=${trackingId}`
+
+            fetch(checkUrl)
+                .then(response => {
+                    response.json().then(body => {
+                        if (body?.state === 'SUCCESS') {
+                            window.location.href = body?.result?.path;
+                            setTimeout(() => {
+                                window.close();
+                            }, 1000);
+                        } else {
+                            // File not ready yet, continue checking if under max attempts
+                            attempts++;
+                            if (attempts < maxAttempts) {
+                                setTimeout(checkFile, 5000); // Check again in 5 seconds
+                            } else {
+                                document.getElementById('status').innerHTML =
+                                    'خطا! پاسخی در زمان مشخص شده از سرور دریافت نشد.';
+                                document.getElementById('loader').style.display = 'none';
+                            }
+                        }
+                    })
+                })
+                .catch(error => {
+                    console.error('Error checking file:', error);
+                    document.getElementById('status').innerHTML =
+                        'خطا در بررسی وضعیت فایل. لطفا صفحه را مجددا بارگذاری کنید.';
+                    document.getElementById('loader').style.display = 'none';
+                });
+        }
+
+        // Start checking when page loads
+        window.onload = function () {
+            checkFile();
+        };
+    </script>
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <input type="hidden" id="trackingId" value="{{ trackingId }}">
+        <p id="status" class="status">لطفا صبر کنید، دریافت فایل به زودی آغاز میشود ...</p>
+        <div id="loader" class="loader"></div>
+    </div>
+{% endblock %}

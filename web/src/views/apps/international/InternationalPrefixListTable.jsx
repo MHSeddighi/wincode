@@ -299,7 +299,7 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
             startIcon={<i className='tabler-printer' />}
 
             // EDIT THIS LINE: Change route
-            href={`/api/prefixes/export?${paramsToString({
+            href={`/api/international/prefixes/export?${paramsToString({
               ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
               ...transformObject(filters)
             })}`}

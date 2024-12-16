@@ -7,6 +7,7 @@ import openpyxl
 from celery import current_task, shared_task
 from django.core.files.storage import default_storage
 from django.utils import timezone
+from django.utils.timezone import make_aware
 
 from apps.international.models import I18nPrefix
 
@@ -66,7 +67,7 @@ def restore_i18n_task(path):
                 range_min=int(row[3]) if row[3] else None,
                 range_max=int(row[4]) if row[4] else None,
                 description=row[12] or "",
-                updated_at=parse_date(row[9]),
+                updated_at=make_aware(parse_date(row[9])),
                 reference_number=row[10],
                 document_number=row[11],
             )

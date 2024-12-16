@@ -29,4 +29,4 @@ class PrefixSerializer(serializers.Serializer):
     range_max = serializers.IntegerField()
 
     description = serializers.CharField()
-    updated_at = JalaliDateTimeField()
+    updated_at = JalaliDateField()

@@ -9,8 +9,6 @@ import InternationalPrefixCard from './InternationalPrefixCard'
 
 const PrefixList = () => {
   const [filters, setFilters] = useState({
-    is_active: true,
-    document__number__isnull: true
   })
 
   const [pagination, setPagination] = useState({
@@ -20,8 +18,12 @@ const PrefixList = () => {
 
   const [sorting, setSorting] = useState([
     {
-      id: 'created_at',
-      desc: true,
+      id: 'zone',
+      desc: false,
+    },
+    {
+      id: 'region',
+      desc: false,
     }
   ])
 
