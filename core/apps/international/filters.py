@@ -22,4 +22,3 @@ class PrefixFilter(django_filters.FilterSet):
             "sub_type": ["exact", "in", "contains", "isnull"],
             "type": ["exact", "in", "contains", "isnull"],
         }
-
