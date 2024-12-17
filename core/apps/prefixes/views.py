@@ -38,34 +38,6 @@ class PrefixList(generics.ListAPIView):
     filterset_class = PrefixFilter
 
 
-class StateList(generics.ListAPIView):
-    queryset = Prefix.objects.all().values_list("state").distinct()
-    serializer_class = ValueSerializer
-    filter_backends = [DjangoFilterBackend]
-    filterset_fields = {"state": ["contains"]}
-
-
-class CityList(generics.ListAPIView):
-    queryset = Prefix.objects.all().values_list("city").distinct()
-    serializer_class = ValueSerializer
-    filter_backends = [DjangoFilterBackend]
-    filterset_fields = {"city": ["contains"]}
-
-
-class RegionList(generics.ListAPIView):
-    queryset = Prefix.objects.all().values_list("region").distinct()
-    serializer_class = ValueSerializer
-    filter_backends = [DjangoFilterBackend]
-    filterset_fields = {"region": ["contains"]}
-
-
-class CodeList(generics.ListAPIView):
-    queryset = Prefix.objects.all().values_list("code").distinct()
-    serializer_class = ValueSerializer
-    filter_backends = [DjangoFilterBackend]
-    filterset_fields = {"code": ["contains"]}
-
-
 class ValueList(generics.ListAPIView):
     serializer_class = ValueSerializer
 
@@ -88,11 +60,13 @@ class ValueList(generics.ListAPIView):
 
 
 class PrefixCreate(generics.CreateAPIView):
+    can = "add_document"
     queryset = Prefix.objects.all()
     serializer_class = PrefixCreateSerializer
 
 
 class PrefixDelete(generics.DestroyAPIView):
+    can = "delete_document"
     queryset = Prefix.objects.all()
     serializer_class = PrefixCreateSerializer
 

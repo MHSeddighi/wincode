@@ -37,6 +37,7 @@ import { createParams, paramsToString, transformObject } from '@/utils/request'
 
 import client from '@/libs/api'
 import EditPrefixDialog from '@views/apps/prefix/edit/EditPrefixDialog'
+import { useProfile } from '@/hooks/auth'
 
 const columnHelper = createColumnHelper()
 
@@ -46,6 +47,7 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
   const [warnOpen, setWarnOpen] = useState(false)
   const [description, setDescription] = useState('')
   const [currentRowId, setCurrentRowId] = useState(null)
+  const { can } = useProfile()
 
   const query = useQuery({
     queryKey: ['prefixes', pagination, sorting, filters],
@@ -204,7 +206,11 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
 
   const createPrefixMutation = useMutation({
     mutationFn: async data => {
-      await client.post(`/prefixes/create`, data)
+      const newData = {...data}
+
+      if (!newData.range_min) newData.range_min = 0;
+      if (!newData.range_max) newData.range_max = 0;
+      await client.post(`/prefixes/create`, newData)
     },
     onSuccess: () => {
       queryClient.invalidateQueries('prefixes')
@@ -265,7 +271,7 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
           /> */}
         </div>
         <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
-          <Button
+          {can('add', 'document') && <Button
             color='success'
             variant='contained'
             onClick={() => setOpen(true)}
@@ -273,7 +279,7 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
             className='is-full sm:is-auto'
           >
             افزودن پیش شماره
-          </Button>
+          </Button>}
 
           <Button
             variant='contained'

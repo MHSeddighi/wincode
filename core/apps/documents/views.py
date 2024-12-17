@@ -93,9 +93,10 @@ class ImportISMN(views.APIView):
 
     def parse_date(self, date_str):
         try:
-            return (
-                jdatetime.datetime.strptime(date_str, "%Y/%m/%d").date().togregorian()
-            )
+            y, m, d = map(int, date_str.split("/"))
+            if 1300 <= y <= 1310:
+                date_str = date_str.replace(str(y), str(y+100))
+            return jdatetime.datetime.strptime(date_str, "%Y/%m/%d").date().togregorian()
         except Exception:
             return jdatetime.datetime.now().date().togregorian()
 

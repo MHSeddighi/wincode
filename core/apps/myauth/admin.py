@@ -10,5 +10,8 @@ class UserAdmin(ModelAdminJalaliMixin, BaseUserAdmin):
     fieldsets = BaseUserAdmin.fieldsets + ((None, {"fields": ("phone", "avatar")}),)
     form = UserChangeForm
 
+    def has_delete_permission(self, request, obj=None):
+        return False
+
 
 admin.site.register(User, UserAdmin)

@@ -133,7 +133,7 @@ const StepEdit = ({ state, setState, hint }) => {
           filterFn={(fieldName, queryResult) => {
             if (!queryResult) return false
 
-            return ['region', 'code', 'state', 'city', 'scpc', 'center_name', 'center_type', 'description'].includes(
+            return ['region', 'code', 'state', 'city', 'scpc', 'center_name', 'center_type'].includes(
               fieldName
             )
           }}
