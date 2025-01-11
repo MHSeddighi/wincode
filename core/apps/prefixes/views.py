@@ -65,6 +65,12 @@ class PrefixCreate(generics.CreateAPIView):
     serializer_class = PrefixCreateSerializer
 
 
+class PrefixUpdate(generics.UpdateAPIView):
+    can = "change_document"
+    queryset = Prefix.objects.all()
+    serializer_class = PrefixCreateSerializer
+
+
 class PrefixDelete(generics.DestroyAPIView):
     can = "delete_document"
     queryset = Prefix.objects.all()

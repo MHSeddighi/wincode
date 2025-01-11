@@ -47,6 +47,7 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
   const [warnOpen, setWarnOpen] = useState(false)
   const [description, setDescription] = useState('')
   const [currentRowId, setCurrentRowId] = useState(null)
+  const [currentRow, setCurrentRow] = useState({})
   const { can } = useProfile()
 
   const query = useQuery({
@@ -140,29 +141,29 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
         header: 'عملیات',
         cell: ({ row }) => (
           <div className='flex items-center'>
-            <IconButton onClick={() => {
-              setCurrentRowId(row.original.id)
-              setWarnOpen(true)
-            }}>
+            <IconButton
+              onClick={() => {
+                setCurrentRowId(row.original.id)
+                setWarnOpen(true)
+              }}
+            >
               <i className='tabler-trash text-[22px] text-error' />
             </IconButton>
-            {row.original.description && (
-              <IconButton
-                onClick={() => {
-                  setDescription(row.original.description)
-                  setDescOpen(true)
-                }}
-              >
-                <i className='tabler-article text-[22px] text-textSecondary' />
-              </IconButton>
-            )}
+            <IconButton
+              onClick={() => {
+                setCurrentRow(row.original)
+                setOpen(true)
+              }}
+            >
+              <i className='tabler-edit text-[22px] text-textSecondary' />
+            </IconButton>
           </div>
         ),
         enableSorting: false
       })
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [open, setOpen, setCurrentRowId, currentRow, setCurrentRow]
   )
 
   const table = useReactTable({
@@ -206,15 +207,20 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
 
   const createPrefixMutation = useMutation({
     mutationFn: async data => {
-      const newData = {...data}
+      const newData = { ...data }
 
-      if (!newData.range_min) newData.range_min = 0;
-      if (!newData.range_max) newData.range_max = 0;
-      await client.post(`/prefixes/create`, newData)
+      if (!newData.range_min) newData.range_min = 0
+      if (!newData.range_max) newData.range_max = 0
+
+      if (newData?.id) {
+        await client.put(`/prefixes/${newData.id}/update`, data)
+      } else {
+        await client.post(`/prefixes/create`, newData)
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries('prefixes')
-      toast.success('پیش شماره با موفقیت ایجاد شد')
+      toast.success('پیش شماره با موفقیت ذخیره شد')
     },
     onError: e => {
       if (Array.isArray(e.response.data.new_password)) {
@@ -271,15 +277,20 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
           /> */}
         </div>
         <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
-          {can('add', 'document') && <Button
-            color='success'
-            variant='contained'
-            onClick={() => setOpen(true)}
-            startIcon={<i className='tabler-plus' />}
-            className='is-full sm:is-auto'
-          >
-            افزودن پیش شماره
-          </Button>}
+          {can('add', 'document') && (
+            <Button
+              color='success'
+              variant='contained'
+              onClick={() => {
+                setCurrentRow({})
+                setOpen(true)
+              }}
+              startIcon={<i className='tabler-plus' />}
+              className='is-full sm:is-auto'
+            >
+              افزودن پیش شماره
+            </Button>
+          )}
 
           <Button
             variant='contained'
@@ -298,6 +309,7 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
       </CardContent>
       <EditPrefixDialog
         open={open}
+        initial={currentRow}
         setOpen={setOpen}
         onSubmit={createPrefixMutation.mutate}
         filterFn={(fieldName, queryResult) => !!queryResult}
@@ -346,24 +358,20 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
         <DialogContent>
           <DialogContentText id='alert-dialog-description'>
             آیا از حذف پیش شماره اطمینان دارید؟
-            <br/>
-            <strong>
-            این عمل قابل بازگشت نیست.
-            </strong>
+            <br />
+            <strong>این عمل قابل بازگشت نیست.</strong>
           </DialogContentText>
         </DialogContent>
         <DialogActions className='dialog-actions-dense'>
-            <Button onClick={() => setWarnOpen(false)}>
-              انصراف
-            </Button>
-            <Button
-              onClick={() => {
-                deletePrefixMutation.mutate(currentRowId)
-                setWarnOpen(false)
-              }}
-            >
-              تایید
-            </Button>
+          <Button onClick={() => setWarnOpen(false)}>انصراف</Button>
+          <Button
+            onClick={() => {
+              deletePrefixMutation.mutate(currentRowId)
+              setWarnOpen(false)
+            }}
+          >
+            تایید
+          </Button>
         </DialogActions>
       </Dialog>
     </Card>
