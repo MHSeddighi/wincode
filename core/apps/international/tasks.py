@@ -25,6 +25,7 @@ def parse_date(date_str):
 
 @shared_task()
 def restore_i18n_task(path):
+
     logger.info(f"Restoring data from file {path}")
 
     content = default_storage.open(path, "rb").read()

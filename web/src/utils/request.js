@@ -15,7 +15,7 @@ export function transformObject(input) {
           } else {
             output[`${key}__contains`] = input[key][0]
           }
-        } else {
+        } else if (input[key].length > 1) {
           output[`${key}__in`] = input[key].join(',')
         }
       } else {
@@ -36,7 +36,7 @@ export function parseObject(input) {
         output[key.replace(/__isnull$/gm, '')] = ['-']
       } else if (key.endsWith('__contains')) {
         output[key.replace(/__contains$/gm, '')] = [input[key]]
-      } else if (key.endsWith('__startswith')) {
+      } else if (key.endsWith('__startswith') && input[key]) {
         output[key.replace(/__startswith$/gm, '')] = [input[key]]
       } else if (key.endsWith('__in')) {
         output[key.replace(/__in$/gm, '')] = input[key].split(',')

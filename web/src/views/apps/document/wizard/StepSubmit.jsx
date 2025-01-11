@@ -114,7 +114,7 @@ const StepSubmit = ({ state, setState, hint }) => {
   const handleExchange = row => {
     const newResult = state.result
 
-    newResult.find(r => r.uuid === row.original.uuid).matched_status = 'no_action'
+    newResult.find(r => r.uuid === row.uuid).matched_status = 'no_action'
     setState({ ...state, result: newResult })
   }
 

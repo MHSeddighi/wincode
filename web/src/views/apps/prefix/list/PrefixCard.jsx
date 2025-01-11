@@ -54,7 +54,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               <HistoryAutocomplete
                 key={searchId}
                 hkey='full_code_history'
-                value={filters.full_code}
+                value={filters.full_code || []}
                 onChange={(e, value) => onFiltersChange({ ...filters, full_code: value })}
                 InputProps={{
                   label: 'کد + پیش شماره',
@@ -75,6 +75,34 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 renderInput={params => <CustomTextField {...params} label='سند' placeholder='شماره سند' />}
               />
             </Grid>
+
+
+
+            <Grid item xs={6} sm={3}>
+              <CustomTextField
+                key={searchId}
+                value={filters.document__number__gte}
+                type='number'
+                fullWidth
+                label='از'
+                onChange={(e, value) => onFiltersChange({ ...filters, document__number__gte: value })}
+              />
+            </Grid>
+
+            <Grid item xs={6} sm={3}>
+              <CustomTextField
+                key={searchId}
+
+                value={filters.document__number__lte}
+                type='number'
+                fullWidth
+                label='تا'
+                onChange={(e, value) => onFiltersChange({ ...filters, document__number__lte: value })}
+              />
+            </Grid>
+
+
+
 
             <Grid item xs={6} sm={3}>
               <CustomTextField

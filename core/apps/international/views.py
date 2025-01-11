@@ -1,15 +1,16 @@
-import io
 import uuid
 
-import pandas as pd
 from django.conf import settings
 from django.contrib.postgres.search import TrigramSimilarity
 from django.core.files.storage import default_storage
 from django.db import models
-from django.http import HttpResponse, JsonResponse
+from django.http import JsonResponse, HttpResponse
 from django_filters.rest_framework import DjangoFilterBackend
-from openpyxl import load_workbook
 from rest_framework import filters, generics, views
+
+import io
+import pandas as pd
+from openpyxl import load_workbook
 
 from apps.international.filters import PrefixFilter
 
@@ -108,33 +109,32 @@ class ExportPrefixes(generics.GenericAPIView):
 
         result = []
 
-        for group_name, group_df in df.groupby("zone"):
-            result.append({"COUNTRY NAME": str(group_name).upper()})
-            for sub_group_name, sub_group_df in group_df.groupby("country"):
-                result.append({"COUNTRY NAME": ""})
-                result.append({"COUNTRY NAME": "ISC OPERATION:"})
-                result.append({"COUNTRY NAME": ""})
+        for group_name, group_df in df.groupby('zone'):
+            result.append({'COUNTRY NAME': str(group_name).upper()})
+            for sub_group_name, sub_group_df in group_df.groupby('country'):
+                result.append({'COUNTRY NAME': ''})
+                result.append({'COUNTRY NAME': 'ISC OPERATION:'})
+                result.append({'COUNTRY NAME': ''})
                 for index, row in sub_group_df.iterrows():
                     data = row.to_dict()
-                    result.append(
-                        {
-                            "COUNTRY NAME": data["country"],
-                            "CODE": data["region"],
-                            "AREA CODE": data["code"],
-                            "MIN": data["range_min"],
-                            "MAX": data["range_max"],
-                            "TYPE": data["type"],
-                            "SUBTYPE / USAGE": data["sub_type"],
-                            "LOCATION": data["location"],
-                            "OPERATOR NAME": data["operator"],
-                            "UPDATE": data["updated_at"],
-                            "REF. NO.": data["reference_number"],
-                            "DOC. NO.": data["document_number"],
-                            "COMMENTS": data["description"],
-                        }
-                    )
+                    result.append({
+                        'COUNTRY NAME': data['country'],
+                        'CODE': data['region'],
+                        'AREA CODE': data['code'],
+                        'MIN': data['range_min'],
+                        'MAX': data['range_max'],
+                        'TYPE': data['type'],
+                        'SUBTYPE / USAGE': data['sub_type'],
+                        'LOCATION': data['location'],
+                        'OPERATOR NAME': data['operator'],
+                        'UPDATE': data['updated_at'],
+                        'REF. NO.': data['reference_number'],
+                        'DOC. NO.': data['document_number'],
+                        'COMMENTS': data['description'],
+                    })
 
         return result
+
 
     def get(self, request, *args, **kwargs):
         data = self.list(request, *args, **kwargs)

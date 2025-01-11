@@ -54,7 +54,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               <HistoryAutocomplete
                 key={searchId}
                 hkey='full_code_history'
-                value={filters.full_code}
+                value={filters.full_code || []}
                 onChange={(e, value) => onFiltersChange({ ...filters, full_code: value })}
                 InputProps={{
                   label: 'کد + پیش شماره',

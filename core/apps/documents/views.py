@@ -95,10 +95,8 @@ class ImportISMN(views.APIView):
         try:
             y, m, d = map(int, date_str.split("/"))
             if 1300 <= y <= 1310:
-                date_str = date_str.replace(str(y), str(y + 100))
-            return (
-                jdatetime.datetime.strptime(date_str, "%Y/%m/%d").date().togregorian()
-            )
+                date_str = date_str.replace(str(y), str(y+100))
+            return jdatetime.datetime.strptime(date_str, "%Y/%m/%d").date().togregorian()
         except Exception:
             return jdatetime.datetime.now().date().togregorian()
 
