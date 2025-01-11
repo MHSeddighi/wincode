@@ -18,6 +18,8 @@ export function transformObject(input) {
         } else if (input[key].length > 1) {
           output[`${key}__in`] = input[key].join(',')
         }
+      } else if (input[key] instanceof Date) {
+        output[key] = input[key].toISOString()
       } else {
         output[key] = input[key]
       }
@@ -40,6 +42,8 @@ export function parseObject(input) {
         output[key.replace(/__startswith$/gm, '')] = [input[key]]
       } else if (key.endsWith('__in')) {
         output[key.replace(/__in$/gm, '')] = input[key].split(',')
+      } else if (isISOString(input[key])) {
+        output[key] = new Date(input[key])
       } else {
         output[key] = input[key]
       }
@@ -47,6 +51,12 @@ export function parseObject(input) {
   }
 
   return output
+}
+
+function isISOString(str) {
+  const isoRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/
+
+  return isoRegex.test(str)
 }
 
 export function paramsToString(obj) {

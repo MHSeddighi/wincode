@@ -19,6 +19,7 @@ import AsyncAutocomplete from '@/components/AsyncAutocomplete'
 
 import CustomTextField from '@core/components/mui/TextField'
 import HistoryAutocomplete from '@components/HistoryAutocomplete'
+import JalaliDatePicker from '@components/JalaliDatePicker'
 
 const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title, open }) => {
   const [collapse, setCollapse] = useState(open || false)
@@ -76,33 +77,41 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               />
             </Grid>
 
-
-
             <Grid item xs={6} sm={3}>
               <CustomTextField
                 key={searchId}
                 value={filters.document__number__gte}
-                type='number'
                 fullWidth
                 label='از'
-                onChange={(e, value) => onFiltersChange({ ...filters, document__number__gte: value })}
+                onChange={e => onFiltersChange({ ...filters, document__number__gte: e.target.value })}
               />
             </Grid>
 
             <Grid item xs={6} sm={3}>
               <CustomTextField
                 key={searchId}
-
                 value={filters.document__number__lte}
-                type='number'
                 fullWidth
                 label='تا'
-                onChange={(e, value) => onFiltersChange({ ...filters, document__number__lte: value })}
+                onChange={e => onFiltersChange({ ...filters, document__number__lte: e.target.value })}
               />
             </Grid>
 
+            <Grid item xs={6} sm={3}>
+              <JalaliDatePicker
+                label='از تاریخ'
+                value={filters.document__created_at__gte}
+                setValue={value => onFiltersChange({ ...filters, document__created_at__gte: value })}
+              />
+            </Grid>
 
-
+            <Grid item xs={6} sm={3}>
+              <JalaliDatePicker
+                label='تا تاریخ'
+                value={filters.document__created_at__lte}
+                setValue={value => onFiltersChange({ ...filters, document__created_at__lte: value })}
+              />
+            </Grid>
 
             <Grid item xs={6} sm={3}>
               <CustomTextField

@@ -36,6 +36,7 @@ class PrefixFilter(django_filters.FilterSet):
         model = Prefix
         fields = {
             "document__number": ["exact", "in", "contains", "isnull", "gte", "lte"],
+            "document__created_at": ["gte", "lte"],
             "document__status": ["exact", "in", "contains"],
             "operator": ["exact", "in", "contains", "isnull"],
             "range_min": ["exact"],
@@ -49,4 +50,5 @@ class PrefixFilter(django_filters.FilterSet):
             "center_name": ["exact", "in", "contains", "isnull"],
             "center_type": ["exact", "in", "contains", "isnull"],
             "matched_status": ["exact", "in", "contains"],
+            "created_at": ["gte", "lte"],
         }
