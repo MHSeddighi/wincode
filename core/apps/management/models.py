@@ -6,7 +6,7 @@ from django.utils import timezone
 def restore_path(instance, filename):
     name, *ext = filename.split(".")
     now = jdatetime.datetime.fromgregorian(datetime=timezone.make_naive(timezone.now()))
-    new_name = f'{name}-{now.strftime("%Y%m%d%H%M%S")}'
+    new_name = f"{name}-{now.strftime('%Y%m%d%H%M%S')}"
     new_filename = ".".join([new_name, *ext])
     return f"management/data/{new_filename}"
 
@@ -35,4 +35,4 @@ class LoadDataRecord(models.Model):
         jcreated = jdatetime.datetime.fromgregorian(
             datetime=timezone.make_naive(self.created)
         )
-        return f'{jcreated.strftime("%Y/%m/%d %H:%M:%S")}'
+        return f"{jcreated.strftime('%Y/%m/%d %H:%M:%S')}"

@@ -92,12 +92,12 @@ class NormalizedCharField(serializers.CharField):
 
 class DynamicRelatedField(RelatedField):
     def __init__(self, serializer_path=None, **kwargs):
-        assert (
-            serializer_path is not None
-        ), "The `serializer_path` argument is required."
-        assert kwargs[
-            "read_only"
-        ], "Currently only readonly fields are supported for DynamicRelatedField"
+        assert serializer_path is not None, (
+            "The `serializer_path` argument is required."
+        )
+        assert kwargs["read_only"], (
+            "Currently only readonly fields are supported for DynamicRelatedField"
+        )
         self.serializer_path = serializer_path
         super().__init__(**kwargs)
 
