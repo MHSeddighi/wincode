@@ -25,6 +25,11 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
   const [collapse, setCollapse] = useState(open || false)
   const [rangeMin, setRangeMin] = useState(filters.range_min)
   const [rangeMax, setRangeMax] = useState(filters.range_max)
+  const [docFrom, setDocFrom] = useState(filters.document__number__gte)
+  const [docTo, setDocTo] = useState(filters.document__number__lte)
+  const [dateFrom, setDateFrom] = useState(filters.document__created_at__gte)
+  const [dateTo, setDateTo] = useState(filters.document__created_at__lte)
+
   const [searchId, setSearchId] = useState(uuidv4())
 
   const onSubmit = e => {
@@ -34,6 +39,12 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
 
     if (rangeMin || rangeMin === 0) newFilters.range_min = rangeMin
     if (rangeMax || rangeMax === 0) newFilters.range_max = rangeMax
+
+    if (docFrom) newFilters.document__number__gte = docFrom
+    if (docTo) newFilters.document__number__lte = docTo
+
+    if (dateFrom) newFilters.document__created_at__gte = dateFrom
+    if (dateTo) newFilters.document__created_at__lte = dateTo
 
     onFiltersChange(newFilters)
   }
@@ -71,7 +82,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 limitTags={2}
                 options={[]}
                 freeSolo
-                value={filters.document__number}
+                value={filters.document__number || []}
                 onChange={(e, value) => onFiltersChange({ ...filters, document__number: value })}
                 renderInput={params => <CustomTextField {...params} label='سند' placeholder='شماره سند' />}
               />
@@ -79,37 +90,41 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
 
             <Grid item xs={6} sm={3}>
               <CustomTextField
+                onKeyDown={onSubmit}
                 key={searchId}
-                value={filters.document__number__gte}
+                value={docFrom}
                 fullWidth
                 label='از'
-                onChange={e => onFiltersChange({ ...filters, document__number__gte: e.target.value })}
+                onChange={e => setDocFrom(e.target.value)}
               />
             </Grid>
 
             <Grid item xs={6} sm={3}>
               <CustomTextField
+                onKeyDown={onSubmit}
                 key={searchId}
-                value={filters.document__number__lte}
+                value={docTo}
                 fullWidth
                 label='تا'
-                onChange={e => onFiltersChange({ ...filters, document__number__lte: e.target.value })}
+                onChange={e => setDocTo(e.target.value)}
               />
             </Grid>
 
             <Grid item xs={6} sm={3}>
               <JalaliDatePicker
+                onKeyDown={onSubmit}
                 label='از تاریخ'
-                value={filters.document__created_at__gte}
-                setValue={value => onFiltersChange({ ...filters, document__created_at__gte: value })}
+                value={dateFrom}
+                setValue={value => setDateFrom(value)}
               />
             </Grid>
 
             <Grid item xs={6} sm={3}>
               <JalaliDatePicker
+                onKeyDown={onSubmit}
                 label='تا تاریخ'
-                value={filters.document__created_at__lte}
-                setValue={value => onFiltersChange({ ...filters, document__created_at__lte: value })}
+                value={dateTo}
+                setValue={value => setDateTo(value)}
               />
             </Grid>
 
@@ -141,7 +156,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 key={searchId}
                 entity='prefixes'
                 field='operator'
-                value={filters.operator}
+                value={filters.operator || []}
                 onChange={(e, value) => onFiltersChange({ ...filters, operator: value })}
                 InputProps={{ label: 'بهره بردار', placeholder: 'نام بهره بردار' }}
               />
@@ -152,7 +167,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 key={searchId}
                 entity='prefixes'
                 field='region'
-                value={filters.region}
+                value={filters.region || []}
                 onChange={(e, value) => onFiltersChange({ ...filters, region: value })}
                 InputProps={{ label: 'کد استان', placeholder: 'کد' }}
               />
@@ -163,7 +178,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 key={searchId}
                 entity='prefixes'
                 field='code'
-                value={filters.code}
+                value={filters.code || []}
                 onChange={(e, value) => onFiltersChange({ ...filters, code: value })}
                 InputProps={{ label: 'کد', placeholder: 'پیش شماره' }}
               />
@@ -174,7 +189,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 key={searchId}
                 entity='prefixes'
                 field='state'
-                value={filters.state}
+                value={filters.state || []}
                 onChange={(e, value) => onFiltersChange({ ...filters, state: value })}
                 InputProps={{ label: 'استان', placeholder: 'نام استان' }}
               />
@@ -185,7 +200,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 key={searchId}
                 entity='prefixes'
                 field='city'
-                value={filters.city}
+                value={filters.city || []}
                 onChange={(e, value) => onFiltersChange({ ...filters, city: value })}
                 InputProps={{ label: 'شهرستان', placeholder: 'نام شهرستان' }}
               />
@@ -198,7 +213,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 limitTags={2}
                 options={[]}
                 freeSolo
-                value={filters.scpc}
+                value={filters.scpc || []}
                 onChange={(e, value) => onFiltersChange({ ...filters, scpc: value })}
                 renderInput={params => <CustomTextField {...params} label='SC/PC' placeholder='SC/PC' />}
               />
@@ -209,7 +224,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 key={searchId}
                 entity='prefixes'
                 field='center_name'
-                value={filters.center_name}
+                value={filters.center_name || []}
                 onChange={(e, value) => onFiltersChange({ ...filters, center_name: value })}
                 InputProps={{ label: 'مرکز', placeholder: 'نام مرکز' }}
               />
@@ -220,7 +235,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 key={searchId}
                 entity='prefixes'
                 field='center_type'
-                value={filters.center_type}
+                value={filters.center_type || []}
                 onChange={(e, value) => onFiltersChange({ ...filters, center_type: value })}
                 InputProps={{ label: 'نوع مرکز', placeholder: 'نوع مرکز' }}
               />
@@ -240,6 +255,14 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                     document__status: 'confirmed',
                     document__number__isnull: false
                   })
+
+                  setRangeMin(filters.range_min)
+                  setRangeMax(filters.range_max)
+                  setDocFrom(filters.document__number__gte)
+                  setDocTo(filters.document__number__lte)
+                  setDateFrom(filters.document__created_at__gte)
+                  setDateTo(filters.document__created_at__lte)
+
                   setSearchId(uuidv4())
                 }}
               >

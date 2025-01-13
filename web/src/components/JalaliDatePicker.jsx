@@ -9,7 +9,7 @@ import KeyboardArrowLeft from '@mui/icons-material/KeyboardArrowLeft'
 
 import CustomTextField from '@core/components/mui/TextField'
 
-function JalaliDatePicker({ value, setValue, label }) {
+function JalaliDatePicker({ value, setValue, label, onKeyDown }) {
   return (
     <LocalizationProvider dateAdapter={AdapterDateFnsJalali}>
       <DatePicker
@@ -17,7 +17,7 @@ function JalaliDatePicker({ value, setValue, label }) {
         value={value}
         onChange={newValue => setValue(newValue)}
         slotProps={{
-          textField: { fullWidth: true }
+          textField: { fullWidth: true, onKeyDown }
         }}
         slots={{
           textField: CustomTextField,
