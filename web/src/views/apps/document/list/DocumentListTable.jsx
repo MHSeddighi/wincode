@@ -44,7 +44,7 @@ const documentStatusObj = {
   pending: { color: 'secondary', icon: 'tabler-send', text: 'در انتظار تایید' },
   confirmed: { color: 'success', icon: 'tabler-check', text: 'تایید شده' },
   executed: { color: 'success', icon: 'tabler-checks', text: 'اجرا شده' },
-  rejected: { color: 'error', icon: 'tabler-x', text: 'رد شده' },
+  rejected: { color: 'error', icon: 'tabler-x', text: 'رد شده' }
 }
 
 // Column Definitions
@@ -105,7 +105,7 @@ const DocumentListTable = () => {
       setDialogOpen(true)
     } catch (e) {
       if (Array.isArray(e.response.data)) {
-        toast.error(e.response.data.join('\n'));
+        toast.error(e.response.data.join('\n'))
       } else {
         toast.error('مشکلی پیش امده است.')
       }
@@ -176,7 +176,11 @@ const DocumentListTable = () => {
               </div>
             }
           >
-            <CustomAvatar skin='light' color={documentStatusObj[row.original.state].color} size={28}>
+            <CustomAvatar
+              skin='light'
+              color={documentStatusObj[row.original.state].color == 'success' ? 'tertiary' : 'secondary'}
+              size={28}
+            >
               <i className={classnames('bs-4 is-4', documentStatusObj[row.original.state].icon)} />
             </CustomAvatar>
           </Tooltip>
@@ -271,7 +275,7 @@ const DocumentListTable = () => {
     enableRowSelection: true,
     onPaginationChange: setPagination,
     onRowSelectionChange: setRowSelection,
-    getCoreRowModel: getCoreRowModel(),
+    getCoreRowModel: getCoreRowModel()
   })
 
   const getAvatar = params => {
@@ -289,38 +293,33 @@ const DocumentListTable = () => {
   }
 
   return (
-    <Card>
-      <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4'>
-        <div className='flex items-cenhttps://demos.pixinvent.com/vuexy-nextjs-admin-template/documentation/docs/user-interface/components/toasts/ter justify-between gap-4'>
-          <div className='flex items-center gap-2'>
-            <Typography className='hidden sm:block'>نمایش</Typography>
-            <CustomTextField
-              select
-              value={table.getState().pagination.pageSize}
-              onChange={e => table.setPageSize(Number(e.target.value))}
-              className='is-[70px]'
-            >
-              <MenuItem value='10'>10</MenuItem>
-              <MenuItem value='25'>25</MenuItem>
-              <MenuItem value='50'>50</MenuItem>
-            </CustomTextField>
-          </div>
+    <Card
+      sx={{
+        boxShadow: 'none',
+        background: 'none',
+        background: 'radial-gradient(circle, var(--mui-palette-background-paper) 80%, transparent 100%)'
+      }}
+    >
+      <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4 p-0 mb-5'>
+        <Typography className='text-xl' sx={{ fontWeight: '600' }}>
+          لیست اسناد
+        </Typography>
+        <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
           <CustomTextField
             value={filters.number__startswith || ''}
             onChange={onChangeFilters}
             placeholder='فیلتر بر اساس شماره'
-            className='is-[250px]'
+            className='is-[250px] rounded-4xl'
           />
-        </div>
-        <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
           {can('add', 'document') && (
             <Button
               variant='contained'
+              color='primary'
               startIcon={<i className='tabler-plus' />}
               onClick={async () => {
                 await handleInitDocument()
               }}
-              className='is-full sm:is-auto'
+              className='is-full sm:is-auto rounded-4xl'
             >
               ایجاد فایل نامبرینگ
             </Button>

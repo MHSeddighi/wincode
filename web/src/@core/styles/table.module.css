@@ -14,22 +14,25 @@
   thead {
     text-transform: uppercase;
     color: var(--mui-palette-text-primary);
-    border-block-start: 1px solid var(--border-color);
+    background-color: var(--mui-palette-background-surfaceContainerLow);
 
     th {
       font-weight: 500;
-      font-size: 0.8125rem;
+      font-size: 0.9125rem;
       letter-spacing: 0.2px;
       line-height: 1.8462;
       text-align: start;
+      overflow: hidden;
       block-size: 56px;
       &:not(:first-of-type):not(:last-of-type) {
-        padding-block: 0.5rem;
+        padding-block: 1rem;
         padding-inline: 1rem;
       }
       &:first-of-type {
+        /* border-top-right-radius: 50px;
+        border-bottom-right-radius: 50px; */
         &:not(:has(input[type='checkbox'])) {
-          padding-block: 0.5rem;
+          padding-block: 1rem;
           padding-inline: 1.5rem 1rem;
         }
         &:has(input[type='checkbox']) {
@@ -37,7 +40,9 @@
         }
       }
       &:last-of-type {
-        padding-block: 0.5rem;
+        /* border-top-left-radius: 50px;
+        border-bottom-left-radius: 50px; */
+        padding-block: 1rem;
         padding-inline: 1rem 1.5rem;
       }
     }
@@ -51,11 +56,14 @@
       font-size: 0.9375rem;
       line-height: 1.4667;
       block-size: 50px;
+      overflow: hidden;
       &:not(:first-of-type):not(:last-of-type) {
         padding-block: 0.5rem;
         padding-inline: 1rem;
       }
       &:first-of-type {
+        /* border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px; */
         &:not(:has(input[type='checkbox'])) {
           padding-block: 0.5rem;
           padding-inline: 1.5rem 1rem;
@@ -65,20 +73,22 @@
         }
       }
       &:last-of-type {
-        padding-block: 0.5rem;
+        /* border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px; */
+        padding-block: 1rem;
         padding-inline: 1rem 1.5rem;
       }
     }
 
     tr:not(:last-child) {
-      border-block-end: 1px solid var(--border-color);
+      /* border-block-end: 1px solid var(--mui-palette-divider); */
     }
     tr {
-      border-block-start: 1px solid var(--border-color);
+      border-block-start: 1px solid var(--mui-palette-dividerVariant);
     }
 
     tr:nth-child(even) {
-      background-color: var(--mui-palette-primary-lighterOpacity);
+      background-color: var(--mui-palette-secondary-mainOpacity);
     }
   }
 }

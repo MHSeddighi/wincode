@@ -38,9 +38,18 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
   }
 
   return (
-    <Card>
+    <Card
+      className='rounded-4xl'
+      sx={{
+        boxShadow: 'none',
+        background: 'none',
+        background: 'radial-gradient(circle, var(--mui-palette-background-paper) 60%, transparent 100%)',
+        border: '1px solid var(--mui-palette-background-surfaceContainerHighest)'
+      }}
+    >
       <CardHeader
         title={title}
+        titleTypographyProps={{ fontSize: 18, fontWeight: '600' }}
         action={
           <IconButton size='small' aria-label='collapse' onClick={() => setCollapse(!collapse)}>
             <i className={classNames(collapse ? 'tabler-chevron-left' : 'tabler-chevron-down', 'text-xl')} />

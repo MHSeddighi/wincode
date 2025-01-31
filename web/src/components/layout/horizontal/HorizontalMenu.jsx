@@ -3,7 +3,7 @@
 
 import { useTheme } from '@mui/material/styles'
 
-import HorizontalNav, { Menu, MenuItem } from '@menu/horizontal-menu'
+import HorizontalNav, { Menu, MenuItem, SubMenu } from '@menu/horizontal-menu'
 import VerticalNavContent from './VerticalNavContent'
 
 import useVerticalNav from '@menu/hooks/useVerticalNav'
@@ -17,6 +17,7 @@ import menuRootStyles from '@core/styles/horizontal/menuRootStyles'
 import verticalNavigationCustomStyles from '@core/styles/vertical/navigationCustomStyles'
 import verticalMenuItemStyles from '@core/styles/vertical/menuItemStyles'
 import verticalMenuSectionStyles from '@core/styles/vertical/menuSectionStyles'
+import { useProfile } from '@/hooks/auth'
 
 const RenderExpandIcon = ({ level }) => (
   <StyledHorizontalNavExpandIcon level={level}>
@@ -34,6 +35,8 @@ const HorizontalMenu = () => {
   // Hooks
   const verticalNavOptions = useVerticalNav()
   const theme = useTheme()
+
+  const { can } = useProfile()
   const { settings } = useSettings()
 
   // Vars
@@ -46,8 +49,7 @@ const HorizontalMenu = () => {
       verticalNavContent={VerticalNavContent}
       verticalNavProps={{
         customStyles: verticalNavigationCustomStyles(verticalNavOptions, theme),
-        backgroundColor:
-          skin === 'bordered' ? 'var(--mui-palette-background-paper)' : 'var(--mui-palette-background-default)'
+        backgroundColor: 'var(--mui-palette-background-surfaceContainerLow)'
       }}
     >
       <Menu
@@ -68,12 +70,48 @@ const HorizontalMenu = () => {
           menuSectionStyles: verticalMenuSectionStyles(verticalNavOptions, theme)
         }}
       >
-        <MenuItem href='/' icon={<i className='tabler-smart-home' />}>
-          Home
+        <MenuItem href='/home' icon={<i className='tabler-home' />} activeIcon={<i className='tabler-home-filled' />}>
+          خانه
         </MenuItem>
-        <MenuItem href='/about' icon={<i className='tabler-info-circle' />}>
-          About
+        <SubMenu
+          label='پیش شماره ها'
+          icon={<i className='tabler-number-123' />}
+
+          // activeIcon={<i className='tabler-phone-filled' />}
+        >
+          <MenuItem href='/prefixes'>
+            {/* icon={<i className='tabler-rubber-stamp' />} */}
+            معتبر
+          </MenuItem>
+          <MenuItem href='/prefixes/drafts'>
+            {/* icon={<i className='tabler-notes-off' />} */}
+            فاقد سند
+          </MenuItem>
+        </SubMenu>
+        <MenuItem
+          href='/documents'
+          icon={<i className='tabler-article' />}
+          activeIcon={<i className='tabler-article-filled' />}
+        >
+          اسناد
         </MenuItem>
+        <MenuItem
+          href='/international'
+          icon={<i className='tabler-world' />}
+          activeIcon={<i className='tabler-world-search' />}
+        >
+          بین الملل
+        </MenuItem>
+        {can('change', 'setting') && (
+          <SubMenu label='تنظیمات' icon={<i className='tabler-settings' />}>
+            <MenuItem href='/restore' icon={<i className='tabler-restore' />}>
+              بازنشانی اطلاعات
+            </MenuItem>
+            <MenuItem href='/restore/international' icon={<i className='tabler-restore' />}>
+              بازنشانی بین الملل
+            </MenuItem>
+          </SubMenu>
+        )}
       </Menu>
       {/* <Menu
           rootStyles={menuRootStyles(theme)}

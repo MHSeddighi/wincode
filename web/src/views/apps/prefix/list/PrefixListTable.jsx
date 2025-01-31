@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react'
 
 import Link from 'next/link'
 
+import { usePathname, useRouter } from 'next/navigation'
+
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Button from '@mui/material/Button'
@@ -21,6 +23,8 @@ import { digitsEnToFa } from '@persian-tools/persian-tools'
 
 import { toast } from 'react-toastify'
 
+import { CardHeader } from '@mui/material'
+
 import PagedListTable from '@/components/PagedListTable'
 import LazyLink from '@/components/LazyLink'
 import CustomTextField from '@core/components/mui/TextField'
@@ -28,14 +32,11 @@ import CustomTextField from '@core/components/mui/TextField'
 import { createParams, paramsToString, transformObject } from '@/utils/request'
 
 import client from '@/libs/api'
-import { usePathname, useRouter } from 'next/navigation'
 
 // Column Definitions
 const columnHelper = createColumnHelper()
 
-
 const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorting }) => {
-
   const router = useRouter()
   const pathname = usePathname()
 
@@ -110,8 +111,8 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
             <Chip
               label={`${row.original.range_max} - ${row.original.range_min}`}
               color='primary'
-              size='small'
-              variant='tonal'
+              size='medium'
+              variant='outlined'
             />
           </Typography>
         )
@@ -182,40 +183,30 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
   })
 
   return (
-    <Card>
-      <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4'>
-        <div className='flex items-center justify-between gap-4'>
-          <div className='flex items-center gap-2'>
-            <Typography className='hidden sm:block'>نمایش</Typography>
-            <CustomTextField
-              select
-              value={table.getState().pagination.pageSize}
-              onChange={e => table.setPageSize(Number(e.target.value))}
-              className='is-[70px]'
-            >
-              <MenuItem value='10'>10</MenuItem>
-              <MenuItem value='25'>25</MenuItem>
-              <MenuItem value='50'>50</MenuItem>
-            </CustomTextField>
-          </div>
-          {/* <CustomTextField
-            // value={globalFilter ?? ''}
-            // onChange={value => setGlobalFilter(String(value))}
-            placeholder='فیلتر بر اساس شماره'
-            className='is-[250px]'
-          /> */}
-        </div>
+    <Card
+      className=''
+      sx={{
+        boxShadow: 'none',
+        background: 'none',
+        background: 'radial-gradient(circle, var(--mui-palette-background-paper) 80%, transparent 100%)'
+      }}
+    >
+      <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4 p-0 mb-5'>
+        <Typography className='text-xl' sx={{ fontWeight: '600' }}>
+          لیست پیش شماره های معتبر
+        </Typography>
         <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
           <Button
             variant='contained'
             component={LazyLink}
+            color='primary'
             target='_blank'
             startIcon={<i className='tabler-printer' />}
             href={`/api/prefixes/export?${paramsToString({
               ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
               ...transformObject(filters)
             })}`}
-            className='is-full sm:is-auto'
+            className='is-full sm:is-auto rounded-4xl'
           >
             دریافت خروجی
           </Button>

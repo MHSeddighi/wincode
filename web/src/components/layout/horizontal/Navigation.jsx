@@ -18,9 +18,8 @@ const StyledDiv = styled.div`
     `
     padding: ${themeConfig.layoutPadding}px;
 
-    ${
-      isContentCompact &&
-      `
+    ${isContentCompact &&
+    `
       margin-inline: auto;
       max-inline-size: ${themeConfig.compactContentWidth}px;
     `
@@ -41,6 +40,7 @@ const Navigation = () => {
       {...(!isBreakpointReached && {
         className: classnames(horizontalLayoutClasses.navigation, 'relative flex border-bs')
       })}
+      style={{ borderColor: 'var(--mui-palette-dividerVariant)' }}
     >
       <StyledDiv
         isContentCompact={headerContentCompact}

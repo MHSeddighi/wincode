@@ -1,3 +1,5 @@
+import BackgroundPattern from '@/assets/svg/BackgroundPattern'
+
 /*
  * If you change the following items in the config object, you will not see any effect in the local development server
  * as these are stored in the cookie (cookie has the highest priority over the themeConfig):
@@ -24,6 +26,7 @@ const themeConfig = {
   layout: 'vertical', // 'vertical', 'collapsed', 'horizontal'
   layoutPadding: 24, // Common padding for header, content, footer layout components (in px)
   compactContentWidth: 1440, // in px
+  backgroundPattern: { pattern: 'topography', scale: 1 },
   navbar: {
     type: 'fixed', // 'fixed', 'static'
     contentWidth: 'compact', // 'compact', 'wide'

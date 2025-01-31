@@ -33,16 +33,18 @@ const menuItemStyles = (verticalNavOptions, theme, settings) => {
               }
             }
           : {
-              color: 'var(--mui-palette-primary-contrastText)',
-              background:
-                theme.direction === 'ltr'
-                  ? `linear-gradient(270deg,
-                    rgb(var(--mui-palette-primary-mainChannel) / 0.7) 0%,
-                    var(--mui-palette-primary-main) 100%) !important`
-                  : `linear-gradient(270deg,
-                     var(--mui-palette-primary-main) 100%,
-                     rgb(var(--mui-palette-primary-mainChannel) / 0.7) 100%) !important`,
-              boxShadow: 'var(--mui-customShadows-primary-sm)',
+              color: 'var(--mui-palette-secondary-dark)',
+              backgroundColor: 'var(--mui-palette-secondary-light) !important',
+
+              // background:
+              //   theme.direction === 'ltr'
+              //     ? `linear-gradient(270deg,
+              //       rgb(var(--mui-palette-primary-mainChannel) / 0.7) 0%,
+              //       var(--mui-palette-primary-main) 100%) !important`
+              //     : `linear-gradient(270deg,
+              //        var(--mui-palette-primary-main) 100%,
+              //        rgb(var(--mui-palette-primary-mainChannel) / 0.7) 100%) !important`,
+              // boxShadow: 'var(--mui-customShadows-primary-sm)',
               [`& .${menuClasses.icon}`]: {
                 color: 'inherit'
               }
@@ -50,16 +52,16 @@ const menuItemStyles = (verticalNavOptions, theme, settings) => {
       }
     }),
     button: ({ level, active }) => ({
-      paddingBlock: '8px',
-      paddingInline: '12px',
-      borderRadius: 'var(--border-radius)',
+      paddingBlock: '12px',
+      paddingInline: '18px',
+      borderRadius: '50px',
       ...(!(isCollapsed && !isHovered) && {
         '&:has(.MuiChip-root)': {
           paddingBlock: theme.spacing(1.75)
         }
       }),
       ...((!isPopoutWhenCollapsed || popoutExpanded || (popoutCollapsed && level === 0)) && {
-        borderRadius: 'var(--mui-shape-borderRadius)',
+        borderRadius: '50px',
         transition: `padding-inline-start ${transitionDuration}ms ease-in-out`
       }),
       ...(!active && {
@@ -128,7 +130,9 @@ const menuItemStyles = (verticalNavOptions, theme, settings) => {
     subMenuContent: ({ level }) => ({
       zIndex: 'calc(var(--drawer-z-index) + 1)',
       borderRadius: 'var(--border-radius)',
-      backgroundColor: 'var(--mui-palette-background-paper)',
+      marginInlineStart: '16px',
+
+      // backgroundColor: 'var(--mui-palette-background-paper)',
       ...(popoutCollapsed && {
         '& > ul, & > div > ul': {
           [`& > li:not(:last-child), & > li > .${menuClasses.button}:not(:last-child)`]: {

@@ -1,23 +1,15 @@
 'use client'
 
-
 import { useTheme } from '@mui/material/styles'
-
 
 import PerfectScrollbar from 'react-perfect-scrollbar'
 
-
-import { Typography } from '@mui/material'
-
 import { Menu, MenuItem, SubMenu } from '@menu/vertical-menu'
-
 
 import { useSettings } from '@core/hooks/useSettings'
 import useVerticalNav from '@menu/hooks/useVerticalNav'
 
-
 import StyledVerticalNavExpandIcon from '@menu/styles/vertical/StyledVerticalNavExpandIcon'
-
 
 import menuItemStyles from '@core/styles/vertical/menuItemStyles'
 import menuSectionStyles from '@core/styles/vertical/menuSectionStyles'
@@ -64,21 +56,36 @@ const VerticalMenu = ({ scrollMenu }) => {
         renderExpandedMenuItemIcon={{ icon: <i className='tabler-circle text-xs' /> }}
         menuSectionStyles={menuSectionStyles(verticalNavOptions, theme)}
       >
-        <MenuItem href='/home' icon={<i className='tabler-smart-home' />}>
+        <MenuItem href='/home' icon={<i className='tabler-home' />} activeIcon={<i className='tabler-home-filled' />}>
           خانه
         </MenuItem>
-        <SubMenu label="پیش شماره ها" icon={<i className='tabler-number-123' />}>
-          <MenuItem href='/prefixes' icon={<i className='tabler-rubber-stamp' />}>
+        <SubMenu
+          label='پیش شماره ها'
+          icon={<i className='tabler-number-123' />}
+
+        // activeIcon={<i className='tabler-phone-filled' />}
+        >
+          <MenuItem href='/prefixes'>
+            {/* icon={<i className='tabler-rubber-stamp' />} */}
             معتبر
           </MenuItem>
-          <MenuItem href='/prefixes/drafts' icon={<i className='tabler-notes-off' />}>
+          <MenuItem href='/prefixes/drafts'>
+            {/* icon={<i className='tabler-notes-off' />} */}
             فاقد سند
           </MenuItem>
         </SubMenu>
-        <MenuItem href='/documents' icon={<i className='tabler-license' />}>
+        <MenuItem
+          href='/documents'
+          icon={<i className='tabler-article' />}
+          activeIcon={<i className='tabler-article-filled' />}
+        >
           اسناد
         </MenuItem>
-        <MenuItem href='/international' icon={<i className='tabler-world' />}>
+        <MenuItem
+          href='/international'
+          icon={<i className='tabler-world' />}
+          activeIcon={<i className='tabler-world-search' />}
+        >
           بین الملل
         </MenuItem>
         {can('change', 'setting') && (

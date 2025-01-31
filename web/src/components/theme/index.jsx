@@ -2,7 +2,6 @@
 
 import { useMemo } from 'react'
 
-import { deepmerge } from '@mui/utils'
 import {
   darken,
   Experimental_CssVarsProvider as CssVarsProvider,
@@ -47,30 +46,10 @@ const ThemeProvider = props => {
 
   // Merge the primary color scheme override with the core theme
   const theme = useMemo(() => {
-    const newColorScheme = {
-      colorSchemes: {
-        light: {
-          palette: {
-            primary: {
-              main: settings.primaryColor,
-              light: lighten(settings.primaryColor, 0.2),
-              dark: darken(settings.primaryColor, 0.1)
-            }
-          }
-        },
-        dark: {
-          palette: {
-            primary: {
-              main: settings.primaryColor,
-              light: lighten(settings.primaryColor, 0.2),
-              dark: darken(settings.primaryColor, 0.1)
-            }
-          }
-        }
-      }
-    }
 
-    const coreTheme = deepmerge(mergedTheme(settings, currentMode, direction), newColorScheme)
+    const coreTheme = mergedTheme(settings, currentMode, direction)
+
+    // const coreTheme = userTheme(settings)
 
     return extendTheme(coreTheme)
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -1,16 +1,22 @@
 import { useEffect, useState } from 'react'
 
 function getParams() {
-  const url = new URL(window.location.href)
+  if (typeof window !== 'undefined') {
+    const url = new URL(window.location.href)
 
-  return Object.fromEntries(url.searchParams.entries())
+    return Object.fromEntries(url.searchParams.entries())
+  }
+
+  return {}
 }
 
 function setParams(params) {
-  const url = new URL(window.location.href)
+  if (typeof window !== 'undefined') {
+    const url = new URL(window.location.href)
 
-  url.search = new URLSearchParams(params)
-  window.history.replaceState(null, '', url.toString())
+    url.search = new URLSearchParams(params)
+    window.history.replaceState(null, '', url.toString())
+  }
 }
 
 export default function useQueryParams(defaults) {

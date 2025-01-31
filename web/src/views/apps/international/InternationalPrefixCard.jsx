@@ -19,9 +19,18 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
   const [collapse, setCollapse] = useState(open || false)
 
   return (
-    <Card>
+    <Card
+      className='rounded-4xl'
+      sx={{
+        boxShadow: 'none',
+        background: 'none',
+        background: 'radial-gradient(circle, var(--mui-palette-background-paper) 60%, transparent 100%)',
+        border: '1px solid var(--mui-palette-background-surfaceContainerHighest)'
+      }}
+    >
       <CardHeader
         title={title}
+        titleTypographyProps={{ fontSize: 18, fontWeight: '600' }}
         action={
           <IconButton size='small' aria-label='collapse' onClick={() => setCollapse(!collapse)}>
             <i className={classNames(collapse ? 'tabler-chevron-left' : 'tabler-chevron-down', 'text-xl')} />
@@ -31,7 +40,6 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
       <Collapse in={collapse}>
         <CardContent>
           <Grid container spacing={6}>
-
             <Grid item xs={12} sm={12}>
               <AsyncAutocomplete
                 entity='international'
@@ -90,8 +98,6 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
                 InputProps={{ label: 'زیر نوع', placeholder: 'نام زیر نوع' }}
               />
             </Grid>
-
-
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
@@ -152,7 +158,6 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
                 InputProps={{ label: 'مکان', placeholder: 'مکان' }}
               />
             </Grid>
-
           </Grid>
         </CardContent>
       </Collapse>

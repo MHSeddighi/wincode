@@ -33,6 +33,7 @@ const MenuItem = (props, ref) => {
     component,
     onActiveChange,
     rootStyles,
+    activeIcon = icon,
     ...rest
   } = props
 
@@ -120,7 +121,7 @@ const MenuItem = (props, ref) => {
       >
         {/* Menu Item Icon */}
         {renderMenuIcon({
-          icon,
+          icon: active ? activeIcon : icon,
           level,
           active,
           disabled,

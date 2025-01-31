@@ -1,7 +1,7 @@
 import { Public_Sans } from 'next/font/google'
 
 import overrides from './overrides'
-import colorSchemes from './colorSchemes'
+import { colorSchemes } from './colorSchemes'
 import spacing from './spacing'
 import shadows from './shadows'
 import customShadows from './customShadows'
@@ -13,7 +13,7 @@ const theme = (settings, mode, direction) => {
   return {
     direction,
     components: overrides(settings.skin),
-    colorSchemes: colorSchemes(settings.skin),
+    colorSchemes: colorSchemes(settings.skin, settings.primaryColor),
     ...spacing,
     shape: {
       borderRadius: 6,

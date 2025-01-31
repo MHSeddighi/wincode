@@ -13,7 +13,9 @@ import HorizontalFooter from '@components/layout/horizontal/Footer'
 import ScrollToTop from '@core/components/scroll-to-top'
 
 import { getMode, getSystemMode } from '@core/utils/serverHelpers'
-import Logo from '@/components/layout/shared/Logo'
+
+import Customizer from '@/@core/components/customizer'
+import BackgroundPattern from '../../assets/svg/BackgroundPattern'
 
 const Layout = async ({ children }) => {
   // Vars
@@ -30,21 +32,19 @@ const Layout = async ({ children }) => {
             navigation={<Navigation mode={mode} systemMode={systemMode} />}
             navbar={<Navbar />}
             footer={<VerticalFooter />}
-            background={
-              <div className='absolute' style={{ top: '50%', left: '50%', translate: '-50% -50%', zIndex: '-1' }}>
-                <Logo size={400} style={{ opacity: 0.1 }} />
-              </div>
-            }
+            background={<BackgroundPattern />}
           >
             {children}
           </VerticalLayout>
         }
         horizontalLayout={
-          <HorizontalLayout header={<Header />} footer={<HorizontalFooter />}>
+          <HorizontalLayout header={<Header />} background={<BackgroundPattern />} footer={<HorizontalFooter />}>
             {children}
           </HorizontalLayout>
         }
       />
+
+      <Customizer />
       <ScrollToTop className='mui-fixed'>
         <Button variant='contained' className='is-10 bs-10 rounded-full p-0 min-is-0 flex items-center justify-center'>
           <i className='tabler-arrow-up' />

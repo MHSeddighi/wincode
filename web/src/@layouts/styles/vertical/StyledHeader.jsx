@@ -1,15 +1,12 @@
-
 import styled from '@emotion/styled'
 
-
 import themeConfig from '@configs/themeConfig'
-
 
 import { verticalLayoutClasses } from '@layouts/utils/layoutClasses'
 
 const StyledHeader = styled.header`
   min-block-size: var(--header-height);
-
+  
   &.${verticalLayoutClasses.headerContentCompact} {
     &.${verticalLayoutClasses.headerFloating}
       .${verticalLayoutClasses.navbar},
@@ -44,7 +41,7 @@ const StyledHeader = styled.header`
     &:not(.${verticalLayoutClasses.headerBlur}).scrolled.${verticalLayoutClasses.headerAttached},
       &:not(.${verticalLayoutClasses.headerBlur}).scrolled.${verticalLayoutClasses.headerDetached}
       .${verticalLayoutClasses.navbar} {
-      background-color: var(--mui-palette-background-paper);
+      background-color: ${({ theme }) => theme.palette.background.surfaceContainerLow}
     }
 
     &.${verticalLayoutClasses.headerDetached} .${verticalLayoutClasses.navbar} {
@@ -76,30 +73,30 @@ const StyledHeader = styled.header`
         &.${verticalLayoutClasses.headerFloating}
         .${verticalLayoutClasses.navbar} {
         backdrop-filter: blur(6px);
-        background-color: rgb(var(--background-color-rgb) / 0.88);
+        // background-color: rgb(var(--background-color-rgb) / 0.88);
       }
 
-      &.${verticalLayoutClasses.headerFloating} {
-        &:before {
-          content: '';
-          position: absolute;
-          z-index: -1;
-          inset-block-start: 0;
-          inset-inline: 0;
-          block-size: 100%;
-          background: linear-gradient(
-            180deg,
-            rgb(var(--mui-palette-background-defaultChannel) / 0.7) 44%,
-            rgb(var(--mui-palette-background-defaultChannel) / 0.43) 73%,
-            rgb(var(--mui-palette-background-defaultChannel) / 0)
-          );
-          backdrop-filter: blur(10px);
-          mask: linear-gradient(
-            var(--mui-palette-background-default),
-            var(--mui-palette-background-default) 18%,
-            transparent 100%
-          );
-        }
+      // &.${verticalLayoutClasses.headerFloating} {
+      //   &:before {
+      //     content: '';
+      //     position: absolute;
+      //     z-index: -1;
+      //     inset-block-start: 0;
+      //     inset-inline: 0;
+      //     block-size: 100%;
+      //     background: linear-gradient(
+      //       180deg,
+      //       rgb(var(--mui-palette-background-defaultChannel) / 0.7) 44%,
+      //       rgb(var(--mui-palette-background-defaultChannel) / 0.43) 73%,
+      //       rgb(var(--mui-palette-background-defaultChannel) / 0)
+      //     );
+          // backdrop-filter: blur(10px);
+          // mask: linear-gradient(
+          //   var(--mui-palette-background-default),
+          //   var(--mui-palette-background-default) 18%,
+          //   transparent 100%
+          // );
+        // }
       }
     }
 
@@ -132,10 +129,10 @@ const StyledHeader = styled.header`
     padding-block-start: 16px;
 
     .${verticalLayoutClasses.navbar} {
-      background-color: var(--mui-palette-background-paper);
-      border-radius: var(--border-radius);
+      background-color: var(--mui-palette-background-surfaceContainerLow);
+      border-radius: 50px;
       padding-inline: 16px;
-      box-shadow: var(--mui-customShadows-sm);
+      // box-shadow: var(--mui-customShadows-sm);
 
       [data-skin='bordered'] & {
         box-shadow: none;

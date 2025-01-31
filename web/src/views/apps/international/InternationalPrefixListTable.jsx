@@ -117,8 +117,8 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
             <Chip
               label={`${row.original.range_max} - ${row.original.range_min}`}
               color='primary'
-              size='small'
-              variant='tonal'
+              size='medium'
+              variant='outlined'
             />
           </Typography>
         )
@@ -150,7 +150,7 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
       columnHelper.accessor('document_number', {
         header: 'سند',
         cell: ({ row }) => <Typography>{enToFa(row.original.document_number)}</Typography>
-      }),
+      })
 
       // columnHelper.accessor('action', {
       //   header: 'عملیات',
@@ -205,7 +205,6 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
   })
 
   const fetchPrefix = async params => {
-
     // EDIT THIS LINE: Change route
     const res = await client.get('/prefixes/international', {
       params: {
@@ -224,12 +223,10 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
 
   const createPrefixMutation = useMutation({
     mutationFn: async data => {
-
       // EDIT THIS LINE: Change route
       await client.post(`/prefixes/create`, data)
     },
     onSuccess: () => {
-
       // EDIT THIS LINE: Change route
       queryClient.invalidateQueries('prefixes')
       toast.success('پیش شماره بین الملل با موفقیت ایجاد شد')
@@ -247,7 +244,6 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
 
   const deletePrefixMutation = useMutation({
     mutationFn: async rowId => {
-
       // EDIT THIS LINE: Change route
       await client.delete(`/prefixes/${rowId}/delete`)
     },
@@ -267,31 +263,18 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
   })
 
   return (
-    <Card>
-      <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4'>
-        <div className='flex items-center justify-between gap-4'>
-          <div className='flex items-center gap-2'>
-            <Typography className='hidden sm:block'>نمایش</Typography>
-            <CustomTextField
-              select
-              value={table.getState().pagination.pageSize}
-              onChange={e => table.setPageSize(Number(e.target.value))}
-              className='is-[70px]'
-            >
-              <MenuItem value='10'>10</MenuItem>
-              <MenuItem value='25'>25</MenuItem>
-              <MenuItem value='50'>50</MenuItem>
-            </CustomTextField>
-          </div>
-          {/* <CustomTextField
-            // value={globalFilter ?? ''}
-            // onChange={value => setGlobalFilter(String(value))}
-            placeholder='فیلتر بر اساس شماره'
-            className='is-[250px]'
-          /> */}
-        </div>
+    <Card
+      sx={{
+        boxShadow: 'none',
+        background: 'none',
+        background: 'radial-gradient(circle, var(--mui-palette-background-paper) 80%, transparent 100%)'
+      }}
+    >
+      <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4 p-0 mb-5'>
+        <Typography className='text-xl' sx={{ fontWeight: '600' }}>
+          لیست بین الملل
+        </Typography>
         <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
-
           <Button
             variant='contained'
             component={LazyLink}
@@ -303,7 +286,7 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
               ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
               ...transformObject(filters)
             })}`}
-            className='is-full sm:is-auto'
+            className='is-full sm:is-auto rounded-4xl'
           >
             دریافت خروجی
           </Button>
@@ -360,15 +343,11 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
           <DialogContentText id='alert-dialog-description'>
             آیا از حذف پیش شماره اطمینان دارید؟
             <br />
-            <strong>
-              این عمل قابل بازگشت نیست.
-            </strong>
+            <strong>این عمل قابل بازگشت نیست.</strong>
           </DialogContentText>
         </DialogContent>
         <DialogActions className='dialog-actions-dense'>
-          <Button onClick={() => setWarnOpen(false)}>
-            انصراف
-          </Button>
+          <Button onClick={() => setWarnOpen(false)}>انصراف</Button>
           <Button
             onClick={() => {
               deletePrefixMutation.mutate(currentRowId)

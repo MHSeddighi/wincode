@@ -8,7 +8,11 @@ import themeConfig from '@configs/themeConfig'
 import { horizontalLayoutClasses } from '@layouts/utils/layoutClasses'
 
 const StyledHeader = styled.header`
-  box-shadow: var(--mui-customShadows-sm);
+  box-shadow: 0 0 3px -1px var(--mui-palette-text-secondary);
+  background-color: var(--mui-palette-background-surfaceContainerLow);
+  border-bottom-right-radius: 30px;
+  border-bottom-left-radius: 30px;
+  padding-inline: 16px;
 
   [data-skin='bordered'] & {
     box-shadow: none;
@@ -21,7 +25,7 @@ const StyledHeader = styled.header`
 
   &.${horizontalLayoutClasses.headerBlur} {
     backdrop-filter: blur(6px);
-    background-color: rgb(var(--background-color-rgb) / 0.88);
+    // background-color: rgb(var(--background-color-rgb) / 0.88);
   }
 
   &.${horizontalLayoutClasses.headerFixed} {

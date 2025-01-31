@@ -1,13 +1,34 @@
 const horizontalMenuData = () => [
   {
-    label: 'Home',
-    href: '/home',
-    icon: 'tabler-smart-home'
+    label: 'خانه',
+    path: '/home',
+    icon: 'tabler-home'
   },
   {
-    label: 'About',
-    href: '/about',
-    icon: 'tabler-info-circle'
+    label: 'پیش شماره ها',
+    icon: 'tabler-number-123',
+    children: [
+      {
+        title: 'معتبر',
+        path: '/prefixes',
+        icon: 'tabler-circle'
+      },
+      {
+        title: 'فاقد سند',
+        path: '/prefixes/drafts',
+        icon: 'tabler-circle'
+      }
+    ]
+  },
+  {
+    label: 'اسناد',
+    path: '/documents',
+    icon: 'tabler-article'
+  },
+  {
+    label: 'بین الملل',
+    path: '/international',
+    icon: 'tabler-world'
   }
 ]
 

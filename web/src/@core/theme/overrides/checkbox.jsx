@@ -6,8 +6,8 @@ const Icon = () => {
       <g clipPath='url(#a)'>
         <path
           d='M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7Z'
-          stroke='var(--mui-palette-text-disabled)'
-          strokeWidth='2'
+          stroke='var(--mui-palette-text-primary)'
+          strokeWidth='1'
         />
       </g>
       <defs>
@@ -60,21 +60,21 @@ const checkbox = {
       root: ({ theme, ownerState }) => ({
         ...(ownerState.size === 'small'
           ? {
-              padding: theme.spacing(1),
-              '& svg': {
-                fontSize: '1.25rem'
-              }
+            padding: theme.spacing(1),
+            '& svg': {
+              fontSize: '1.25rem'
             }
+          }
           : {
-              padding: theme.spacing(1.5),
-              '& svg': {
-                fontSize: '1.5rem'
-              }
-            }),
+            padding: theme.spacing(1.5),
+            '& svg': {
+              fontSize: '1.5rem'
+            }
+          }),
         '&:not(.Mui-checked):not(.Mui-disabled):not(.MuiCheckbox-indeterminate) svg, &:not(.Mui-checked):not(.Mui-disabled):not(.MuiCheckbox-indeterminate) i':
-          {
-            color: 'var(--mui-palette-text-disabled)'
-          },
+        {
+          color: 'var(--mui-palette-text-disabled)'
+        },
         '&.Mui-checked:not(.Mui-disabled) svg, &.MuiCheckbox-indeterminate:not(.Mui-disabled) svg': {
           filter: `drop-shadow(var(--mui-customShadows-${ownerState.color}-sm))`
         },

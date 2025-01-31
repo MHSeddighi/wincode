@@ -107,8 +107,8 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
             <Chip
               label={`${row.original.range_max} - ${row.original.range_min}`}
               color='primary'
-              size='small'
-              variant='tonal'
+              size='medium'
+              variant='outlined'
             />
           </Typography>
         )
@@ -147,7 +147,7 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
                 setWarnOpen(true)
               }}
             >
-              <i className='tabler-trash text-[22px] text-error' />
+              <i className='tabler-trash text-[22px]' style={{ color: 'var(--mui-palette-tertiary-main)' }} />
             </IconButton>
             <IconButton
               onClick={() => {
@@ -253,40 +253,28 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
   })
 
   return (
-    <Card>
-      <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4'>
-        <div className='flex items-center justify-between gap-4'>
-          <div className='flex items-center gap-2'>
-            <Typography className='hidden sm:block'>نمایش</Typography>
-            <CustomTextField
-              select
-              value={table.getState().pagination.pageSize}
-              onChange={e => table.setPageSize(Number(e.target.value))}
-              className='is-[70px]'
-            >
-              <MenuItem value='10'>10</MenuItem>
-              <MenuItem value='25'>25</MenuItem>
-              <MenuItem value='50'>50</MenuItem>
-            </CustomTextField>
-          </div>
-          {/* <CustomTextField
-            // value={globalFilter ?? ''}
-            // onChange={value => setGlobalFilter(String(value))}
-            placeholder='فیلتر بر اساس شماره'
-            className='is-[250px]'
-          /> */}
-        </div>
+    <Card
+      sx={{
+        boxShadow: 'none',
+        background: 'none',
+        background: 'radial-gradient(circle, var(--mui-palette-background-paper) 80%, transparent 100%)'
+      }}
+    >
+      <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4 p-0 mb-5'>
+        <Typography className='text-xl' sx={{ fontWeight: '600' }}>
+          لیست پیش شماره های فاقد سند
+        </Typography>
         <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
           {can('add', 'document') && (
             <Button
-              color='success'
-              variant='contained'
+              color='primary'
+              variant='outlined'
               onClick={() => {
                 setCurrentRow({})
                 setOpen(true)
               }}
               startIcon={<i className='tabler-plus' />}
-              className='is-full sm:is-auto'
+              className='is-full sm:is-auto rounded-4xl'
             >
               افزودن پیش شماره
             </Button>
@@ -295,13 +283,14 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
           <Button
             variant='contained'
             component={LazyLink}
+            color='primary'
             target='_blank'
             startIcon={<i className='tabler-printer' />}
             href={`/api/prefixes/export?${paramsToString({
               ordering: sorting.map(({ id, desc }) => `${desc ? '-' : ''}${id}`).join(','),
               ...transformObject(filters)
             })}`}
-            className='is-full sm:is-auto'
+            className='is-full sm:is-auto rounded-4xl'
           >
             دریافت خروجی
           </Button>

@@ -26,11 +26,13 @@ const navigationCustomStyles = (verticalNavOptions, theme) => {
         duration: transitionDuration,
         easing: 'ease-in-out'
       }),
-      borderColor: 'transparent',
-      boxShadow: 'var(--mui-customShadows-sm)',
+
+      // borderColor: 'transparent',
+      // boxShadow: 'var(--mui-customShadows-sm)',
       '[data-skin="bordered"] &': {
-        boxShadow: 'none',
-        borderColor: 'var(--mui-palette-divider)'
+        boxShadow: 'none'
+
+        // borderColor: 'var(--mui-palette-divider)'
       }
     },
     [`& .${menuClasses.root}`]: {

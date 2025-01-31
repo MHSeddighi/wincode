@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" >
+<defs>
+    <pattern 
+      id="repeatingPattern13" 
+      x="0" y="0"
+      viewBox="0 0 4 4"
+      width="8" 
+      height="8" 
+      patternUnits="userSpaceOnUse"
+    >
+      <path fill="currentColor" d="M1 3h1v1H1V3zm2-2h1v1H3V1z"></path>
+    </pattern>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#repeatingPattern13)" />
+</svg>

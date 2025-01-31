@@ -1,8 +1,6 @@
 'use client'
 
-
 import { useRef, useState } from 'react'
-
 
 import { useRouter } from 'next/navigation'
 
@@ -17,8 +15,9 @@ import Divider from '@mui/material/Divider'
 import MenuItem from '@mui/material/MenuItem'
 import Button from '@mui/material/Button'
 
-
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+
+import { useTheme } from '@mui/material/styles'
 
 import { useSettings } from '@core/hooks/useSettings'
 import { removeToken } from '@/libs/auth'
@@ -30,6 +29,7 @@ import ChangePassDialog from '@/views/apps/auth/wizards/ChangePassDialog'
 const UserDropdown = () => {
   // States
   const [open, setOpen] = useState(false)
+  const theme = useTheme()
   const [showPassDialog, setShowPassDialog] = useState(false)
 
   const queryClient = useQueryClient()
@@ -86,6 +86,7 @@ const UserDropdown = () => {
         src={profileQuery.data?.avatar}
         onClick={handleDropdownOpen}
         className='cursor-pointer bs-[38px] is-[38px]'
+        style={{ backgroundColor: theme.palette.secondary.light, color: theme.palette.secondary.dark }}
       >
         {!!profileQuery.data && getFullName(profileQuery.data) && getInitials(getFullName(profileQuery.data))}
       </Avatar>
@@ -132,8 +133,8 @@ const UserDropdown = () => {
                   <div className='flex items-center plb-2 pli-3'>
                     <Button
                       fullWidth
-                      variant='contained'
-                      color='error'
+                      variant='outlined'
+                      color='primary'
                       size='small'
                       endIcon={<i className='tabler-logout' />}
                       onClick={handleUserLogout}

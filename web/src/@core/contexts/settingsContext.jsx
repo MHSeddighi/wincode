@@ -1,13 +1,12 @@
 'use client'
 import { createContext, useMemo, useState } from 'react'
 
-
 import themeConfig from '@configs/themeConfig'
 import demoConfigs from '@configs/demoConfigs'
 import primaryColorConfig from '@configs/primaryColorConfig'
 
-
 import { useObjectCookie } from '@core/hooks/useObjectCookie'
+import BackgroundPattern from '@/assets/svg/BackgroundPattern'
 
 // Initial Settings Context
 export const SettingsContext = createContext(null)
@@ -27,6 +26,7 @@ export const SettingsProvider = props => {
     contentWidth: themeConfig.contentWidth,
     footerContentWidth: themeConfig.footer.contentWidth,
     primaryColor: primaryColorConfig[0].main,
+    backgroundPattern: themeConfig.backgroundPattern,
     ...(demoName && demoConfigurations)
   }
 

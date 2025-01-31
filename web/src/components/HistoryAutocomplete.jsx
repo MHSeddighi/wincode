@@ -27,12 +27,16 @@ export default function HistoryAutocomplete({ hkey, value, onChange, InputProps,
   }, [hkey, profile])
 
   const getHistory = useCallback(() => {
-    return JSON.parse(localStorage.getItem(userKey) || '[]')
+    if (typeof window !== 'undefined') {
+      return JSON.parse(localStorage.getItem(userKey)) ?? []
+    }
+
+    return []
   }, [userKey])
 
   const putHistory = useCallback(
     item => {
-      const items = JSON.parse(localStorage.getItem(userKey) || '[]').filter(e => e !== item)
+      const items = JSON.parse(localStorage.getItem(userKey) || '[]')?.filter(e => e !== item)
 
       localStorage.setItem(userKey, JSON.stringify([item, ...items].slice(0, 100)))
     },

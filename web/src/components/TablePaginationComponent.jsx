@@ -1,7 +1,8 @@
-
-import { Skeleton } from '@mui/material'
+import { MenuItem, Skeleton } from '@mui/material'
 import Pagination from '@mui/material/Pagination'
 import Typography from '@mui/material/Typography'
+
+import CustomTextField from '@/@core/components/mui/TextField'
 
 const TablePaginationComponent = ({ table, query }) => {
   return (
@@ -45,6 +46,26 @@ const TablePaginationComponent = ({ table, query }) => {
           showFirstButton
           showLastButton
         />
+      )}
+
+      {query.isPending ? (
+        <Skeleton variant='text'>
+          <Typography color='text.disabled'>نمایش 10</Typography>
+        </Skeleton>
+      ) : (
+        <div className='flex items-center gap-2'>
+          <Typography className='hidden sm:block'>نمایش</Typography>
+          <CustomTextField
+            select
+            value={table.getState().pagination.pageSize}
+            onChange={e => table.setPageSize(Number(e.target.value))}
+            className='is-[70px]'
+          >
+            <MenuItem value='10'>10</MenuItem>
+            <MenuItem value='25'>25</MenuItem>
+            <MenuItem value='50'>50</MenuItem>
+          </CustomTextField>
+        </div>
       )}
     </div>
   )

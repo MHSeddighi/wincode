@@ -11,24 +11,26 @@ const menuItemStyles = (settings, theme) => ({
     ...(level === 0
       ? {
           [`& .${menuClasses.button}.${menuClasses.active}`]: {
-            color: 'var(--mui-palette-primary-contrastText) !important',
-            background:
-              theme.direction === 'ltr'
-                ? `linear-gradient(270deg,
-                  rgb(var(--mui-palette-primary-mainChannel) / 0.7) 0%,
-                  var(--mui-palette-primary-main) 100%) !important`
-                : `linear-gradient(270deg,
-                  var(--mui-palette-primary-main) 100%,
-                  rgb(var(--mui-palette-primary-mainChannel) / 0.7) 100%) !important`
+            color: 'var(--mui-palette-secondary-dark) !important',
+            backgroundColor: 'var(--mui-palette-secondary-light) !important'
+
+            // background:
+            //   theme.direction === 'ltr'
+            //     ? `linear-gradient(270deg,
+            //       rgb(var(--mui-palette-primary-mainChannel) / 0.7) 0%,
+            //       var(--mui-palette-primary-main) 100%) !important`
+            //     : `linear-gradient(270deg,
+            //       var(--mui-palette-primary-main) 100%,
+            //       rgb(var(--mui-palette-primary-mainChannel) / 0.7) 100%) !important`
           }
         }
       : {
           [`&:not([aria-expanded]) > .${menuClasses.button}.${menuClasses.active}`]: {
-            backgroundColor: 'var(--mui-palette-primary-lightOpacity)',
-            color: 'var(--mui-palette-primary-main)'
+            color: 'var(--mui-palette-secondary-dark) !important',
+            backgroundColor: 'var(--mui-palette-secondary-light) !important'
           },
           [`&[aria-expanded] > .${menuClasses.button}.${menuClasses.active}`]: {
-            backgroundColor: 'var(--mui-palette-action-selected) !important'
+            backgroundColor: 'var(--mui-palette-secondary-light) !important'
           }
         }),
     [`&.${menuClasses.disabled} > .${menuClasses.button}`]: {
@@ -39,7 +41,7 @@ const menuItemStyles = (settings, theme) => ({
     }
   }),
   button: {
-    borderRadius: 'var(--border-radius)',
+    borderRadius: '50px',
     paddingInline: theme.spacing(4),
     '&:not(:has(.MuiChip-root))': {
       paddingBlock: theme.spacing(2)
@@ -83,8 +85,10 @@ const menuItemStyles = (settings, theme) => ({
     }
   },
   subMenuContent: {
-    borderRadius: 'var(--border-radius)',
-    backgroundColor: 'var(--mui-palette-background-paper)',
+    borderRadius: '25px',
+    backgroundColor: 'var(--mui-palette-background-surfaceContainerLow) !important',
+
+    // backgroundColor: 'var(--mui-palette-background-paper)',
     ...(settings.skin === 'bordered'
       ? {
           boxShadow: 'none',

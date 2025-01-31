@@ -14,9 +14,11 @@ const DocumentList = () => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
-        {can('add', 'document') && <DocumentCard />}
-      </Grid>
+      {can('add', 'document') && (
+        <Grid item xs={12}>
+          <DocumentCard />
+        </Grid>
+      )}
       <Grid item xs={12}>
         <DocumentListTable />
       </Grid>

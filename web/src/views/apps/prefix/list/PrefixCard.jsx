@@ -11,9 +11,9 @@ import { v4 as uuidv4 } from 'uuid'
 
 import { Autocomplete, Collapse, IconButton } from '@mui/material'
 
-import classNames from 'classnames'
-
 import Button from '@mui/material/Button'
+
+import classNames from 'classnames'
 
 import AsyncAutocomplete from '@/components/AsyncAutocomplete'
 
@@ -21,7 +21,7 @@ import CustomTextField from '@core/components/mui/TextField'
 import HistoryAutocomplete from '@components/HistoryAutocomplete'
 import JalaliDatePicker from '@components/JalaliDatePicker'
 
-const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title, open }) => {
+const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title, open, from = 'home' }) => {
   const [collapse, setCollapse] = useState(open || false)
   const [rangeMin, setRangeMin] = useState(filters.range_min)
   const [rangeMax, setRangeMax] = useState(filters.range_max)
@@ -50,13 +50,24 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
   }
 
   return (
-    <Card>
+    <Card
+      className='rounded-4xl'
+      sx={{
+        boxShadow: 'none',
+        background: 'none',
+        background: 'radial-gradient(circle, var(--mui-palette-background-paper) 60%, transparent 100%)',
+        border: '1px solid var(--mui-palette-background-surfaceContainerHighest)'
+      }}
+    >
       <CardHeader
         title={title}
+        titleTypographyProps={{ fontSize: 18, fontWeight: '600' }}
         action={
-          <IconButton size='small' aria-label='collapse' onClick={() => setCollapse(!collapse)}>
-            <i className={classNames(collapse ? 'tabler-chevron-left' : 'tabler-chevron-down', 'text-xl')} />
-          </IconButton>
+          from != 'home' && (
+            <IconButton size='small' aria-label='collapse' onClick={() => setCollapse(!collapse)}>
+              <i className={classNames(collapse ? 'tabler-chevron-left' : 'tabler-chevron-down', 'text-xl')} />
+            </IconButton>
+          )
         }
       />
       <Collapse in={collapse}>

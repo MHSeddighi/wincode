@@ -3,7 +3,6 @@
 import { useRef, useState } from 'react'
 
 import { usePathname } from 'next/navigation'
-import Link from 'next/link'
 
 import Chip from '@mui/material/Chip'
 import Fade from '@mui/material/Fade'
@@ -11,28 +10,23 @@ import Paper from '@mui/material/Paper'
 import Popper from '@mui/material/Popper'
 import { useTheme } from '@mui/material/styles'
 import ClickAwayListener from '@mui/material/ClickAwayListener'
-import Switch from '@mui/material/Switch'
 
 import classnames from 'classnames'
 import { useDebounce, useMedia } from 'react-use'
 import { HexColorInput, HexColorPicker } from 'react-colorful'
 import PerfectScrollbar from 'react-perfect-scrollbar'
 
-import SkinDefault from '@core/svg/SkinDefault'
-import SkinBordered from '@core/svg/SkinBordered'
+import { Slider } from '@mui/material'
+
 import LayoutVertical from '@core/svg/LayoutVertical'
-import LayoutCollapsed from '@core/svg/LayoutCollapsed'
 import LayoutHorizontal from '@core/svg/LayoutHorizontal'
-import ContentCompact from '@core/svg/ContentCompact'
-import ContentWide from '@core/svg/ContentWide'
-import DirectionLtr from '@core/svg/DirectionLtr'
-import DirectionRtl from '@core/svg/DirectionRtl'
 
 import primaryColorConfig from '@configs/primaryColorConfig'
 
 import { useSettings } from '@core/hooks/useSettings'
 
 import styles from './styles.module.css'
+import LazySVG from '@/assets/svg/LazySVG'
 
 const getLocalePath = (pathName, locale) => {
   if (!pathName) return '/'
@@ -70,10 +64,31 @@ const DebouncedColorPicker = props => {
   )
 }
 
+const BackgroundPatternsPath = {
+  '4-point-stars': '/images/svg/4-point-stars.svg',
+  blom: '/images/svg/blom.svg',
+  'circuit-board': '/images/svg/circuit-board.svg',
+  'floating-cogs': '/images/svg/floating-cogs.svg',
+  'geometric-pattern': '/images/svg/geometric-pattern.svg',
+  glamorous: '/images/svg/glamorous.svg',
+  'japannese-patroon': '/images/svg/japannese-patroon.svg',
+  jigsaw: '/images/svg/jigsaw.svg',
+  plus: '/images/svg/plus.svg',
+  'polka-dots': '/images/svg/polka-dots.svg',
+  'rounded-plus-connected': '/images/svg/rounded-plus-connected.svg',
+  temple: '/images/svg/temple.svg',
+  texture: '/images/svg/texture.svg',
+  'tic-tac-toe': '/images/svg/tic-tac-toe.svg',
+  'tiny-checkers': '/images/svg/tiny-checkers.svg',
+  topography: '/images/svg/topography.svg',
+  wiggle: '/images/svg/wiggle.svg'
+}
+
 const Customizer = ({ breakpoint = 'lg', dir = 'ltr', disableDirection = false }) => {
   // States
   const [isOpen, setIsOpen] = useState(false)
   const [direction, setDirection] = useState(dir)
+  const [scale, setScale] = useState(1)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   // Refs
@@ -123,13 +138,7 @@ const Customizer = ({ breakpoint = 'lg', dir = 'ltr', disableDirection = false }
 
   // Update Settings
   const handleChange = (field, value) => {
-    // Update direction state
-    if (field === 'direction') {
-      setDirection(value)
-    } else {
-      // Update settings in cookie
-      updateSettings({ [field]: value })
-    }
+    updateSettings({ [field]: value })
   }
 
   const handleMenuClose = event => {
@@ -156,8 +165,8 @@ const Customizer = ({ breakpoint = 'lg', dir = 'ltr', disableDirection = false }
         </div>
         <div className={classnames('customizer-header flex items-center justify-between', styles.header)}>
           <div className='flex flex-col'>
-            <h4 className={styles.customizerTitle}>Theme Customizer</h4>
-            <p className={styles.customizerSubtitle}>Customize & Preview in Real Time</p>
+            <h4 className={styles.customizerTitle}>تغییر تم</h4>
+            {/* <p className={styles.customizerSubtitle}>Customize & Preview in Real Time</p> */}
           </div>
           <div className='flex gap-4'>
             <div onClick={resetSettings} className='relative flex cursor-pointer'>
@@ -175,14 +184,14 @@ const Customizer = ({ breakpoint = 'lg', dir = 'ltr', disableDirection = false }
           <div className={classnames('customizer-body flex flex-col', styles.customizerBody)}>
             <div className='theming-section flex flex-col gap-6'>
               <Chip
-                label='Theming'
+                label='تم'
                 size='small'
                 color='primary'
                 variant='tonal'
                 className={classnames('self-start', styles.chip)}
               />
               <div className='flex flex-col gap-2'>
-                <p className='font-medium'>Primary Color</p>
+                <p className='font-medium'>رنگ اولیه</p>
                 <div className='flex items-center justify-between'>
                   {primaryColorConfig.map(item => (
                     <div
@@ -243,7 +252,7 @@ const Customizer = ({ breakpoint = 'lg', dir = 'ltr', disableDirection = false }
                 </div>
               </div>
               <div className='flex flex-col gap-2'>
-                <p className='font-medium'>Mode</p>
+                <p className='font-medium'>حالت</p>
                 <div className='flex items-center justify-between'>
                   <div className='flex flex-col items-start gap-0.5'>
                     <div
@@ -255,7 +264,7 @@ const Customizer = ({ breakpoint = 'lg', dir = 'ltr', disableDirection = false }
                       <i className='tabler-sun text-[30px]' />
                     </div>
                     <p className={styles.itemLabel} onClick={() => handleChange('mode', 'light')}>
-                      Light
+                      روشن
                     </p>
                   </div>
                   <div className='flex flex-col items-start gap-0.5'>
@@ -268,7 +277,7 @@ const Customizer = ({ breakpoint = 'lg', dir = 'ltr', disableDirection = false }
                       <i className='tabler-moon-stars text-[30px]' />
                     </div>
                     <p className={styles.itemLabel} onClick={() => handleChange('mode', 'dark')}>
-                      Dark
+                      تاریک
                     </p>
                   </div>
                   <div className='flex flex-col items-start gap-0.5'>
@@ -281,65 +290,59 @@ const Customizer = ({ breakpoint = 'lg', dir = 'ltr', disableDirection = false }
                       <i className='tabler-device-laptop text-[30px]' />
                     </div>
                     <p className={styles.itemLabel} onClick={() => handleChange('mode', 'system')}>
-                      System
+                      سیستم
                     </p>
                   </div>
                 </div>
               </div>
-              <div className='flex flex-col gap-2'>
-                <p className='font-medium'>Skin</p>
-                <div className='flex items-center gap-4'>
-                  <div className='flex flex-col items-start gap-0.5'>
-                    <div
-                      className={classnames(styles.itemWrapper, { [styles.active]: settings.skin === 'default' })}
-                      onClick={() => handleChange('skin', 'default')}
-                    >
-                      <SkinDefault />
-                    </div>
-                    <p className={styles.itemLabel} onClick={() => handleChange('skin', 'default')}>
-                      Default
-                    </p>
-                  </div>
-                  <div className='flex flex-col items-start gap-0.5'>
-                    <div
-                      className={classnames(styles.itemWrapper, { [styles.active]: settings.skin === 'bordered' })}
-                      onClick={() => handleChange('skin', 'bordered')}
-                    >
-                      <SkinBordered />
-                    </div>
-                    <p className={styles.itemLabel} onClick={() => handleChange('skin', 'bordered')}>
-                      Bordered
-                    </p>
-                  </div>
+            </div>
+            <div className='flex flex-col gap-2'>
+              <p className='font-medium'>پس زمینه</p>
+              <div className='flex items-center justify-between'>
+                <div className='flex flex-row items-start gap-4 overflow-x-auto'>
+                  {Object.entries(BackgroundPatternsPath).map((item, index) => {
+                    const [key, value] = item
+
+                    return (
+                      <div
+                        key={index}
+                        className={classnames(styles.itemWrapper, styles.modeWrapper, {
+                          [styles.active]: settings.backgroundPattern === key
+                        })}
+                        onClick={() => handleChange('backgroundPattern', { pattern: key, scale: scale })}
+                      >
+                        <LazySVG src={value} key={index} />
+                      </div>
+                    )
+                  })}
                 </div>
               </div>
-              {settings.mode === 'dark' ||
-              (settings.mode === 'system' && isSystemDark) ||
-              settings.layout === 'horizontal' ? null : (
-                <div className='flex items-center justify-between'>
-                  <label className='font-medium cursor-pointer' htmlFor='customizer-semi-dark'>
-                    Semi Dark
-                  </label>
-                  <Switch
-                    id='customizer-semi-dark'
-                    checked={settings.semiDark === true}
-                    onChange={() => handleChange('semiDark', !settings.semiDark)}
-                  />
-                </div>
-              )}
+              <Slider
+                value={scale}
+                onChange={(event, newValue) => {
+                  handleChange('backgroundPattern', { pattern: settings.backgroundPattern.pattern, scale: newValue })
+                  setScale(newValue)
+                }}
+                step={0.1}
+                marks
+                min={0.2}
+                max={15}
+                valueLabelDisplay='auto'
+                defaultValue={1}
+              />
             </div>
             <hr className={styles.hr} />
             <div className='layout-section flex flex-col gap-6'>
               <Chip
-                label='Layout'
+                label='قالب'
                 variant='tonal'
                 size='small'
                 color='primary'
                 className={classnames('self-start', styles.chip)}
               />
               <div className='flex flex-col gap-2'>
-                <p className='font-medium'>Layouts</p>
-                <div className='flex items-center justify-between'>
+                <p className='font-medium'>قالب</p>
+                <div className='flex items-center justify-start gap-4'>
                   <div className='flex flex-col items-start gap-0.5'>
                     <div
                       className={classnames(styles.itemWrapper, { [styles.active]: settings.layout === 'vertical' })}
@@ -348,18 +351,7 @@ const Customizer = ({ breakpoint = 'lg', dir = 'ltr', disableDirection = false }
                       <LayoutVertical />
                     </div>
                     <p className={styles.itemLabel} onClick={() => handleChange('layout', 'vertical')}>
-                      Vertical
-                    </p>
-                  </div>
-                  <div className='flex flex-col items-start gap-0.5'>
-                    <div
-                      className={classnames(styles.itemWrapper, { [styles.active]: settings.layout === 'collapsed' })}
-                      onClick={() => handleChange('layout', 'collapsed')}
-                    >
-                      <LayoutCollapsed />
-                    </div>
-                    <p className={styles.itemLabel} onClick={() => handleChange('layout', 'collapsed')}>
-                      Collapsed
+                      افقی
                     </p>
                   </div>
                   <div className='flex flex-col items-start gap-0.5'>
@@ -370,99 +362,11 @@ const Customizer = ({ breakpoint = 'lg', dir = 'ltr', disableDirection = false }
                       <LayoutHorizontal />
                     </div>
                     <p className={styles.itemLabel} onClick={() => handleChange('layout', 'horizontal')}>
-                      Horizontal
+                      عمودی
                     </p>
                   </div>
                 </div>
               </div>
-              <div className='flex flex-col gap-2'>
-                <p className='font-medium'>Content</p>
-                <div className='flex items-center gap-4'>
-                  <div className='flex flex-col items-start gap-0.5'>
-                    <div
-                      className={classnames(styles.itemWrapper, {
-                        [styles.active]: settings.contentWidth === 'compact'
-                      })}
-                      onClick={() =>
-                        updateSettings({
-                          navbarContentWidth: 'compact',
-                          contentWidth: 'compact',
-                          footerContentWidth: 'compact'
-                        })
-                      }
-                    >
-                      <ContentCompact />
-                    </div>
-                    <p
-                      className={styles.itemLabel}
-                      onClick={() =>
-                        updateSettings({
-                          navbarContentWidth: 'compact',
-                          contentWidth: 'compact',
-                          footerContentWidth: 'compact'
-                        })
-                      }
-                    >
-                      Compact
-                    </p>
-                  </div>
-                  <div className='flex flex-col items-start gap-0.5'>
-                    <div
-                      className={classnames(styles.itemWrapper, { [styles.active]: settings.contentWidth === 'wide' })}
-                      onClick={() =>
-                        updateSettings({ navbarContentWidth: 'wide', contentWidth: 'wide', footerContentWidth: 'wide' })
-                      }
-                    >
-                      <ContentWide />
-                    </div>
-                    <p
-                      className={styles.itemLabel}
-                      onClick={() =>
-                        updateSettings({ navbarContentWidth: 'wide', contentWidth: 'wide', footerContentWidth: 'wide' })
-                      }
-                    >
-                      Wide
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {!disableDirection && (
-                <div className='flex flex-col gap-2'>
-                  <p className='font-medium'>Direction</p>
-                  <div className='flex items-center gap-4'>
-                    <Link href={getLocalePath(pathName, 'en')}>
-                      <div className='flex flex-col items-start gap-0.5'>
-                        <div
-                          className={classnames(styles.itemWrapper, {
-                            [styles.active]: direction === 'ltr'
-                          })}
-                        >
-                          <DirectionLtr />
-                        </div>
-                        <p className={styles.itemLabel}>
-                          Left to Right <br />
-                          (English)
-                        </p>
-                      </div>
-                    </Link>
-                    <Link href={getLocalePath(pathName, 'ar')}>
-                      <div className='flex flex-col items-start gap-0.5'>
-                        <div
-                          className={classnames(styles.itemWrapper, {
-                            [styles.active]: direction === 'rtl'
-                          })}
-                        >
-                          <DirectionRtl />
-                        </div>
-                        <p className={styles.itemLabel}>
-                          Right to Left <br />
-                          (Arabic)
-                        </p>
-                      </div>
-                    </Link>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </ScrollWrapper>

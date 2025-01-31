@@ -29,7 +29,7 @@ const VerticalNav = props => {
   // Props
   const {
     width = 260,
-    collapsedWidth = 80,
+    collapsedWidth = 83,
     defaultCollapsed = false,
     backgroundColor = 'white',
     backgroundImage,
@@ -171,9 +171,9 @@ const VerticalNav = props => {
         {...(!isPopoutWhenCollapsedContext &&
           isCollapsedContext &&
           !breakpointReached && {
-            onMouseEnter: handleVerticalNavHover,
-            onMouseLeave: handleVerticalNavHoverOut
-          })}
+          onMouseEnter: handleVerticalNavHover,
+          onMouseLeave: handleVerticalNavHoverOut
+        })}
       >
         {/* VerticalNav Container to apply styling like background */}
         <StyledVerticalNavBgColorContainer

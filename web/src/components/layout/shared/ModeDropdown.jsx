@@ -11,6 +11,8 @@ import ClickAwayListener from '@mui/material/ClickAwayListener'
 import MenuList from '@mui/material/MenuList'
 import MenuItem from '@mui/material/MenuItem'
 
+import { useTheme } from '@mui/material/styles'
+
 import { useSettings } from '@core/hooks/useSettings'
 
 const modeOptions = {
@@ -23,6 +25,8 @@ const ModeDropdown = () => {
   // States
   const [open, setOpen] = useState(false)
   const [tooltipOpen, setTooltipOpen] = useState(false)
+
+  const theme = useTheme()
 
   // Refs
   const anchorRef = useRef(null)
@@ -65,7 +69,11 @@ const ModeDropdown = () => {
         onClose={() => setTooltipOpen(false)}
         open={open ? false : tooltipOpen ? true : false}
       >
-        <IconButton ref={anchorRef} onClick={handleToggle} className='text-textPrimary'>
+        <IconButton
+          ref={anchorRef}
+          onClick={handleToggle}
+          style={{ backgroundColor: theme.palette.secondary.light, color: theme.palette.secondary.dark }}
+        >
           <i className={getModeIcon()} />
         </IconButton>
       </Tooltip>
