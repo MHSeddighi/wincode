@@ -54,7 +54,7 @@ const StepSubmit = ({ state, setState, hint }) => {
           )
       }),
       columnHelper.accessor('range', {
-        header: 'ارقام مشترک',
+        header: 'طول ارقام',
         enableSorting: false,
         cell: ({ row }) => (
           <Typography>

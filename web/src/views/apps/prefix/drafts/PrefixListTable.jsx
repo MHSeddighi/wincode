@@ -100,7 +100,7 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
         cell: ({ row }) => <Typography>{row.original.operator}</Typography>
       }),
       columnHelper.accessor('range', {
-        header: 'ارقام مشترک',
+        header: 'طول ارقام',
         enableSorting: false,
         cell: ({ row }) => (
           <Typography>

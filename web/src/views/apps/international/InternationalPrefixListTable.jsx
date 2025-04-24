@@ -110,7 +110,7 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
         cell: ({ row }) => <Typography>{digitsEnToFa(row.original.code || '-')}</Typography>
       }),
       columnHelper.accessor('range', {
-        header: 'ارقام مشترک',
+        header: 'طول ارقام',
         enableSorting: false,
         cell: ({ row }) => (
           <Typography>
