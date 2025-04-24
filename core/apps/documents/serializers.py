@@ -230,10 +230,10 @@ class PrefixRemoveDocSerializer(serializers.Serializer):
         return "RMV"
 
     def get_code(self, obj):
-        return obj.region if obj.region else obj.code
+        return obj.code if obj.region else ""
 
     def get_prefix(self, obj):
-        return obj.code if obj.region else ""
+        return obj.region if obj.region else obj.code
 
     def get_range(self, obj):
         return f"{obj.range_min}-{obj.range_max}"
