@@ -374,7 +374,7 @@ const EditPrefixDialog = ({
             <Grid item xs={12} sm={6}>
               <CustomTextField
                 fullWidth
-                label='نام مرکز'
+                label='راه یابی از طریق'
                 disabled={filterFn('center_name', found)}
                 value={data?.center_name}
                 onChange={e => setData({ ...data, center_name: e.target.value })}
