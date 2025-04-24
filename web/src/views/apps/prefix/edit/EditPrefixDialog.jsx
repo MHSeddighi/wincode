@@ -364,12 +364,19 @@ const EditPrefixDialog = ({
             </Grid>
             <Grid item xs={12} sm={6}>
               <CustomTextField
+                select
                 fullWidth
                 label='SC/PC'
                 disabled={filterFn('scpc', found)}
                 value={data?.scpc}
                 onChange={e => setData({ ...data, scpc: e.target.value })}
-              />
+              >
+                {['SC1', 'SC2', 'PC', 'SC1/SC2'].map((type, index) => (
+                  <MenuItem key={index} value={type}>
+                    {type}
+                  </MenuItem>
+                ))}
+              </CustomTextField>
             </Grid>
             <Grid item xs={12} sm={6}>
               <CustomTextField
