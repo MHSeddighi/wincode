@@ -137,7 +137,7 @@ const DocumentListTable = () => {
         )
       },
       columnHelper.accessor('id', {
-        header: '#',
+        header: 'شماره سند',
         cell: ({ row }) => (
           <Typography
             component={Link}
