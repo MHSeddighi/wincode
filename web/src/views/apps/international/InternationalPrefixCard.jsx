@@ -40,7 +40,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
       <Collapse in={collapse}>
         <CardContent>
           <Grid container spacing={6}>
-            <Grid item xs={12} sm={12}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 entity='international'
                 field='zone'
@@ -69,7 +69,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 entity='international'
                 field='operator'
@@ -79,7 +79,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 entity='international'
                 field='type'
@@ -89,7 +89,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 entity='international'
                 field='sub_type'
@@ -99,7 +99,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 entity='international'
                 field='code'
@@ -109,7 +109,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 entity='international'
                 field='region'
@@ -119,7 +119,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 entity='international'
                 field='country'
@@ -129,7 +129,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 entity='international'
                 field='document_number'
@@ -139,7 +139,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 entity='international'
                 field='reference_number'
@@ -149,7 +149,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 entity='international'
                 field='location'
