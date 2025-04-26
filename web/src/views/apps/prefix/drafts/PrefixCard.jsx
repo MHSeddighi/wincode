@@ -59,7 +59,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
       <Collapse in={collapse}>
         <CardContent>
           <Grid container spacing={6}>
-            <Grid item xs={12} sm={12}>
+            <Grid item xs={12} sm={3}>
               <HistoryAutocomplete
                 key={searchId}
                 hkey='full_code_history'
@@ -93,7 +93,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 key={searchId}
                 entity='prefixes'
@@ -104,7 +104,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               />
             </Grid>
 
-            <Grid item xs={12} sm={12}>
+            <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
                 key={searchId}
                 entity='prefixes'
@@ -115,7 +115,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 key={searchId}
                 entity='prefixes'
@@ -126,7 +126,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 key={searchId}
                 entity='prefixes'
@@ -137,7 +137,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 key={searchId}
                 entity='prefixes'
@@ -148,7 +148,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 key={searchId}
                 entity='prefixes'
@@ -159,7 +159,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <Autocomplete
                 key={searchId}
                 multiple
@@ -172,7 +172,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <AsyncAutocomplete
                 key={searchId}
                 entity='prefixes'
