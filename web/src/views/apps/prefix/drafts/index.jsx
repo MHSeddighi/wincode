@@ -10,6 +10,7 @@ import PrefixCard from './PrefixCard'
 const PrefixList = () => {
   const [filters, setFilters] = useState({
     is_active: true,
+    history: false,
     document__number__isnull: true
   })
 

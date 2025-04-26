@@ -55,6 +55,8 @@ const SearchPrefixDialog = ({ open, setOpen, initial, onSubmit }) => {
         params: {
           page: 1,
           size: 1,
+          is_active: true,
+          history: false,
           ...params
         }
       })

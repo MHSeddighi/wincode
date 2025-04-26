@@ -38,6 +38,7 @@ import { createParams, paramsToString, transformObject } from '@/utils/request'
 import client from '@/libs/api'
 import EditPrefixDialog from '@views/apps/prefix/edit/EditPrefixDialog'
 import { useProfile } from '@/hooks/auth'
+import Link from 'next/link'
 
 const columnHelper = createColumnHelper()
 
@@ -141,22 +142,27 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
         header: 'عملیات',
         cell: ({ row }) => (
           <div className='flex items-center'>
-            <IconButton
+            <IconButton>
+              <Link href={`/prefixes/${row.original.id}`} className='flex'>
+                <i className='tabler-eye text-[22px] text-textSecondary' />
+              </Link>
+            </IconButton>
+            {can('delete', 'document') && (<IconButton
               onClick={() => {
                 setCurrentRowId(row.original.id)
                 setWarnOpen(true)
               }}
             >
               <i className='tabler-trash text-[22px]' style={{ color: 'var(--mui-palette-tertiary-main)' }} />
-            </IconButton>
-            <IconButton
+            </IconButton>)}
+            {can('change', 'document') && (<IconButton
               onClick={() => {
                 setCurrentRow(row.original)
                 setOpen(true)
               }}
             >
               <i className='tabler-edit text-[22px] text-textSecondary' />
-            </IconButton>
+            </IconButton>)}
           </div>
         ),
         enableSorting: false

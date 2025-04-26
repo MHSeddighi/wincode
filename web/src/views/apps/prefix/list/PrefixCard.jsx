@@ -73,7 +73,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
       <Collapse in={collapse}>
         <CardContent>
           <Grid container spacing={6}>
-            <Grid item xs={12} sm={12}>
+            <Grid item xs={12} sm={6}>
               <HistoryAutocomplete
                 key={searchId}
                 hkey='full_code_history'
@@ -83,6 +83,26 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                   label: 'کد + پیش شماره',
                   placeholder: 'کد + پیش شماره'
                 }}
+              />
+            </Grid>
+
+            <Grid item xs={12} sm={6}>
+              <Autocomplete
+                key={searchId}
+                multiple
+                limitTags={2}
+                options={['موجود', 'حذف شده']}
+                value={filters.is_active === undefined ? ['موجود', 'حذف شده'] : filters.is_active === true ? ['موجود'] : ['حذف شده']}
+                onChange={(e, value) => {
+                  if (value.includes('موجود') && value.includes('حذف شده')) {
+                    onFiltersChange({ ...filters, is_active: undefined })
+                  } else if (value.includes('موجود')) {
+                    onFiltersChange({ ...filters, is_active: true })
+                  } else {
+                    onFiltersChange({ ...filters, is_active: false })
+                  }
+                }}
+                renderInput={params => <CustomTextField {...params} label='نمایش' placeholder='وضعیت پیش شماره' />}
               />
             </Grid>
 
@@ -251,6 +271,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 InputProps={{ label: 'نوع مرکز', placeholder: 'نوع مرکز' }}
               />
             </Grid>
+
           </Grid>
 
           {showReset && (
@@ -263,6 +284,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 onClick={() => {
                   onFiltersChange({
                     is_active: true,
+                    history: false,
                     document__status: 'confirmed',
                     document__number__isnull: false
                   })

@@ -22,6 +22,7 @@ const HomeWidgets = () => {
       [],
       {
         is_active: true,
+        history: false,
         document__status: 'confirmed',
         ...filters
       }

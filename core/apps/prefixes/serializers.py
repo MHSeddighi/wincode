@@ -46,6 +46,8 @@ class PrefixSerializer(serializers.Serializer):
 
     description = serializers.CharField()
     created_at = JalaliDateTimeField()
+    
+    is_active = serializers.BooleanField()
 
     def get_code(self, obj):
         return obj.code[0:4] if obj.region else obj.code

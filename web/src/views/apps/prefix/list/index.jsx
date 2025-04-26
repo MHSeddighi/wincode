@@ -19,6 +19,7 @@ const PrefixList = () => {
       [],
       {
         is_active: true,
+        history: false,
         document__status: 'confirmed',
         document__number__isnull: false
       }

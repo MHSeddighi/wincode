@@ -109,9 +109,9 @@ const PreviewCard = ({ id }) => {
               className='font-medium'
               color='primary'
               component={Link}
-              href={`/documents/${row.original.document.number}`}
-            >{`${row.original.document.number}#`}</Typography>
-            <Typography variant='body2'>{digitsEnToFa(row.original.document.created_at)}</Typography>
+              href={`/documents/${row.original.document?.number}`}
+            >{`${row.original.document?.number}#`}</Typography>
+            <Typography variant='body2'>{!!row.original.document && digitsEnToFa(row.original.document.created_at)}</Typography>
           </div>
         )
       }),
@@ -161,7 +161,10 @@ const PreviewCard = ({ id }) => {
     state: {
       rowSelection,
       pagination,
-      sorting
+      sorting,
+      columnVisibility: {
+        document__number: !!data?.document?.number
+      }
     },
     initialState: {
       pagination: {
@@ -172,7 +175,10 @@ const PreviewCard = ({ id }) => {
           id: 'document__number',
           desc: true
         }
-      ]
+      ],
+      // columnVisibility: {
+      //   document__number: false
+      // }
     },
     manualPagination: true,
     manualSorting: true,

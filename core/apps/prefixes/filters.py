@@ -1,5 +1,6 @@
 import django_filters
 from django.db.models.functions import Concat
+from django.db.models import Exists, OuterRef
 
 from .models import Prefix
 
@@ -11,6 +12,7 @@ class PrefixFilter(django_filters.FilterSet):
     )
     full_code__in = django_filters.CharFilter(method="filter_full_code_in")
     full_code = django_filters.CharFilter(method="filter_full_code")
+    history = django_filters.BooleanFilter(method="filter_hist")
 
     def filter_full_code_contains(self, queryset, name, value):
         return queryset.annotate(full_code=Concat("region", "code")).filter(
@@ -31,6 +33,15 @@ class PrefixFilter(django_filters.FilterSet):
         return queryset.annotate(full_code=Concat("region", "code")).filter(
             full_code__startswith=value
         )
+        
+    def filter_hist(self, queryset, name, value):
+        if value == False:
+            return queryset.filter(~Exists(Prefix.objects.filter(
+                region = OuterRef("region"),
+                code = OuterRef("code"),
+                created_at__gt = OuterRef("created_at"),
+            )))
+        return queryset
 
     class Meta:
         model = Prefix

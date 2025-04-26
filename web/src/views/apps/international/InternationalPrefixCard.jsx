@@ -14,6 +14,7 @@ import classNames from 'classnames'
 import AsyncAutocomplete from '@/components/AsyncAutocomplete'
 
 import CustomTextField from '@core/components/mui/TextField'
+import HistoryAutocomplete from '@/components/HistoryAutocomplete'
 
 const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
   const [collapse, setCollapse] = useState(open || false)
@@ -40,7 +41,19 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
       <Collapse in={collapse}>
         <CardContent>
           <Grid container spacing={6}>
-            <Grid item xs={12} sm={12}>
+            <Grid item xs={12} sm={6}>
+              <HistoryAutocomplete
+                hkey='full_code_history_int'
+                value={filters.full_code || []}
+                onChange={(e, value) => onFiltersChange({ ...filters, full_code: value })}
+                InputProps={{
+                  label: 'کد + کد منطقه',
+                  placeholder: 'کد + کد منطقه'
+                }}
+              />
+            </Grid>
+
+            <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
                 entity='international'
                 field='zone'
@@ -102,20 +115,20 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
                 entity='international'
-                field='code'
-                value={filters.code}
-                onChange={(e, value) => onFiltersChange({ ...filters, code: value })}
-                InputProps={{ label: 'کد منطقه', placeholder: 'کد' }}
+                field='region'
+                value={filters.region}
+                onChange={(e, value) => onFiltersChange({ ...filters, region: value })}
+                InputProps={{ label: 'کد', placeholder: 'پیش شماره' }}
               />
             </Grid>
 
             <Grid item xs={12} sm={6}>
               <AsyncAutocomplete
                 entity='international'
-                field='region'
-                value={filters.region}
-                onChange={(e, value) => onFiltersChange({ ...filters, region: value })}
-                InputProps={{ label: 'کد', placeholder: 'پیش شماره' }}
+                field='code'
+                value={filters.code}
+                onChange={(e, value) => onFiltersChange({ ...filters, code: value })}
+                InputProps={{ label: 'کد منطقه', placeholder: 'کد' }}
               />
             </Grid>
 
