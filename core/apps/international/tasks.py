@@ -18,9 +18,9 @@ num_pattern = re.compile(r"^\d+$")
 
 def parse_date(date_str):
     try:
-        return jdatetime.datetime.strptime(date_str, "%Y/%m/%d").date().togregorian()
+        return jdatetime.datetime.strptime(date_str, "%Y/%m/%d").togregorian()
     except Exception:
-        return jdatetime.datetime.now().date().togregorian()
+        return jdatetime.datetime.now().togregorian()
 
 
 @shared_task()
