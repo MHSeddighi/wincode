@@ -181,7 +181,7 @@ const PreviewCard = ({ number }) => {
     state: {
       rowSelection,
       pagination,
-      sorting
+      sorting,
     },
     initialState: {
       pagination: {

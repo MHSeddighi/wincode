@@ -181,6 +181,17 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
                 InputProps={{ label: 'مکان', placeholder: 'مکان' }}
               />
             </Grid>
+
+            <Grid item xs={6} sm={12}>
+              <CustomTextField
+                value={filters.level || ''}
+                type='number'
+                fullWidth
+                label='سطح'
+                onChange={e => onFiltersChange({ ...filters, level: e.target.value })}
+              />
+            </Grid>
+
           </Grid>
         </CardContent>
       </Collapse>

@@ -6,9 +6,9 @@ class I18nPrefix(models.Model):
     is_active = models.BooleanField(default=True, verbose_name="فعال")
 
     zone = models.CharField(max_length=255, verbose_name="منطقه")
-    code = models.CharField(max_length=15, verbose_name="کد")
+    code = models.CharField(max_length=15, verbose_name="کد منطقه")
     region = models.CharField(
-        max_length=15, blank=True, null=True, verbose_name="ناحیه"
+        max_length=15, blank=True, null=True, verbose_name="کد"
     )
     country = models.CharField(
         max_length=255, blank=True, null=True, verbose_name="کشور"

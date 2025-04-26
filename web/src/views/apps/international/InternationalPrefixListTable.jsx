@@ -188,7 +188,10 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
     state: {
       rowSelection,
       pagination,
-      sorting
+      sorting,
+      columnVisibility: {
+        code: !filters.level,
+      }
     },
     initialState: {
       pagination: {
