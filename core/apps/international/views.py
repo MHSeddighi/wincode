@@ -11,14 +11,14 @@ from django_filters.rest_framework import DjangoFilterBackend
 from openpyxl import load_workbook
 from rest_framework import filters, generics, views
 from django.db.models.functions import Concat, Length, Greatest
-from django.db.models import Value as V, F
+from django.db.models import Value as V, F, Min, Max
 from django.db.models.functions import Substr
 
 from apps.international.filters import PrefixFilter
 
 # from apps.international.filters import PrefixFilter
 from apps.international.models import I18nPrefix
-from apps.international.serializers import PrefixSerializer, ValueSerializer
+from apps.international.serializers import PrefixSerializer, ValueSerializer, PrefixLevelSerializer
 from apps.international.tasks import restore_i18n_task
 
 
@@ -38,7 +38,7 @@ class Import(views.APIView):
 
 class PrefixList(generics.ListAPIView):
     queryset = I18nPrefix.objects.all()
-    serializer_class = PrefixSerializer
+    # serializer_class = PrefixSerializer
     filter_backends = [filters.OrderingFilter, DjangoFilterBackend]
     ordering_fields = [
         "zone",
@@ -77,7 +77,10 @@ class PrefixList(generics.ListAPIView):
                 code2=V(''),
                 range_min2=F('range_min') + F('offset'),
                 range_max2=F('range_max') + F('offset'),
-            )
+            ).values('region2').annotate(
+                min_range=Min('range_min2'),
+                max_range=Max('range_max2')
+            ).values('region2', 'min_range', 'max_range')
         else:
             queryset = queryset.annotate(
                 region2=F('region'),
@@ -86,6 +89,11 @@ class PrefixList(generics.ListAPIView):
                 range_max2=F('range_max'),
             )
         return queryset
+
+    def get_serializer_class(self):
+        if self.request.GET.get('level') is not None and self.request.GET.get('level') != '':
+            return PrefixLevelSerializer
+        return PrefixSerializer
 
 
 class ValueList(generics.ListAPIView):
@@ -111,7 +119,6 @@ class ValueList(generics.ListAPIView):
 
 class ExportPrefixes(generics.GenericAPIView):
     queryset = I18nPrefix.objects.all()
-    serializer_class = PrefixSerializer
     filter_backends = [filters.OrderingFilter, DjangoFilterBackend]
     ordering_fields = [
         "zone",
@@ -133,12 +140,25 @@ class ExportPrefixes(generics.GenericAPIView):
     filterset_class = PrefixFilter
 
     def list(self, request, *args, **kwargs):
-        queryset = self.filter_queryset(self.get_queryset())
+        # queryset = self.filter_queryset(self.get_queryset())
+        queryset = self.get_queryset() # TODO: find out why this
+        # causes the queryset to return multiple records.
         serializer = self.get_serializer(queryset, many=True)
         df = pd.DataFrame(serializer.data)
 
-        result = []
+        level = request.GET.get('level')
+        if level is not None and level != '':
+            result = []
+            for index, row in df.iterrows():
+                data = row.to_dict()
+                result.append({
+                    "CODE": data["region"],
+                    "RANGE MIN": data["range_min"],
+                    "RANGE MAX": data["range_max"],
+                })
+            return result
 
+        result = []
         for group_name, group_df in df.groupby("zone"):
             result.append({"COUNTRY NAME": str(group_name).upper()})
             for sub_group_name, sub_group_df in group_df.groupby("country"):
@@ -185,7 +205,10 @@ class ExportPrefixes(generics.GenericAPIView):
                 code2=V(''),
                 range_min2=F('range_min') + F('offset'),
                 range_max2=F('range_max') + F('offset'),
-            )
+            ).values('region2').annotate(
+                min_range=Min('range_min2'),
+                max_range=Max('range_max2')
+            ).values('region2', 'min_range', 'max_range')
         else:
             queryset = queryset.annotate(
                 region2=F('region'),
@@ -193,6 +216,7 @@ class ExportPrefixes(generics.GenericAPIView):
                 range_min2=F('range_min'),
                 range_max2=F('range_max'),
             )
+            
         return queryset
 
     def get(self, request, *args, **kwargs):
@@ -220,3 +244,8 @@ class ExportPrefixes(generics.GenericAPIView):
         )
         response["Content-Disposition"] = 'attachment; filename="output.xlsx"'
         return response
+    
+    def get_serializer_class(self):
+        if self.request.GET.get('level') is not None and self.request.GET.get('level') != '':
+            return PrefixLevelSerializer
+        return PrefixSerializer

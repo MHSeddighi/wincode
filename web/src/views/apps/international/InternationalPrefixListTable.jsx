@@ -191,6 +191,15 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
       sorting,
       columnVisibility: {
         code: !filters.level,
+        zone: !filters.level,
+        country: !filters.level,
+        type: !filters.level,
+        sub_type: !filters.level,
+        location: !filters.level,
+        operator: !filters.level,
+        update: !filters.level,
+        reference_number: !filters.level,
+        document_number: !filters.level
       }
     },
     initialState: {

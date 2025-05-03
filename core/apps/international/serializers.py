@@ -30,3 +30,10 @@ class PrefixSerializer(serializers.Serializer):
 
     description = serializers.CharField()
     updated_at = JalaliDateField()
+    
+    
+class PrefixLevelSerializer(serializers.Serializer):
+    region = serializers.CharField(source="region2")
+    
+    range_min = serializers.IntegerField(source="min_range")
+    range_max = serializers.IntegerField(source="max_range")
