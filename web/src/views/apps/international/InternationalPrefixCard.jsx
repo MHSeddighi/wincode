@@ -44,10 +44,10 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
                   size="small"
                   onClick={() => {
                     const currentNumericValue = Number(filters.level) || 0
-                    const newValue = Math.max(1, currentNumericValue - 1)
-                    onFiltersChange({ ...filters, level: newValue })
+                    const newValue = Math.max(0, currentNumericValue - 1)
+                    onFiltersChange({ ...filters, level: newValue || undefined })
                   }}
-                  disabled={(Number(filters.level) || 0) <= 1}
+                  disabled={(Number(filters.level) || 0) <= 0}
                 >
                   <i className="tabler-minus" style={{ fontSize: '1rem' }} />
                 </IconButton>
