@@ -72,7 +72,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
       <Collapse in={collapse}>
         <CardContent>
           <Grid container spacing={6}>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
               <HistoryAutocomplete
                 key={searchId}
                 hkey='full_code_history'
@@ -82,17 +82,6 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                   label: 'کد + پیش شماره',
                   placeholder: 'کد + پیش شماره'
                 }}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={6}>
-              <AsyncAutocomplete
-                key={searchId}
-                entity='prefixes'
-                field='operator'
-                value={filters.operator || []}
-                onChange={(e, value) => onFiltersChange({ ...filters, operator: value })}
-                InputProps={{ label: 'بهره بردار', placeholder: 'نام بهره بردار' }}
               />
             </Grid>
 
@@ -118,7 +107,29 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={3}>
+              <AsyncAutocomplete
+                key={searchId}
+                entity='prefixes'
+                field='center_name'
+                value={filters.center_name || []}
+                onChange={(e, value) => onFiltersChange({ ...filters, center_name: value })}
+                InputProps={{ label: 'مرکز', placeholder: 'نام مرکز' }}
+              />
+            </Grid>
+
+            <Grid item xs={12} sm={3}>
+              <AsyncAutocomplete
+                key={searchId}
+                entity='prefixes'
+                field='operator'
+                value={filters.operator || []}
+                onChange={(e, value) => onFiltersChange({ ...filters, operator: value })}
+                InputProps={{ label: 'بهره بردار', placeholder: 'نام بهره بردار' }}
+              />
+            </Grid>
+
+            <Grid item xs={12} sm={3}>
               <Autocomplete
                 key={searchId}
                 multiple
@@ -153,6 +164,28 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               />
             </Grid>
 
+            <Grid item xs={12} sm={3}>
+              <AsyncAutocomplete
+                key={searchId}
+                entity='prefixes'
+                field='state'
+                value={filters.state || []}
+                onChange={(e, value) => onFiltersChange({ ...filters, state: value })}
+                InputProps={{ label: 'استان', placeholder: 'نام استان' }}
+              />
+            </Grid>
+
+            <Grid item xs={12} sm={3}>
+              <AsyncAutocomplete
+                key={searchId}
+                entity='prefixes'
+                field='city'
+                value={filters.city || []}
+                onChange={(e, value) => onFiltersChange({ ...filters, city: value })}
+                InputProps={{ label: 'شهرستان', placeholder: 'نام شهرستان' }}
+              />
+            </Grid>
+
             <Grid item xs={6} sm={3}>
               <JalaliDatePicker
                 onKeyDown={onSubmit}
@@ -168,6 +201,30 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 label='تا تاریخ'
                 value={dateTo}
                 setValue={value => setDateTo(value)}
+              />
+            </Grid>
+
+            <Grid item xs={12} sm={3}>
+              <AsyncAutocomplete
+                key={searchId}
+                entity='prefixes'
+                field='center_type'
+                value={filters.center_type || []}
+                onChange={(e, value) => onFiltersChange({ ...filters, center_type: value })}
+                InputProps={{ label: 'نوع مرکز', placeholder: 'نوع مرکز' }}
+              />
+            </Grid>
+
+            <Grid item xs={12} sm={3}>
+              <Autocomplete
+                key={searchId}
+                multiple
+                limitTags={2}
+                options={[]}
+                freeSolo
+                value={filters.scpc || []}
+                onChange={(e, value) => onFiltersChange({ ...filters, scpc: value })}
+                renderInput={params => <CustomTextField {...params} label='SC/PC' placeholder='SC/PC' />}
               />
             </Grid>
 
@@ -200,64 +257,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               />
             </Grid>
 
-            <Grid item xs={12} sm={3}>
-              <AsyncAutocomplete
-                key={searchId}
-                entity='prefixes'
-                field='state'
-                value={filters.state || []}
-                onChange={(e, value) => onFiltersChange({ ...filters, state: value })}
-                InputProps={{ label: 'استان', placeholder: 'نام استان' }}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={3}>
-              <AsyncAutocomplete
-                key={searchId}
-                entity='prefixes'
-                field='city'
-                value={filters.city || []}
-                onChange={(e, value) => onFiltersChange({ ...filters, city: value })}
-                InputProps={{ label: 'شهرستان', placeholder: 'نام شهرستان' }}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={3}>
-              <AsyncAutocomplete
-                key={searchId}
-                entity='prefixes'
-                field='center_name'
-                value={filters.center_name || []}
-                onChange={(e, value) => onFiltersChange({ ...filters, center_name: value })}
-                InputProps={{ label: 'مرکز', placeholder: 'نام مرکز' }}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={3}>
-              <Autocomplete
-                key={searchId}
-                multiple
-                limitTags={2}
-                options={[]}
-                freeSolo
-                value={filters.scpc || []}
-                onChange={(e, value) => onFiltersChange({ ...filters, scpc: value })}
-                renderInput={params => <CustomTextField {...params} label='SC/PC' placeholder='SC/PC' />}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={3}>
-              <AsyncAutocomplete
-                key={searchId}
-                entity='prefixes'
-                field='center_type'
-                value={filters.center_type || []}
-                onChange={(e, value) => onFiltersChange({ ...filters, center_type: value })}
-                InputProps={{ label: 'نوع مرکز', placeholder: 'نوع مرکز' }}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={3}>
+            <Grid item xs={12} sm={12}>
               <Autocomplete
                 key={searchId}
                 multiple
