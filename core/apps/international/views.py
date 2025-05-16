@@ -9,7 +9,7 @@ from django.db import models
 from django.http import HttpResponse, JsonResponse
 from django_filters.rest_framework import DjangoFilterBackend
 from openpyxl import load_workbook
-from rest_framework import filters, generics, views
+from rest_framework import filters, generics, views, response
 from django.db.models.functions import Concat, Length, Greatest
 from django.db.models import Value as V, F, Min, Max
 from django.db.models.functions import Substr
@@ -58,9 +58,10 @@ class PrefixList(generics.ListAPIView):
     ]
     # ordering = []
     filterset_class = PrefixFilter
-
-    def get_queryset(self):
-        queryset = super().get_queryset()
+    
+    def list(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        
         request = self.request
         level = request.GET.get('level')
         if level is not None and level != '':
@@ -88,6 +89,17 @@ class PrefixList(generics.ListAPIView):
                 range_min2=F('range_min'),
                 range_max2=F('range_max'),
             )
+
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+
+        serializer = self.get_serializer(queryset, many=True)
+        return response.Response(serializer.data)
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
         return queryset
 
     def get_serializer_class(self):
