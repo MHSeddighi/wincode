@@ -9,9 +9,13 @@ import CardHeader from '@mui/material/CardHeader'
 
 import { v4 as uuidv4 } from 'uuid'
 
-import { Autocomplete, Collapse, IconButton } from '@mui/material'
+import { Autocomplete, Collapse, IconButton, Box, Typography } from '@mui/material'
 
 import Button from '@mui/material/Button'
+import Menu from '@mui/material/Menu'
+import MenuItem from '@mui/material/MenuItem'
+import Checkbox from '@mui/material/Checkbox'
+import ListItemText from '@mui/material/ListItemText'
 
 import classNames from 'classnames'
 
@@ -31,6 +35,38 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
   const [dateTo, setDateTo] = useState(filters.document__created_at__lte)
 
   const [searchId, setSearchId] = useState(uuidv4())
+  const [anchorEl, setAnchorEl] = useState(null)
+  const displayFilterOpen = Boolean(anchorEl)
+
+  const handleDisplayFilterClick = event => {
+    setAnchorEl(event.currentTarget)
+  }
+
+  const handleDisplayFilterClose = () => {
+    setAnchorEl(null)
+  }
+
+  const handleDisplayFilterChange = option => {
+    const currentSelection = filters.is_active === undefined ? ['موجود', 'حذف شده'] : filters.is_active === true ? ['موجود'] : ['حذف شده']
+    let newSelection
+
+    if (currentSelection.includes(option)) {
+      newSelection = currentSelection.filter(item => item !== option)
+    } else {
+      newSelection = [...currentSelection, option]
+    }
+
+    if (newSelection.includes('موجود') && newSelection.includes('حذف شده')) {
+      onFiltersChange({ ...filters, is_active: undefined })
+    } else if (newSelection.includes('موجود')) {
+      onFiltersChange({ ...filters, is_active: true })
+    } else if (newSelection.includes('حذف شده')) {
+      onFiltersChange({ ...filters, is_active: false })
+    } else {
+      // If both are deselected, treat as 'undefined' (show all) or set a specific default
+      onFiltersChange({ ...filters, is_active: undefined })
+    }
+  }
 
   const onSubmit = e => {
 
@@ -59,10 +95,55 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
       }}
     >
       <CardHeader
-        title={title}
-        titleTypographyProps={{ fontSize: 18, fontWeight: '600' }}
+        title={
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <Typography sx={{ fontSize: 18, fontWeight: '600', marginRight: 2 }}>
+              {title}
+            </Typography>
+            {from !== 'home' && (
+              <>
+                <Button
+                  aria-controls='display-filter-menu'
+                  aria-haspopup='true'
+                  onClick={handleDisplayFilterClick}
+                  variant='outlined'
+                  size='small'
+                  endIcon={<i className='tabler-chevron-down' />}
+                  sx={{ textTransform: 'none', marginRight: 2 }}
+                >
+                  نمایش
+                </Button>
+                <Menu
+                  id='display-filter-menu'
+                  anchorEl={anchorEl}
+                  open={displayFilterOpen}
+                  onClose={handleDisplayFilterClose}
+                  MenuListProps={{
+                    'aria-labelledby': 'basic-button'
+                  }}
+                >
+                  <MenuItem onClick={() => handleDisplayFilterChange('موجود')}>
+                    <Checkbox
+                      checked={filters.is_active === true || filters.is_active === undefined}
+                      indeterminate={filters.is_active === undefined && (filters.is_active !== true && filters.is_active !== false)}
+                    />
+                    <ListItemText primary='موجود' />
+                  </MenuItem>
+                  <MenuItem onClick={() => handleDisplayFilterChange('حذف شده')}>
+                    <Checkbox
+                      checked={filters.is_active === false || filters.is_active === undefined}
+                      indeterminate={filters.is_active === undefined && (filters.is_active !== true && filters.is_active !== false)}
+                    />
+                    <ListItemText primary='حذف شده' />
+                  </MenuItem>
+                </Menu>
+              </>
+            )}
+          </Box>
+        }
+        titleTypographyProps={{ component: 'div' }}
         action={
-          from != 'home' && (
+          from !== 'home' && (
             <IconButton size='small' aria-label='collapse' onClick={() => setCollapse(!collapse)}>
               <i className={classNames(collapse ? 'tabler-chevron-left' : 'tabler-chevron-down', 'text-xl')} />
             </IconButton>
@@ -235,7 +316,6 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 type='number'
                 fullWidth
                 label='کمینه طول ارقام'
-                // onKeyDown={onSubmit}
                 onChange={e => {
                   setRangeMin(e.target.value)
                   onSubmit(e)
@@ -249,31 +329,10 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 type='number'
                 fullWidth
                 label='بیشینه طول ارقام'
-                // onKeyDown={onSubmit}
                 onChange={e => {
                   setRangeMax(e.target.value)
                   onSubmit(e)
                 }}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={12}>
-              <Autocomplete
-                key={searchId}
-                multiple
-                limitTags={2}
-                options={['موجود', 'حذف شده']}
-                value={filters.is_active === undefined ? ['موجود', 'حذف شده'] : filters.is_active === true ? ['موجود'] : ['حذف شده']}
-                onChange={(e, value) => {
-                  if (value.includes('موجود') && value.includes('حذف شده')) {
-                    onFiltersChange({ ...filters, is_active: undefined })
-                  } else if (value.includes('موجود')) {
-                    onFiltersChange({ ...filters, is_active: true })
-                  } else {
-                    onFiltersChange({ ...filters, is_active: false })
-                  }
-                }}
-                renderInput={params => <CustomTextField {...params} label='نمایش' placeholder='وضعیت پیش شماره' />}
               />
             </Grid>
 
