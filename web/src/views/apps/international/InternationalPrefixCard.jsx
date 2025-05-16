@@ -7,7 +7,7 @@ import Grid from '@mui/material/Grid'
 import CardContent from '@mui/material/CardContent'
 import CardHeader from '@mui/material/CardHeader'
 
-import { Autocomplete, Collapse, IconButton } from '@mui/material'
+import { Autocomplete, Collapse, IconButton, Box, Typography } from '@mui/material'
 
 import classNames from 'classnames'
 
@@ -30,8 +30,43 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
       }}
     >
       <CardHeader
-        title={title}
-        titleTypographyProps={{ fontSize: 18, fontWeight: '600' }}
+        title={
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <Typography sx={{ fontSize: 18, fontWeight: '600', marginRight: 2 }}>
+              {title}
+            </Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', marginRight: 2 }}>
+              <Typography sx={{ marginRight: 1, fontSize: '0.875rem', fontWeight: '500', color: 'var(--mui-palette-text-secondary)' }}>
+                سطح
+              </Typography>
+              <Box sx={{ display: 'flex', alignItems: 'center', border: '1px solid var(--mui-palette-divider)', borderRadius: '4px', padding: '0px 4px' }}>
+                <IconButton
+                  size="small"
+                  onClick={() => {
+                    const currentValue = Number(filters.level) || 0
+                    onFiltersChange({ ...filters, level: Math.max(0, currentValue - 1) })
+                  }}
+                  disabled={Number(filters.level) === 0}
+                >
+                  <i className="tabler-minus" style={{ fontSize: '1rem' }} />
+                </IconButton>
+                <Typography sx={{ marginX: 1, fontSize: '0.875rem', minWidth: '20px', textAlign: 'center' }}>
+                  {filters.level === '' || filters.level === undefined ? '0' : filters.level}
+                </Typography>
+                <IconButton
+                  size="small"
+                  onClick={() => {
+                    const currentValue = Number(filters.level) || 0
+                    onFiltersChange({ ...filters, level: currentValue + 1 })
+                  }}
+                >
+                  <i className="tabler-plus" style={{ fontSize: '1rem' }} />
+                </IconButton>
+              </Box>
+            </Box>
+          </Box>
+        }
+        titleTypographyProps={{ component: 'div' }}
         action={
           <IconButton size='small' aria-label='collapse' onClick={() => setCollapse(!collapse)}>
             <i className={classNames(collapse ? 'tabler-chevron-left' : 'tabler-chevron-down', 'text-xl')} />
@@ -179,16 +214,6 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
                 value={filters.location}
                 onChange={(e, value) => onFiltersChange({ ...filters, location: value })}
                 InputProps={{ label: 'مکان', placeholder: 'مکان' }}
-              />
-            </Grid>
-
-            <Grid item xs={6} sm={12}>
-              <CustomTextField
-                value={filters.level || ''}
-                type='number'
-                fullWidth
-                label='سطح'
-                onChange={e => onFiltersChange({ ...filters, level: e.target.value })}
               />
             </Grid>
 
