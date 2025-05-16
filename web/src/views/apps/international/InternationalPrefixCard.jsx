@@ -43,10 +43,11 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
                 <IconButton
                   size="small"
                   onClick={() => {
-                    const currentValue = Number(filters.level) || 0
-                    onFiltersChange({ ...filters, level: Math.max(0, currentValue - 1) })
+                    const currentNumericValue = Number(filters.level) || 0
+                    const newValue = Math.max(1, currentNumericValue - 1)
+                    onFiltersChange({ ...filters, level: newValue })
                   }}
-                  disabled={Number(filters.level) === 0}
+                  disabled={(Number(filters.level) || 0) <= 1}
                 >
                   <i className="tabler-minus" style={{ fontSize: '1rem' }} />
                 </IconButton>
@@ -56,9 +57,11 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
                 <IconButton
                   size="small"
                   onClick={() => {
-                    const currentValue = Number(filters.level) || 0
-                    onFiltersChange({ ...filters, level: currentValue + 1 })
+                    const currentNumericValue = Number(filters.level) || 0
+                    const newValue = Math.min(14, currentNumericValue + 1)
+                    onFiltersChange({ ...filters, level: newValue })
                   }}
+                  disabled={(Number(filters.level) || 0) >= 14}
                 >
                   <i className="tabler-plus" style={{ fontSize: '1rem' }} />
                 </IconButton>
