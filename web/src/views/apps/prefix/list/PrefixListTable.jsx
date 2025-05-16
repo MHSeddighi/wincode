@@ -87,59 +87,109 @@ const PrefixListTable = ({ filters, pagination, setPagination, sorting, setSorti
       },
       columnHelper.accessor('document__number', {
         header: 'سند',
-        cell: ({ row }) => (
-          <div className='flex flex-col'>
-            <Typography
-              className='font-medium'
-              color='primary'
-              component={Link}
-              href={`/documents/${row.original.document.number}`}
-            >{`${row.original.document.number}#`}</Typography>
-            <Typography variant='body2'>{digitsEnToFa(row.original.document.created_at)}</Typography>
-          </div>
-        )
+        cell: ({ row }) => {
+          const isActive = row.original.is_active
+          const style = isActive ? {} : { opacity: 0.6, color: 'text.disabled' }
+
+          return (
+            <div className='flex flex-col'>
+              <Typography
+                className='font-medium'
+                color='primary'
+                component={Link}
+                href={`/documents/${row.original.document.number}`}
+                sx={style}
+              >{`${row.original.document.number}#`}</Typography>
+              <Typography variant='body2' sx={style}>
+                {digitsEnToFa(row.original.document.created_at)}
+              </Typography>
+            </div>
+          )
+        }
       }),
       columnHelper.accessor('operator', {
         header: 'بهره بردار',
-        cell: ({ row }) => <Typography>{row.original.operator}</Typography>
+        cell: ({ row }) => {
+          const isActive = row.original.is_active
+          const style = isActive ? {} : { opacity: 0.6, color: 'text.disabled' }
+
+          return <Typography sx={style}>{row.original.operator}</Typography>
+        }
       }),
       columnHelper.accessor('range', {
         header: 'طول ارقام',
         enableSorting: false,
-        cell: ({ row }) => (
-          <Typography>
-            <Chip
-              label={`${row.original.range_max} - ${row.original.range_min}`}
-              color='primary'
-              size='medium'
-              variant='outlined'
-            />
-          </Typography>
-        )
+        cell: ({ row }) => {
+          const isActive = row.original.is_active
+          const style = isActive ? {} : { opacity: 0.6 }
+          const chipColor = isActive ? 'primary' : 'default'
+
+          return (
+            <Typography sx={isActive ? {} : { color: 'text.disabled' }}>
+              <Chip
+                label={`${row.original.range_max} - ${row.original.range_min}`}
+                color={chipColor}
+                size='medium'
+                variant='outlined'
+                sx={style}
+              />
+            </Typography>
+          )
+        }
       }),
       columnHelper.accessor('center_name', {
         header: 'مرکز',
-        cell: ({ row }) => <Typography>{row.original.center_name}</Typography>
+        cell: ({ row }) => {
+          const isActive = row.original.is_active
+          const style = isActive ? {} : { opacity: 0.6, color: 'text.disabled' }
+
+          return <Typography sx={style}>{row.original.center_name}</Typography>
+        }
       }),
       columnHelper.accessor('region', {
         header: 'کد استان',
-        cell: ({ row }) => <Typography>{digitsEnToFa(row.original.region || '-')}</Typography>
+        cell: ({ row }) => {
+          const isActive = row.original.is_active
+          const style = isActive ? {} : { opacity: 0.6, color: 'text.disabled' }
+
+          return <Typography sx={style}>{digitsEnToFa(row.original.region || '-')}</Typography>
+        }
       }),
       columnHelper.accessor('code', {
         header: 'کد',
-        cell: ({ row }) => <Typography>{digitsEnToFa(row.original.code || '-')}</Typography>
+        cell: ({ row }) => {
+          const isActive = row.original.is_active
+          const style = isActive ? {} : { opacity: 0.6, color: 'text.disabled' }
+
+          return <Typography sx={style}>{digitsEnToFa(row.original.code || '-')}</Typography>
+        }
       }),
       columnHelper.accessor('scpc', {
         header: 'SC/PC',
-        cell: ({ row }) => <Typography>{row.original.scpc}</Typography>
+        cell: ({ row }) => {
+          const isActive = row.original.is_active
+          const style = isActive ? {} : { opacity: 0.6, color: 'text.disabled' }
+
+          return <Typography sx={style}>{row.original.scpc}</Typography>
+        }
       }),
       columnHelper.accessor('state', {
         header: 'استان',
-        cell: ({ row }) => <Typography>{row.original.state}</Typography>
+        cell: ({ row }) => {
+          const isActive = row.original.is_active
+          const style = isActive ? {} : { opacity: 0.6, color: 'text.disabled' }
+
+          return <Typography sx={style}>{row.original.state}</Typography>
+        }
       }),
       columnHelper.accessor('city', {
         header: 'شهرستان',
-        cell: ({ row }) => <Typography>{row.original.city}</Typography>
+        cell: ({ row }) => {
+          const isActive = row.original.is_active
+          const style = isActive ? {} : { opacity: 0.6, color: 'text.disabled' }
+
+          return <Typography sx={style}>{row.original.city}</Typography>
+        }
       }),
       columnHelper.accessor('action', {
         header: 'عملیات',
