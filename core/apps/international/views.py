@@ -152,9 +152,40 @@ class ExportPrefixes(generics.GenericAPIView):
     filterset_class = PrefixFilter
 
     def list(self, request, *args, **kwargs):
-        # queryset = self.filter_queryset(self.get_queryset())
-        queryset = self.get_queryset() # TODO: find out why this
+        queryset = self.filter_queryset(self.get_queryset())
+        # queryset = self.get_queryset() # TODO: find out why this
         # causes the queryset to return multiple records.
+        
+        
+        request = self.request
+        level = request.GET.get('level')
+        if level is not None and level != '':
+            try:
+                level = int(level)
+            except ValueError:
+                level = None
+        if level:
+            queryset = queryset.annotate(
+                full_code=Concat('region', 'code'),
+                offset=Greatest(Length('full_code') - V(level), V(0)),
+            ).annotate(
+                region2=Substr(F('full_code'), 1, level),
+                code2=V(''),
+                range_min2=F('range_min') + F('offset'),
+                range_max2=F('range_max') + F('offset'),
+            ).values('region2').annotate(
+                min_range=Min('range_min2'),
+                max_range=Max('range_max2')
+            ).values('region2', 'min_range', 'max_range')
+        else:
+            queryset = queryset.annotate(
+                region2=F('region'),
+                code2=F('code'),
+                range_min2=F('range_min'),
+                range_max2=F('range_max'),
+            )
+        
+        
         serializer = self.get_serializer(queryset, many=True)
         df = pd.DataFrame(serializer.data)
 
@@ -201,33 +232,6 @@ class ExportPrefixes(generics.GenericAPIView):
     
     def get_queryset(self):
         queryset = super().get_queryset()
-        request = self.request
-        level = request.GET.get('level')
-        if level is not None and level != '':
-            try:
-                level = int(level)
-            except ValueError:
-                level = None
-        if level:
-            queryset = queryset.annotate(
-                full_code=Concat('region', 'code'),
-                offset=Greatest(Length('full_code') - V(level), V(0)),
-            ).annotate(
-                region2=Substr(F('full_code'), 1, level),
-                code2=V(''),
-                range_min2=F('range_min') + F('offset'),
-                range_max2=F('range_max') + F('offset'),
-            ).values('region2').annotate(
-                min_range=Min('range_min2'),
-                max_range=Max('range_max2')
-            ).values('region2', 'min_range', 'max_range')
-        else:
-            queryset = queryset.annotate(
-                region2=F('region'),
-                code2=F('code'),
-                range_min2=F('range_min'),
-                range_max2=F('range_max'),
-            )
             
         return queryset
 
