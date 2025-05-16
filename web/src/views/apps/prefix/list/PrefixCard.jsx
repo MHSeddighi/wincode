@@ -230,7 +230,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 value={docFrom}
                 fullWidth
                 label='از'
-                onChange={e => setDocFrom(e.target.value)}
+                onChange={e => onFiltersChange({ ...filters, document__number__gte: e.target.value })}
               />
             </Grid>
 
@@ -241,7 +241,7 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                 value={docTo}
                 fullWidth
                 label='تا'
-                onChange={e => setDocTo(e.target.value)}
+                onChange={e => onFiltersChange({ ...filters, document__number__lte: e.target.value })}
               />
             </Grid>
 
@@ -271,8 +271,8 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               <JalaliDatePicker
                 onKeyDown={onSubmit}
                 label='از تاریخ'
-                value={dateFrom}
-                setValue={value => setDateFrom(value)}
+                value={filters.document__created_at__gte}
+                setValue={value => onFiltersChange({ ...filters, document__created_at__gte: value })}
               />
             </Grid>
 
@@ -280,8 +280,8 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
               <JalaliDatePicker
                 onKeyDown={onSubmit}
                 label='تا تاریخ'
-                value={dateTo}
-                setValue={value => setDateTo(value)}
+                value={filters.document__created_at__lte}
+                setValue={value => onFiltersChange({ ...filters, document__created_at__lte: value })}
               />
             </Grid>
 
@@ -312,27 +312,21 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
             <Grid item xs={6} sm={3}>
               <CustomTextField
                 key={searchId}
-                value={rangeMin || ''}
+                value={filters.range_min}
                 type='number'
                 fullWidth
                 label='کمینه طول ارقام'
-                onChange={e => {
-                  setRangeMin(e.target.value)
-                  onSubmit(e)
-                }}
+                onChange={e => onFiltersChange({ ...filters, range_min: e.target.value })}
               />
             </Grid>
             <Grid item xs={6} sm={3}>
               <CustomTextField
                 key={searchId}
-                value={rangeMax || ''}
+                value={filters.range_max}
                 type='number'
                 fullWidth
                 label='بیشینه طول ارقام'
-                onChange={e => {
-                  setRangeMax(e.target.value)
-                  onSubmit(e)
-                }}
+                onChange={e => onFiltersChange({ ...filters, range_max: e.target.value })}
               />
             </Grid>
 
@@ -353,12 +347,12 @@ const PrefixFiltersCard = ({ filters, showReset = false, onFiltersChange, title,
                     document__number__isnull: false
                   })
 
-                  setRangeMin(filters.range_min)
-                  setRangeMax(filters.range_max)
-                  setDocFrom(filters.document__number__gte)
-                  setDocTo(filters.document__number__lte)
-                  setDateFrom(filters.document__created_at__gte)
-                  setDateTo(filters.document__created_at__lte)
+                  setRangeMin(undefined)
+                  setRangeMax(undefined)
+                  setDocFrom(undefined)
+                  setDocTo(undefined)
+                  setDateFrom(undefined)
+                  setDateTo(undefined)
 
                   setSearchId(uuidv4())
                 }}

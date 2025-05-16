@@ -19,7 +19,11 @@ export function transformObject(input) {
           output[`${key}__in`] = input[key].join(',')
         }
       } else if (input[key] instanceof Date) {
+        if (isNaN(input[key])) {
+          output[key] = undefined
+        } else {
         output[key] = input[key].toISOString()
+        }
       } else {
         output[key] = input[key]
       }
