@@ -13,4 +13,5 @@ urlpatterns = [
         views.ValueList.as_view(),
         name="international-values-list",
     ),
+    path("/info", views.Info.as_view(), name="international-info"),
 ]

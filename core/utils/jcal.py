@@ -29,3 +29,4 @@ def gregorian_to_jalali(d: datetime.date | datetime.datetime):
         return jdatetime.datetime.fromgregorian(datetime=d)
     else:
         raise ValueError("only date or datetime objects are supported")
+

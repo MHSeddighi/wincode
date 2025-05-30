@@ -13,6 +13,9 @@ from rest_framework import filters, generics, views, response
 from django.db.models.functions import Concat, Length, Greatest
 from django.db.models import Value as V, F, Min, Max
 from django.db.models.functions import Substr
+from extra_settings.models import Setting
+
+from utils.jcal import gregorian_to_jalali
 
 from apps.international.filters import PrefixFilter
 
@@ -20,6 +23,9 @@ from apps.international.filters import PrefixFilter
 from apps.international.models import I18nPrefix
 from apps.international.serializers import PrefixSerializer, ValueSerializer, PrefixLevelSerializer
 from apps.international.tasks import restore_i18n_task
+import jdatetime
+from django.utils import timezone
+
 
 
 class Import(views.APIView):
@@ -34,7 +40,17 @@ class Import(views.APIView):
         async_state = restore_i18n_task.delay(path)
 
         return JsonResponse({"id": async_state.task_id}, status=200)
+    
 
+class Info(views.APIView):
+    def get(self, request):
+        updated_at = Setting.get(name="INTERNATIONAL_UPDATED_AT")
+        updated_at = timezone.make_naive(updated_at)
+        
+        jdatetime.set_locale(jdatetime.FA_LOCALE)
+        updated_at = gregorian_to_jalali(updated_at)
+        
+        return JsonResponse({"updated_at": updated_at.strftime("%d %B %Y")}, status=200)
 
 class PrefixList(generics.ListAPIView):
     queryset = I18nPrefix.objects.all()

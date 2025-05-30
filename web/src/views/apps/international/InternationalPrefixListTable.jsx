@@ -60,6 +60,16 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
     placeholderData: keepPreviousData
   })
 
+  const info = useQuery({
+    queryKey: ['international-info'],
+    queryFn: async () => {
+      const res = await client.get('/international/info')
+
+      return res.data
+    },
+    placeholderData: keepPreviousData
+  })
+
   const [rowSelection, setRowSelection] = useState({})
 
   useEffect(() => {
@@ -283,9 +293,14 @@ const InternationalPrefixListTable = ({ filters, pagination, setPagination, sort
       }}
     >
       <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4 p-0 mb-5'>
-        <Typography className='text-xl' sx={{ fontWeight: '600' }}>
-          لیست بین الملل
-        </Typography>
+        <div>
+          <Typography className='text-xl' sx={{ fontWeight: '600' }}>
+            لیست بین الملل
+          </Typography>
+          {!!info.data?.updated_at && (<Typography variant='caption' sx={{ color: 'text.secondary' }}>
+            آخرین بروزرسانی: {enToFa(info.data?.updated_at)}
+          </Typography>)}
+        </div>
         <div className='flex flex-col sm:flex-row is-full sm:is-auto items-start sm:items-center gap-4'>
           <Button
             variant='contained'
