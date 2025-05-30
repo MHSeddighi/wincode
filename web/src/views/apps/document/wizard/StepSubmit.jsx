@@ -8,6 +8,8 @@ import { createColumnHelper, flexRender, getCoreRowModel, useReactTable } from '
 
 import IconButton from '@mui/material/IconButton'
 
+import { v4 as uuidv4 } from 'uuid'
+
 import { digitsEnToFa } from '@persian-tools/persian-tools'
 
 import { useQuery } from '@tanstack/react-query'
@@ -34,7 +36,9 @@ const StepSubmit = ({ state, setState, hint }) => {
     if (query.data) {
       const deleted = (state?.deleted ?? []).map(prefix => ({ ...prefix, matched_status: 'deleted_temp' }))
 
-      setState({ ...state, result: [...query.data.prefixes, ...deleted] })
+      const result = [...query.data.prefixes, ...deleted].map(prefix => ({ ...prefix, uuid: prefix.uuid || uuidv4() }))
+
+      setState({ ...state, result })
     }
   }, [query.data])
 
