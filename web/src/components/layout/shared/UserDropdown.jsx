@@ -125,10 +125,10 @@ const UserDropdown = () => {
                     </div>
                   </div>
                   <Divider className='mlb-1' />
-                  <MenuItem className='mli-2 gap-3' onClick={handleUserChangePassword}>
+                  {/* <MenuItem className='mli-2 gap-3' onClick={handleUserChangePassword}>
                     <i className='tabler-key text-[22px]' />
                     <Typography color='text.primary'>تغییر رمز عبور</Typography>
-                  </MenuItem>
+                  </MenuItem> */}
                   {/*<Divider className='mlb-1' />*/}
                   <div className='flex items-center plb-2 pli-3'>
                     <Button
