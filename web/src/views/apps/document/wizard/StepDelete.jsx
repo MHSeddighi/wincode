@@ -6,6 +6,10 @@ import Typography from '@mui/material/Typography'
 import { getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
 import IconButton from '@mui/material/IconButton'
+import LazyLink from '@/components/LazyLink'
+
+import { createParams, paramsToString, transformObject } from '@/utils/request'
+
 
 import ListTable from '@components/ListTable'
 import { columnHelper, commonHeaders } from '@/libs/table'
@@ -48,7 +52,7 @@ const StepEdit = ({ state, setState, hint }) => {
   }
 
   const handleDeleteRow = row => {
-    const newData = data.filter(r => r.uuid !== row.original.uuid)
+    const newData = data.filter(r => r.id !== row.original.id)
 
     setData(newData)
   }
@@ -84,6 +88,20 @@ const StepEdit = ({ state, setState, hint }) => {
     <Grid>
       {hint && <Typography variant='body'>{hint}</Typography>}
       <div className='flex items-center justify-end gap-4 pb-4'>
+        <Button
+          variant='outlined'
+          component={LazyLink}
+          target='_blank'
+          href={`/api/prefixes/export?${paramsToString({
+            id__in: data.map(d => d.id).join(',')
+          })}`}
+          color='primary'
+          disabled={data.length === 0}
+          startIcon={<i className='tabler-printer' />}
+          className='is-full sm:is-auto'
+        >
+          دریافت خروجی
+        </Button>
         <Button
           variant='contained'
           startIcon={<i className='tabler-plus' />}

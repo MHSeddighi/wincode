@@ -46,6 +46,7 @@ class PrefixFilter(django_filters.FilterSet):
     class Meta:
         model = Prefix
         fields = {
+            "id": ["exact", "in"],
             "document__number": ["exact", "in", "contains", "isnull", "gte", "lte"],
             "document__created_at": ["gte", "lte"],
             "document__status": ["exact", "in", "contains"],
