@@ -99,6 +99,11 @@ class PrefixList(generics.ListAPIView):
                 min_range=Min('range_min2'),
                 max_range=Max('range_max2')
             ).values('region2', 'min_range', 'max_range')
+            ordering = request.GET.get('ordering', [])
+            if 'region' in ordering:
+                queryset = queryset.order_by('region2')
+            if '-region' in ordering:
+                queryset = queryset.order_by('-region2')
         else:
             queryset = queryset.annotate(
                 region2=F('region'),
