@@ -95,6 +95,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <AsyncAutocomplete
                 entity='international'
                 field='zone'
+                disabled={filters.level > 0}
                 value={filters.zone}
                 onChange={(e, value) => onFiltersChange({ ...filters, zone: value })}
                 InputProps={{ label: 'ناحیه', placeholder: 'ناحیه' }}
@@ -105,6 +106,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <CustomTextField
                 value={filters.range_min || ''}
                 type='number'
+                disabled={filters.level > 0}
                 fullWidth
                 label='کمینه طول ارقام'
                 onChange={e => onFiltersChange({ ...filters, range_min: e.target.value })}
@@ -114,6 +116,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <CustomTextField
                 value={filters.range_max || ''}
                 type='number'
+                disabled={filters.level > 0}
                 fullWidth
                 label='بیشینه طول ارقام'
                 onChange={e => onFiltersChange({ ...filters, range_max: e.target.value })}
@@ -124,6 +127,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <AsyncAutocomplete
                 entity='international'
                 field='operator'
+                disabled={filters.level > 0}
                 value={filters.operator}
                 onChange={(e, value) => onFiltersChange({ ...filters, operator: value })}
                 InputProps={{ label: 'بهره بردار', placeholder: 'نام بهره بردار' }}
@@ -134,6 +138,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <AsyncAutocomplete
                 entity='international'
                 field='type'
+                disabled={filters.level > 0}
                 value={filters.type}
                 onChange={(e, value) => onFiltersChange({ ...filters, type: value })}
                 InputProps={{ label: 'نوع ', placeholder: 'نوع' }}
@@ -144,6 +149,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <AsyncAutocomplete
                 entity='international'
                 field='sub_type'
+                disabled={filters.level > 0}
                 value={filters.sub_type}
                 onChange={(e, value) => onFiltersChange({ ...filters, sub_type: value })}
                 InputProps={{ label: 'زیر نوع', placeholder: 'نام زیر نوع' }}
@@ -154,6 +160,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <AsyncAutocomplete
                 entity='international'
                 field='code'
+                disabled={filters.level > 0}
                 value={filters.code}
                 onChange={(e, value) => onFiltersChange({ ...filters, code: value })}
                 InputProps={{ label: 'کد منطقه', placeholder: 'کد' }}
@@ -164,6 +171,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <AsyncAutocomplete
                 entity='international'
                 field='region'
+                disabled={filters.level > 0}
                 value={filters.region}
                 onChange={(e, value) => onFiltersChange({ ...filters, region: value })}
                 InputProps={{ label: 'کد', placeholder: 'پیش شماره' }}
@@ -174,6 +182,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <AsyncAutocomplete
                 entity='international'
                 field='code'
+                disabled={filters.level > 0}
                 value={filters.code}
                 onChange={(e, value) => onFiltersChange({ ...filters, code: value })}
                 InputProps={{ label: 'کد منطقه', placeholder: 'کد' }}
@@ -184,6 +193,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <AsyncAutocomplete
                 entity='international'
                 field='country'
+                disabled={filters.level > 0}
                 value={filters.country}
                 onChange={(e, value) => onFiltersChange({ ...filters, country: value })}
                 InputProps={{ label: 'کشور', placeholder: 'کشور' }}
@@ -194,6 +204,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <AsyncAutocomplete
                 entity='international'
                 field='document_number'
+                disabled={filters.level > 0}
                 value={filters.document_number}
                 onChange={(e, value) => onFiltersChange({ ...filters, document_number: value })}
                 InputProps={{ label: 'سند', placeholder: 'سند' }}
@@ -204,6 +215,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <AsyncAutocomplete
                 entity='international'
                 field='reference_number'
+                disabled={filters.level > 0}
                 value={filters.reference_number}
                 onChange={(e, value) => onFiltersChange({ ...filters, reference_number: value })}
                 InputProps={{ label: 'مرجع', placeholder: 'مرجع' }}
@@ -214,6 +226,7 @@ const InternationalPrefixCard = ({ filters, onFiltersChange, title, open }) => {
               <AsyncAutocomplete
                 entity='international'
                 field='location'
+                disabled={filters.level > 0}
                 value={filters.location}
                 onChange={(e, value) => onFiltersChange({ ...filters, location: value })}
                 InputProps={{ label: 'مکان', placeholder: 'مکان' }}
