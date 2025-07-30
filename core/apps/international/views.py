@@ -93,8 +93,8 @@ class PrefixList(generics.ListAPIView):
             ).annotate(
                 region2=Substr(F('full_code'), 1, level),
                 code2=V(''),
-                range_min2=F('range_min') - Length('code') + F('offset'),
-                range_max2=F('range_max') - Length('code') + F('offset'),
+                range_min2=F('range_min') - Length('region') + F('offset'),
+                range_max2=F('range_max') - Length('region') + F('offset'),
             ).values('region2').annotate(
                 min_range=Min('range_min2'),
                 max_range=Max('range_max2')
