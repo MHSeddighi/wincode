@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useState } from 'react'
+import { Suspense } from 'react'
 
 import { styled } from '@mui/material/styles'
 
@@ -26,7 +26,6 @@ const StyledBackgroundPattern = styled('div')(({ theme, scale = 1 }) => ({
 function BackgroundPattern() {
   const { settings } = useSettings()
 
-  console.log(settings.backgroundPattern)
 
   return (
     <StyledBackgroundPattern scale={settings.backgroundPattern?.scale ?? 1}>
@@ -38,3 +37,7 @@ function BackgroundPattern() {
 }
 
 export default BackgroundPattern
+
+
+
+
